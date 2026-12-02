@@ -1,0 +1,9 @@
+# surowe dane IEA MODS (licencja IEA, nie wrzucamy)
+*.zip
+dane/
+gd/
+ie/
+raw/
+test_out.csv
+tests/lib_comp.js
+node_modules/
