@@ -139,7 +139,7 @@ input::placeholder{color:#8fa3c4}
     <!-- map + waterfall -->
     <div style="display:flex;flex-wrap:wrap;gap:16px">
 
-      <section style="flex:2 1 520px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xMap }}">
+      <section style="flex:1.15 1 420px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xMap }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">{{ mapTitle }}</h2><button type="button" aria-label="{{ xMapTxt }}" title="{{ xMapTxt }}" onClick="{{ togMap }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xMapTxt }}</button></div>
         <div style="display:flex;flex-direction:column;gap:12px;align-items:stretch">
           <div style="position:relative;width:100%;min-width:0;max-width:{{ mapMax }};margin:0 auto">
@@ -172,7 +172,7 @@ input::placeholder{color:#8fa3c4}
         </div>
       </section>
 
-      <section style="flex:1 1 380px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xWf }}">
+      <section style="flex:1 1 420px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xWf }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <h2 style="margin:0;font-size:17px;font-weight:700">{{ wfTitle }}</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" aria-label="{{ xWfTxt }}" title="{{ xWfTxt }}" onClick="{{ togWf }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xWfTxt }}</button>
@@ -185,19 +185,19 @@ input::placeholder{color:#8fa3c4}
           <div style="padding:30px 10px;text-align:center;color:#a9b9d6;font-size:14px">Brak danych o konsumpcji tego produktu dla wybranego kraju i roku.</div>
         </sc-if>
         <sc-if value="{{ hasWf }}" hint-placeholder-val="{{ true }}">
-          <svg viewBox="0 0 700 300" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto;max-height:calc(100vh - 230px)">
+          <svg viewBox="0 0 700 306" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto;max-height:calc(100vh - 230px)">
             <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="5">
               <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
-              <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="12" text-anchor="end">{{ t.label }}</text>
+              <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="16" text-anchor="end">{{ t.label }}</text>
             </sc-for>
             <sc-for list="{{ conns }}" as="c" hint-placeholder-count="3">
               <line x1="{{ c.x1 }}" x2="{{ c.x2 }}" y1="{{ c.y }}" y2="{{ c.y }}" stroke="#6b7fa6" stroke-width="1" stroke-dasharray="4 4"/>
             </sc-for>
             <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
               <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="5" fill="{{ b.color }}"/>
-              <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="14" font-weight="700" text-anchor="middle">{{ b.lbl }}</text>
-              <text x="{{ b.cx }}" y="272" fill="#a9b9d6" font-size="12" font-weight="600" text-anchor="middle">{{ b.c1 }}</text>
-              <text x="{{ b.cx }}" y="287" fill="#a9b9d6" font-size="12" font-weight="600" text-anchor="middle">{{ b.c2 }}</text>
+              <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="19" font-weight="700" text-anchor="middle">{{ b.lbl }}</text>
+              <text x="{{ b.cx }}" y="274" fill="#a9b9d6" font-size="16" font-weight="600" text-anchor="middle">{{ b.c1 }}</text>
+              <text x="{{ b.cx }}" y="293" fill="#a9b9d6" font-size="16" font-weight="600" text-anchor="middle">{{ b.c2 }}</text>
             </sc-for>
           </svg>
         </sc-if>
@@ -267,11 +267,11 @@ input::placeholder{color:#8fa3c4}
       </section>
 
       <div style="flex:0 1 320px;min-width:260px;display:flex;flex-direction:column;gap:16px">
-      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
-        <h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy importowi</h2>
+      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xImp }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy importowi</h2><button type="button" aria-label="{{ xImpTxt }}" title="{{ xImpTxt }}" onClick="{{ togImp }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xImpTxt }}</button></div>
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-          <div style="position:relative;width:140px;height:140px;flex:0 0 140px">
-            <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Struktura importu wg kraju pochodzenia" style="display:block">
+          <div style="position:relative;width:{{ dImp }}px;height:{{ dImp }}px;flex:0 0 {{ dImp }}px">
+            <svg viewBox="0 0 140 140" width="100%" height="100%" role="img" aria-label="Struktura importu wg kraju pochodzenia" style="display:block">
               <circle cx="70" cy="70" r="52" fill="none" stroke="#17284d" stroke-width="20"/>
               <sc-for list="{{ impSegs }}" as="s" hint-placeholder-count="6">
                 <circle cx="70" cy="70" r="52" fill="none" stroke="{{ s.color }}" stroke-width="20" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.off }}" transform="rotate(-90 70 70)"/>
@@ -282,7 +282,7 @@ input::placeholder{color:#8fa3c4}
               <span style="font-size:12px;color:#a9b9d6">Import</span>
             </div>
           </div>
-          <div style="flex:1 1 130px;min-width:0;display:flex;flex-direction:column;gap:7px">
+          <div style="flex:1 1 130px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:7px">
             <sc-for list="{{ impSegs }}" as="s" hint-placeholder-count="6">
               <div style="display:flex;align-items:center;gap:8px;font-size:13px">
                 <span style="width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:{{ s.color }}"></span>
@@ -294,11 +294,11 @@ input::placeholder{color:#8fa3c4}
         </div>
       </section>
 
-      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
-        <h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy eksportowi</h2>
+      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xExp }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy eksportowi</h2><button type="button" aria-label="{{ xExpTxt }}" title="{{ xExpTxt }}" onClick="{{ togExp }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xExpTxt }}</button></div>
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-          <div style="position:relative;width:140px;height:140px;flex:0 0 140px">
-            <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Struktura eksportu wg kraju przeznaczenia" style="display:block">
+          <div style="position:relative;width:{{ dExp }}px;height:{{ dExp }}px;flex:0 0 {{ dExp }}px">
+            <svg viewBox="0 0 140 140" width="100%" height="100%" role="img" aria-label="Struktura eksportu wg kraju przeznaczenia" style="display:block">
               <circle cx="70" cy="70" r="52" fill="none" stroke="#17284d" stroke-width="20"/>
               <sc-for list="{{ expSegs }}" as="s" hint-placeholder-count="6">
                 <circle cx="70" cy="70" r="52" fill="none" stroke="{{ s.color }}" stroke-width="20" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.off }}" transform="rotate(-90 70 70)"/>
@@ -309,7 +309,7 @@ input::placeholder{color:#8fa3c4}
               <span style="font-size:12px;color:#a9b9d6">Eksport</span>
             </div>
           </div>
-          <div style="flex:1 1 130px;min-width:0;display:flex;flex-direction:column;gap:7px">
+          <div style="flex:1 1 130px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:7px">
             <sc-for list="{{ expSegs }}" as="s" hint-placeholder-count="6">
               <div style="display:flex;align-items:center;gap:8px;font-size:13px">
                 <span style="width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:{{ s.color }}"></span>
@@ -493,9 +493,9 @@ input::placeholder{color:#8fa3c4}
               </div>
             </sc-for>
           </div>
-          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px">
-            <h3 style="margin:0;font-size:17px;font-weight:700">Zapasy na koniec roku (Mt)</h3>
-            <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ stockAria }}" style="display:block;height:auto">
+          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;{{ xStk }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0;font-size:17px;font-weight:700">Zapasy na koniec roku (Mt)</h3><button type="button" aria-label="{{ xStkTxt }}" title="{{ xStkTxt }}" onClick="{{ togStk }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xStkTxt }}</button></div>
+            <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ stockAria }}" style="display:block;height:auto;max-height:calc(100vh - 200px)">
               <sc-for list="{{ stockTicks }}" as="t" hint-placeholder-count="5">
                 <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
                 <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="12" text-anchor="end">{{ t.label }}</text>
@@ -507,9 +507,9 @@ input::placeholder{color:#8fa3c4}
               </sc-for>
             </svg>
           </section>
-          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px">
-            <h3 style="margin:0;font-size:17px;font-weight:700">Zmiana zapasów w roku (Mt; „+” wzrost, „−” spadek)</h3>
-            <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ chgAria }}" style="display:block;height:auto">
+          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;{{ xChg }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0;font-size:17px;font-weight:700">Zmiana zapasów w roku (Mt; „+” wzrost, „−” spadek)</h3><button type="button" aria-label="{{ xChgTxt }}" title="{{ xChgTxt }}" onClick="{{ togChg }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xChgTxt }}</button></div>
+            <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ chgAria }}" style="display:block;height:auto;max-height:calc(100vh - 200px)">
               <sc-for list="{{ chgTicks }}" as="t" hint-placeholder-count="5">
                 <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
                 <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="12" text-anchor="end">{{ t.label }}</text>
@@ -736,7 +736,7 @@ class Component extends DCLogic {
       vFlows: st.view === 'flows', vStocks: st.view === 'stocks', vReports: st.view === 'reports',
       zoomIn: () => this.setState({ zoom: Math.min(3.3, ((this.state && this.state.zoom) || 1) * 1.8) }),
       zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
-      xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1000px', flMax: '1060px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
+      dImp: 140, dExp: 140, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1000px', flMax: '1060px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
       fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
       viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
       hasStocks: false, noStocks: false, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
@@ -899,6 +899,12 @@ class Component extends DCLogic {
     const ex = st.exp;
     const OV = 'position:fixed;inset:12px;z-index:60;overflow:auto;flex:none;box-shadow:0 0 0 100vmax rgba(3,7,16,0.84);';
     out.xMap = ex === 'map' ? OV : ''; out.xWf = ex === 'wf' ? OV : ''; out.xFl = ex === 'fl' ? OV : '';
+    ['Imp', 'Exp', 'Stk', 'Chg'].forEach((K) => {
+      const key = K.toLowerCase(); const on = ex === key;
+      out['x' + K] = on ? OV : ''; out['x' + K + 'Txt'] = on ? '✕ Zamknij' : '⤢ Powiększ';
+      out['tog' + K] = () => this.setState({ exp: on ? null : key });
+      if (K === 'Imp' || K === 'Exp') { out['d' + K] = on ? 300 : 140; }
+    });
     out.xMapTxt = ex === 'map' ? '✕ Zamknij' : '⤢ Powiększ';
     out.xWfTxt = ex === 'wf' ? '✕ Zamknij' : '⤢ Powiększ';
     out.xFlTxt = ex === 'fl' ? '✕ Zamknij' : '⤢ Powiększ';
