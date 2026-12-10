@@ -19,7 +19,7 @@ title = re.search(r'<title>(.*?)</title>', src, re.S).group(1)
 helmet = re.search(r'<helmet>(.*?)</helmet>', src, re.S).group(1)
 tpl = src[src.index('</helmet>') + len('</helmet>'):src.index('</x-dc>')]
 script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', src, re.S).group(1)
-enc('data/petroflow-data.json','data/petroflow-data.enc'); enc('assets/europe-geo.json','assets/europe-geo.enc')
+enc('data/petroflow-data.json','data/petroflow-data.enc'); enc('assets/europe-geo.json','assets/europe-geo.enc'); enc('data/crude.json','data/crude.enc')
 MAP = {
     '/_blob/ed5725cc25c96abaf174776a8869c27a': 'data/petroflow-data.enc',
     '/_blob/40a2a410ff60e2354be81a7b2eeb5ac9': 'assets/europe-geo.enc',
@@ -62,7 +62,7 @@ GATE = r'''
   var form=box.querySelector('form'), err=box.querySelector('#pwe');
   form.addEventListener('submit',async function(e){
     e.preventDefault(); err.textContent='';
-    var pw=box.querySelector('#pw').value, files=['data/petroflow-data.enc','assets/europe-geo.enc'], out={};
+    var pw=box.querySelector('#pw').value, files=['data/petroflow-data.enc','assets/europe-geo.enc','data/crude.enc'], out={};
     try{ for(var f of files) out[f]=await dec(f,pw); }catch(x){ err.textContent='Nieprawidłowe hasło.'; return; }
     var of=window.fetch.bind(window);
     window.fetch=function(u,o){ for(var f in out){ if(String(u).indexOf(f)>=0) return Promise.resolve(new Response(out[f],{status:200,headers:{'Content-Type':'application/json'}})); } return of(u,o); };

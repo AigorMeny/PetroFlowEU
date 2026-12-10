@@ -10,3 +10,4 @@ node_modules/
 
 # dane IEA (licencja) - tylko lokalnie; publikowana jest wersja zaszyfrowana (.enc)
 data/petroflow-data.json
+data/crude.json
