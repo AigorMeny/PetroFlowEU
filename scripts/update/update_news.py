@@ -9,6 +9,9 @@ FEEDS = [
     ('Reuters',   'site:reuters.com (oil OR OPEC OR diesel OR gasoline OR "fuel prices")', 'en-US', 'US', 'US:en'),
     ('AP',        'site:apnews.com (oil OR OPEC OR diesel OR gasoline OR "fuel prices")', 'en-US', 'US', 'US:en'),
     ('Bloomberg', 'site:bloomberg.com (oil OR OPEC OR diesel OR gasoline OR crude)', 'en-US', 'US', 'US:en'),
+    ('e-petrol', 'site:e-petrol.pl', 'pl', 'PL', 'PL:pl'),
+    ('WNP', 'site:wnp.pl (ropa OR paliwa OR Orlen OR OPEC OR benzyna OR diesel)', 'pl', 'PL', 'PL:pl'),
+    ('Business Insider', 'site:businessinsider.com.pl (paliwa OR ropa OR OPEC OR Orlen OR benzyna OR diesel)', 'pl', 'PL', 'PL:pl'),
     ('PAP',       '(site:pap.pl OR site:biznes.pap.pl) (paliwa OR ropa OR OPEC OR Orlen OR benzyna OR diesel)', 'pl', 'PL', 'PL:pl'),
 ]
 PER_SOURCE = 6
