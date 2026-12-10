@@ -525,7 +525,7 @@ input::placeholder{color:#8fa3c4}
     <!-- VIEW: Raporty -->
     <sc-if value="{{ vOil }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-direction:column;gap:18px">
-      <h2 style="margin:0;font-size:22px;font-weight:800">Ropa naftowa — dane IEA i ceny</h2>
+      <h2 style="margin:0;font-size:22px;font-weight:800">Ropa naftowa — dane IEA MODS</h2>
       <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px">
         <h3 style="margin:0;font-size:18px;font-weight:800">{{ crTitle }}</h3>
         <sc-if value="{{ crNo }}" hint-placeholder-val="{{ false }}">
@@ -649,44 +649,6 @@ input::placeholder{color:#8fa3c4}
           </div>
         </sc-if>
       </section>
-      <h3 style="margin:8px 0 0;font-size:18px;font-weight:800">Ceny ropy na rynku</h3>
-      <sc-if value="{{ oilNo }}" hint-placeholder-val="{{ false }}">
-        <div style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:24px;color:#c4d2ea;font-size:14px;line-height:1.6">Notowania ropy pojawią się po pierwszej codziennej aktualizacji (Actions → „Codzienna aktualizacja” → Run workflow).</div>
-      </sc-if>
-      <sc-if value="{{ oilOk }}" hint-placeholder-val="{{ true }}">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-        <sc-for list="{{ oilKpis }}" as="k" hint-placeholder-count="3">
-          <div style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:13px;color:#a9b9d6">{{ k.label }}</div>
-            <div style="font-size:30px;font-weight:800;color:#ffffff">{{ k.val }}</div>
-            <div style="font-size:13px;font-weight:700;color:{{ k.col }}">{{ k.chg }}</div>
-            <div style="font-size:12px;color:#8a99b8">{{ k.sub }}</div>
-          </div>
-        </sc-for>
-      </div>
-      <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <h3 style="margin:0;font-size:17px;font-weight:700">Cena ropy, USD za baryłkę</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <sc-for list="{{ oilChips }}" as="c" hint-placeholder-count="4">
-              <button type="button" onClick="{{ c.pick }}" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid #1c3166;font-size:13px;{{ c.style }}">{{ c.label }}</button>
-            </sc-for>
-          </div>
-        </div>
-        <svg viewBox="0 0 900 340" width="100%" role="img" aria-label="Wykres cen ropy Brent i WTI" style="display:block;height:auto">
-          <sc-for list="{{ oilTY }}" as="t" hint-placeholder-count="5">
-            <line x1="56" x2="890" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"></line>
-            <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="14" text-anchor="end">{{ t.label }}</text>
-          </sc-for>
-          <sc-for list="{{ oilTX }}" as="t" hint-placeholder-count="6">
-            <text x="{{ t.x }}" y="330" fill="#8fa3c4" font-size="14" text-anchor="middle">{{ t.label }}</text>
-          </sc-for>
-          <path d="{{ oilPathW }}" fill="none" stroke="#ffb454" stroke-width="2.2" stroke-linejoin="round"></path>
-          <path d="{{ oilPathB }}" fill="none" stroke="#6fb1ff" stroke-width="2.4" stroke-linejoin="round"></path>
-        </svg>
-        <div style="display:flex;gap:18px;font-size:13px;color:#c4d2ea;flex-wrap:wrap"><span><span style="display:inline-block;width:14px;height:4px;background:#6fb1ff;border-radius:2px;margin-right:6px"></span>Brent</span><span><span style="display:inline-block;width:14px;height:4px;background:#ffb454;border-radius:2px;margin-right:6px"></span>WTI</span><span style="color:#8a99b8">{{ oilNote }}</span></div>
-      </section>
-      </sc-if>
     </div>
     </sc-if>
 
@@ -751,7 +713,6 @@ class Component extends DCLogic {
   componentDidMount() {
     fetch('news.json?_=' + Date.now()).then((r) => { if (!r.ok) { throw new Error('http'); } return r.json(); }).then((j) => this.setState({ newsAuto: j })).catch(() => {});
     fetch('data/crude.enc').then((r) => { if (!r.ok) { throw new Error('http'); } return r.json(); }).then((j) => this.setState({ crude: j })).catch(() => {});
-    fetch('oil.json?_=' + Date.now()).then((r) => { if (!r.ok) { throw new Error('http'); } return r.json(); }).then((j) => this.setState({ oil: j })).catch(() => {});
     fetch('status.json?_=' + Date.now()).then((r) => { if (!r.ok) { throw new Error('http'); } return r.json(); }).then((j) => this.setState({ status: j })).catch(() => {});
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state && this.state.exp) { this.setState({ exp: null }); } });
     fetch('/_blob/ed5725cc25c96abaf174776a8869c27a')
@@ -1010,11 +971,17 @@ class Component extends DCLogic {
     out.subtitle = 'Konsumpcja, handel i bilans na tle Europy · ' + prod.n + ' · rok ' + st.year;
     out.yearOpts = D.years.map((y) => ({ v: String(y), t: String(y) }));
     out.ctryOpts = Object.keys(D.ctry).map((c) => ({ v: c, t: D.ctry[c].n })).sort((a, b) => a.t.localeCompare(b.t, 'pl'));
+    const inOil = st.view === 'oil';
     out.tabs = D.prods.map((p) => ({
-      name: p.n, sel: p.k === prod.k, icon: TABICON[p.k] || TABICON.MG,
-      style: p.k === prod.k ? 'border:1px solid #2f7bff;background:linear-gradient(90deg,#1f5fe0,#2f7bff);color:#ffffff;font-weight:700;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;',
-      pick: () => this.setState({ prod: p.k })
+      name: p.n, sel: p.k === prod.k && !inOil, icon: TABICON[p.k] || TABICON.MG,
+      style: (p.k === prod.k && !inOil) ? 'border:1px solid #2f7bff;background:linear-gradient(90deg,#1f5fe0,#2f7bff);color:#ffffff;font-weight:700;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;',
+      pick: () => this.setState({ prod: p.k, view: inOil ? 'overview' : st.view })
     }));
+    out.tabs.push({
+      name: 'Ropa naftowa', sel: inOil, icon: 'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11zM9 15a3 3 0 0 0 3 3',
+      style: inOil ? 'border:1px solid #2f7bff;background:linear-gradient(90deg,#1f5fe0,#2f7bff);color:#ffffff;font-weight:700;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;',
+      pick: () => this.setState({ view: 'oil' })
+    });
 
     // KPI cards
     const mkKpi = (label, series, signed, pct, icon, bg, fg) => {
