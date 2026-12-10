@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rynek produktów naftowych</title>
+<meta name="description" content="PetroFlowEU: rynek produktów naftowych w Europie (IEA MODS) - konsumpcja, bilans, przepływy handlowe.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070d1c}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+input::placeholder{color:#8fa3c4}
+</style>
+
+<style>
+@media (max-width:760px){
+  html,body{overflow-x:hidden;max-width:100vw}
+  #app,#app > *{max-width:100vw;min-width:0 !important}
+  main{min-width:0 !important;max-width:100vw}
+  aside{flex:1 1 100% !important;padding:12px 12px 8px !important;gap:10px !important;border-right:0 !important;border-bottom:1px solid #16264a;flex-direction:row !important;flex-wrap:wrap;align-items:center}
+  aside{min-width:0 !important;width:100% !important;max-width:100vw !important;box-sizing:border-box}
+  aside nav{min-width:0;max-width:100%}
+  aside > div:first-child{padding:0 !important}
+  aside > div:last-child{display:none !important}
+  aside nav{flex:1 1 100%;flex-direction:row !important;overflow-x:auto;gap:6px !important;padding-bottom:4px}
+  aside nav button{width:auto !important;white-space:nowrap;padding:9px 12px !important;font-size:14px !important}
+  main{padding:16px 14px 20px !important}
+  h1{font-size:26px !important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="tpl" type="text/html">
+<div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%), #070d1c;color:#e6eeff;font-family:'Manrope',system-ui,sans-serif">
+
+  <!-- SIDEBAR -->
+  <aside style="flex:0 0 232px;box-sizing:border-box;padding:28px 18px;display:flex;flex-direction:column;gap:28px;background:rgba(10,18,38,0.85);border-right:1px solid #16264a">
+    <div style="display:flex;align-items:center;gap:12px;padding:0 6px">
+      <div style="width:40px;height:40px;border-radius:50%;background:conic-gradient(from 210deg,#4da3ff,#2dd4bf,#b48cff,#4da3ff);display:flex;align-items:center;justify-content:center">
+        <div style="width:26px;height:26px;border-radius:50%;background:#0a1226"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;line-height:1.15">
+        <span style="font-size:19px;font-weight:800;letter-spacing:0.02em">PetroFlow</span>
+        <span style="font-size:12px;color:#8fa3c4;font-weight:600">Europa · dane IEA MODS</span>
+      </div>
+    </div>
+    <nav aria-label="Główna nawigacja" style="display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+        <button type="button" aria-current="{{ n.cur }}" onClick="{{ n.pick }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:0;width:100%;text-align:left;font-size:15px;{{ n.style }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"/></svg>{{ n.label }}</button>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;border:1px solid #1c3166;border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(47,123,255,0.18),rgba(45,212,191,0.06))">
+      <div style="font-size:15px;font-weight:700;margin-bottom:6px">Źródło: IEA MODS</div>
+      <div style="font-size:12px;line-height:1.6;color:#a9b9d6">Bilans produktów<br>Import i eksport wg partnera<br>Popyt wg produktu</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 24px;display:flex;flex-direction:column;gap:20px;position:relative;isolation:isolate">
+    <img src="assets/refinery-banner.svg" alt="" aria-hidden="true" style="position:absolute;top:0;right:0;width:min(1100px,86%);height:auto;z-index:-1;pointer-events:none">
+
+    <!-- top bar -->
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <label style="flex:1 1 280px;display:flex;align-items:center;gap:10px;height:46px;box-sizing:border-box;padding:0 16px;border-radius:14px;border:1px solid #1c3166;background:#0b1530">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a9b9d6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="text" aria-label="Szukaj kraju" placeholder="Szukaj kraju (np. Polska, Niemcy)…" onInput="{{ onSearch }}" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e6eeff;font-size:14px">
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#a9b9d6;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a9b9d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <select aria-label="Rok" value="{{ year }}" onChange="{{ onYear }}" style="height:46px;padding:0 14px;border-radius:14px;border:1px solid #1c3166;background:#0b1530;color:#e6eeff;font-size:14px;font-weight:700;color-scheme:dark">
+          <sc-for list="{{ yearOpts }}" as="o" hint-placeholder-count="7">
+            <option value="{{ o.v }}">{{ o.t }}</option>
+          </sc-for>
+        </select>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#a9b9d6;font-weight:600"><span aria-hidden="true" style="width:30px;height:30px;border-radius:50%;background:#17284d;border:1px solid #2a3d6b;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#e6eeff">{{ ctry }}</span>
+        <select aria-label="Kraj" value="{{ ctry }}" onChange="{{ onCtry }}" style="height:46px;padding:0 14px;border-radius:14px;border:1px solid #1c3166;background:#0b1530;color:#e6eeff;font-size:14px;font-weight:700;color-scheme:dark">
+          <sc-for list="{{ ctryOpts }}" as="o" hint-placeholder-count="41">
+            <option value="{{ o.v }}">{{ o.t }}</option>
+          </sc-for>
+        </select>
+      </label>
+      <div role="group" aria-label="Jednostka" style="display:flex;border:1px solid #1c3166;border-radius:14px;overflow:hidden">
+        <button type="button" onClick="{{ setMt }}" style="height:46px;padding:0 18px;border:0;font-size:14px;{{ mtStyle }}">Mt</button>
+        <button type="button" onClick="{{ setKbd }}" style="height:46px;padding:0 18px;border:0;font-size:14px;{{ kbdStyle }}">kb/d</button>
+      </div>
+    </div>
+
+    <!-- title -->
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.01em">{{ title }}</h1>
+      <div style="font-size:16px;color:#a9b9d6;font-weight:500">{{ subtitle }}</div>
+    </div>
+
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="padding:14px 18px;border-radius:14px;border:1px solid #1c3166;background:#0b1530;color:#a9b9d6;font-size:14px">Ładowanie danych IEA…</div>
+    </sc-if>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="padding:14px 18px;border-radius:14px;border:1px solid #7a4a1a;background:#2a1b0a;color:#ffc978;font-size:14px">Nie udało się wczytać danych. Odśwież stronę.</div>
+    </sc-if>
+
+    <!-- product tabs -->
+    <div role="tablist" aria-label="Produkt" style="display:flex;flex-wrap:wrap;gap:10px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height:44px;padding:0 20px;border-radius:999px;font-size:14px;display:flex;align-items:center;gap:9px;{{ t.style }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"/></svg>{{ t.name }}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ vOverview }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:20px">
+    <!-- KPI row -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:14px">
+          <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 48px;background:{{ k.bg }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ k.fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.icon }}"/></svg>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:13px;color:#a9b9d6;font-weight:600">{{ k.label }}</span>
+            <span style="font-size:26px;font-weight:800;white-space:nowrap">{{ k.val }}</span>
+            <span style="font-size:13px;font-weight:700;color:{{ k.dcolor }}">{{ k.delta }}</span>
+          </div>
+          <svg width="84" height="40" viewBox="0 0 84 40" fill="none" stroke="{{ k.fg }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="{{ k.spark }}"/></svg>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div style="flex:1 1 760px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+    <!-- map + waterfall -->
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+
+      <section style="flex:1 1 400px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:17px;font-weight:700">{{ mapTitle }}</h2>
+        <div style="display:flex;gap:12px;align-items:stretch">
+          <div style="position:relative;flex:1;min-width:0">
+            <svg viewBox="{{ mapVB }}" width="100%" role="img" aria-label="Mapa konsumpcji w Europie. Kliknij kraj, aby go wybrać." style="display:block;height:auto;border-radius:12px;background:#0a1429">
+              <sc-for list="{{ mapShapes }}" as="s" hint-placeholder-count="70">
+                <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round" onClick="{{ s.pick }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" style="cursor:pointer"/>
+              </sc-for>
+            </svg>
+            <sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;transform:translate(-50%,-115%);pointer-events:none;{{ tipStyle }}">
+              <div style="background:#0b1530;border:1px solid #2a3d6b;border-radius:10px;padding:8px 12px;white-space:nowrap;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,0.45)">
+                <div style="font-size:13px;font-weight:800">{{ tipName }}</div>
+                <div style="font-size:12px;color:#e6eeff">{{ tipVal }} <span style="color:{{ tipDc }};font-weight:700">{{ tipDelta }}</span></div>
+                <div style="font-size:11px;color:#a9b9d6">{{ tipNote }}</div>
+              </div>
+            </div>
+            </sc-if>
+            <div style="position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:4px">
+              <button type="button" aria-label="Przybliż mapę" onClick="{{ zoomIn }}" style="width:34px;height:34px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:18px;font-weight:700;line-height:1;padding:0">+</button>
+              <button type="button" aria-label="Oddal mapę" onClick="{{ zoomOut }}" style="width:34px;height:34px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:18px;font-weight:700;line-height:1;padding:0">−</button>
+            </div>
+          </div>
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#c4d2ea;justify-content:center">
+            <div style="font-size:13px;font-weight:700;color:#e6eeff;line-height:1.3">Konsumpcja<br>({{ ul }})</div>
+            <sc-for list="{{ legend }}" as="l" hint-placeholder-count="5">
+              <span style="display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:18px;height:18px;border-radius:4px;border:1px solid #2a3d6b;box-sizing:border-box;background:{{ l.color }}"></span>{{ l.label }}</span>
+            </sc-for>
+            <span style="display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:18px;height:18px;border-radius:4px;border:2px solid #ffb454;box-sizing:border-box"></span>Wybrany</span>
+          </div>
+        </div>
+      </section>
+
+      <section style="flex:1.5 1 520px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h2 style="margin:0;font-size:17px;font-weight:700">{{ wfTitle }}</h2>
+          <div style="display:flex;border:1px solid #1c3166;border-radius:10px;overflow:hidden">
+            <button type="button" onClick="{{ setMt }}" style="height:34px;padding:0 16px;border:0;font-size:13px;{{ mtStyle }}">Mt</button>
+            <button type="button" onClick="{{ setKbd }}" style="height:34px;padding:0 16px;border:0;font-size:13px;{{ kbdStyle }}">kb/d</button>
+          </div>
+        </div>
+        <sc-if value="{{ noCons }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:30px 10px;text-align:center;color:#a9b9d6;font-size:14px">Brak danych o konsumpcji tego produktu dla wybranego kraju i roku.</div>
+        </sc-if>
+        <sc-if value="{{ hasWf }}" hint-placeholder-val="{{ true }}">
+          <svg viewBox="0 0 700 300" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto">
+            <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="5">
+              <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
+              <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="12" text-anchor="end">{{ t.label }}</text>
+            </sc-for>
+            <sc-for list="{{ conns }}" as="c" hint-placeholder-count="3">
+              <line x1="{{ c.x1 }}" x2="{{ c.x2 }}" y1="{{ c.y }}" y2="{{ c.y }}" stroke="#6b7fa6" stroke-width="1" stroke-dasharray="4 4"/>
+            </sc-for>
+            <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+              <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="5" fill="{{ b.color }}"/>
+              <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="14" font-weight="700" text-anchor="middle">{{ b.lbl }}</text>
+              <text x="{{ b.cx }}" y="272" fill="#a9b9d6" font-size="12" font-weight="600" text-anchor="middle">{{ b.c1 }}</text>
+              <text x="{{ b.cx }}" y="287" fill="#a9b9d6" font-size="12" font-weight="600" text-anchor="middle">{{ b.c2 }}</text>
+            </sc-for>
+          </svg>
+        </sc-if>
+        <div style="font-size:12px;color:#a9b9d6;line-height:1.55">{{ wfNote }}</div>
+      </section>
+    </div>
+
+    <!-- flows + donuts -->
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+
+      <section style="flex:2 1 520px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-size:17px;font-weight:700">{{ flowTitle }}</h2>
+        <sc-if value="{{ noTrade }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:24px 10px;color:#a9b9d6;font-size:14px;line-height:1.6">IEA MODS publikuje dane handlowe tylko dla krajów OECD (w Europie: 27 krajów). Dla tego kraju pokazujemy wyłącznie konsumpcję.</div>
+        </sc-if>
+        <sc-if value="{{ hasTrade }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+            <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:12px;font-weight:700;color:#5eead4;letter-spacing:0.06em;white-space:nowrap">IMPORT Z</div>
+              <sc-for list="{{ imports }}" as="p" hint-placeholder-count="6">
+                <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                  <span style="flex:0 0 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15;width:92px">
+                    <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
+                    <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
+                  </span>
+                  <span style="flex:1;display:flex;justify-content:flex-end"><span style="height:14px;border-radius:7px 0 0 7px;background:linear-gradient(90deg,rgba(45,212,191,0.25),#2dd4bf);width:{{ p.w }}"></span></span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="order:-1;flex:1 1 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+              <div style="position:relative;width:100%;max-width:720px">
+              <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
+                <defs>
+                  <marker id="ahI" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+                  <marker id="ahE" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
+                </defs>
+                <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
+                  <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
+                </sc-for>
+                <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                </sc-for>
+              </svg>
+              <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
+                <div style="position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;background:rgba(11,21,48,0.94);border:1px solid {{ l.color }};border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.4;color:#e6eeff;{{ l.pos }}">{{ l.name }}<div style="color:{{ l.color }};font-weight:600">{{ l.val }}</div></div>
+              </sc-for>
+              </div>
+              <div style="font-size:11px;color:#8a99b8">Przy strzałkach są wolumeny. Kliknij strzałkę lub kraj z listy, aby zobaczyć szczegóły.</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b9d6"><span style="padding:3px 9px;border-radius:7px;background:#10306e;color:#ffffff;font-weight:800">{{ nodeCode }}</span>konsumpcja {{ nodeVal }}</div>
+            </div>
+            <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:12px;font-weight:700;color:#ffc978;letter-spacing:0.06em;white-space:nowrap">EKSPORT DO</div>
+              <sc-for list="{{ exports }}" as="p" hint-placeholder-count="6">
+                <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
+                  <span style="flex:1;display:flex;justify-content:flex-start"><span style="height:14px;border-radius:0 7px 7px 0;background:linear-gradient(270deg,rgba(255,180,84,0.25),#ffb454);width:{{ p.w }}"></span></span>
+                  <span style="flex:0 0 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15;width:92px;text-align:right">
+                    <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
+                    <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
+                  </span>
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+
+      <section style="flex:1 1 280px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy importowi</h2>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="position:relative;width:140px;height:140px;flex:0 0 140px">
+            <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Struktura importu wg kraju pochodzenia" style="display:block">
+              <circle cx="70" cy="70" r="52" fill="none" stroke="#17284d" stroke-width="20"/>
+              <sc-for list="{{ impSegs }}" as="s" hint-placeholder-count="6">
+                <circle cx="70" cy="70" r="52" fill="none" stroke="{{ s.color }}" stroke-width="20" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.off }}" transform="rotate(-90 70 70)"/>
+              </sc-for>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">
+              <span style="font-size:18px;font-weight:800">{{ impTotal }}</span>
+              <span style="font-size:12px;color:#a9b9d6">Import</span>
+            </div>
+          </div>
+          <div style="flex:1 1 130px;min-width:0;display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ impSegs }}" as="s" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+                <span style="width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:{{ s.color }}"></span>
+                <span style="flex:1;min-width:0;color:#c4d2ea">{{ s.name }}</span>
+                <span style="font-weight:700">{{ s.pct }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section style="flex:1 1 280px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy eksportowi</h2>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="position:relative;width:140px;height:140px;flex:0 0 140px">
+            <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Struktura eksportu wg kraju przeznaczenia" style="display:block">
+              <circle cx="70" cy="70" r="52" fill="none" stroke="#17284d" stroke-width="20"/>
+              <sc-for list="{{ expSegs }}" as="s" hint-placeholder-count="6">
+                <circle cx="70" cy="70" r="52" fill="none" stroke="{{ s.color }}" stroke-width="20" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.off }}" transform="rotate(-90 70 70)"/>
+              </sc-for>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">
+              <span style="font-size:18px;font-weight:800">{{ expTotal }}</span>
+              <span style="font-size:12px;color:#a9b9d6">Eksport</span>
+            </div>
+          </div>
+          <div style="flex:1 1 130px;min-width:0;display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ expSegs }}" as="s" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+                <span style="width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:{{ s.color }}"></span>
+                <span style="flex:1;min-width:0;color:#c4d2ea">{{ s.name }}</span>
+                <span style="font-weight:700">{{ s.pct }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    </div>
+
+    <section aria-label="Opis jednostek" style="box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:17px;font-weight:700">Opis jednostek</h2>
+        <span style="padding:3px 10px;border-radius:999px;background:#10306e;color:#ffffff;font-size:12px;font-weight:700">Wybrana: {{ ul }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+        <div style="border:1px solid #1c3166;border-radius:14px;padding:14px;background:#0b1530;display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:18px;font-weight:800">Mt</div>
+          <div style="font-size:13px;font-weight:700;color:#c4d2ea">milion ton</div>
+          <div style="font-size:12.5px;line-height:1.55;color:#a9b9d6">Roczna masa paliwa. 1 Mt = 1 000 kt = 1 000 000 t. Wszystkie słupki bilansu, przepływy handlowe i mapa używają tej samej jednostki.</div>
+        </div>
+        <div style="border:1px solid #1c3166;border-radius:14px;padding:14px;background:#0b1530;display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:18px;font-weight:800">kt</div>
+          <div style="font-size:13px;font-weight:700;color:#c4d2ea">tysiąc ton</div>
+          <div style="font-size:12.5px;line-height:1.55;color:#a9b9d6">Jednostka danych źródłowych IEA (bilans produktów oraz import i eksport wg partnera), sumowana z miesięcy do roku. 1 kt = 0,001 Mt.</div>
+        </div>
+        <div style="border:1px solid #1c3166;border-radius:14px;padding:14px;background:#0b1530;display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:18px;font-weight:800">kb/d</div>
+          <div style="font-size:13px;font-weight:700;color:#c4d2ea">tysiące baryłek dziennie</div>
+          <div style="font-size:12.5px;line-height:1.55;color:#a9b9d6">Średnie roczne tempo zużycia. W tej jednostce IEA podaje popyt (GLOBALDEM) także dla krajów spoza OECD. Przeliczenie: kb/d = kt × baryłek na tonę ÷ 365.</div>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700">Przelicznik baryłek na tonę i 1 Mt w kb/d</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+        <sc-for list="{{ unitRows }}" as="u" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #1c3166;border-radius:12px;padding:10px 12px;background:#0b1530;font-size:13px">
+            <span style="color:#c4d2ea;font-weight:700">{{ u.name }}</span>
+            <span style="color:#a9b9d6;text-align:right">{{ u.bbl }} bbl/t<br>1 Mt ≈ {{ u.kbd }} kb/d</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    </div>
+    </sc-if>
+
+    <!-- VIEW: Produkty -->
+    <sc-if value="{{ vProducts }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 style="margin:0;font-size:22px;font-weight:800">{{ viewHead }}</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <sc-for list="{{ prodCards }}" as="p" hint-placeholder-count="4">
+          <button type="button" onClick="{{ p.pick }}" style="text-align:left;background:#0e1830;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;color:#e6eeff;{{ p.style }}">
+            <span style="font-size:14px;font-weight:700;color:#a9b9d6">{{ p.name }}</span>
+            <span style="font-size:28px;font-weight:800">{{ p.val }}</span>
+            <span style="font-size:13px;font-weight:700;color:{{ p.dc }}">{{ p.delta }}</span>
+            <span style="font-size:12px;color:#a9b9d6;line-height:1.5">{{ p.sub }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <h3 style="margin:0;font-size:17px;font-weight:700">Bilans produktów ({{ ul }}) — kliknij kartę, aby otworzyć przegląd produktu</h3>
+        <div style="overflow-x:auto">
+          <div style="min-width:760px;display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:minmax(170px,1.6fr) repeat(6,minmax(84px,1fr));gap:8px;padding:10px 12px;font-size:12px;font-weight:700;color:#a9b9d6;border-bottom:1px solid #1c2b4d">
+              <span>Produkt</span><span>Konsumpcja</span><span>Produkcja</span><span>Import</span><span>Eksport</span><span>Saldo (eks. − imp.)</span><span>Import netto / konsumpcja</span>
+            </div>
+            <sc-for list="{{ prodRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:minmax(170px,1.6fr) repeat(6,minmax(84px,1fr));gap:8px;align-items:center;padding:12px;font-size:14px;border-bottom:1px solid #16264a">
+                <span style="font-weight:700">{{ r.name }}</span><span>{{ r.cons }}</span><span>{{ r.ref }}</span><span>{{ r.imp }}</span><span>{{ r.exp }}</span><span>{{ r.bal }}</span><span>{{ r.dep }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    <!-- VIEW: Kraje -->
+    <sc-if value="{{ vCountries }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 style="margin:0;font-size:22px;font-weight:800">{{ viewHead }}</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span style="font-size:13px;color:#a9b9d6;font-weight:600">Sortuj wg:</span>
+        <sc-for list="{{ sortBtns }}" as="s" hint-placeholder-count="4">
+          <button type="button" onClick="{{ s.pick }}" style="height:38px;padding:0 16px;border-radius:999px;border:1px solid #1c3166;font-size:13px;{{ s.style }}">{{ s.label }}</button>
+        </sc-for>
+      </div>
+      <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;gap:4px">
+        <div style="overflow-x:auto">
+          <div style="min-width:760px;display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:36px minmax(170px,2fr) repeat(5,minmax(80px,1fr));gap:8px;padding:10px 12px;font-size:12px;font-weight:700;color:#a9b9d6;border-bottom:1px solid #1c2b4d">
+              <span>#</span><span>Kraj (kliknij, aby otworzyć)</span><span>Konsumpcja ({{ ul }})</span><span>Import</span><span>Eksport</span><span>Saldo</span><span>Import netto / kons.</span>
+            </div>
+            <sc-for list="{{ cRows }}" as="r" hint-placeholder-count="12">
+              <div style="display:grid;grid-template-columns:36px minmax(170px,2fr) repeat(5,minmax(80px,1fr));gap:8px;align-items:center;padding:8px 12px;font-size:14px;border-bottom:1px solid #16264a;{{ r.style }}">
+                <span style="color:#8fa3c4">{{ r.rank }}</span>
+                <button type="button" onClick="{{ r.pick }}" style="background:transparent;border:0;padding:0;color:#e6eeff;text-align:left;display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">
+                  <span>{{ r.name }} <span style="font-weight:500;color:#8fa3c4">{{ r.code }}</span></span>
+                  <span style="display:block;height:5px;border-radius:3px;background:#2f7bff;width:{{ r.w }}"></span>
+                </button>
+                <span>{{ r.cons }}</span><span>{{ r.imp }}</span><span>{{ r.exp }}</span><span>{{ r.net }}</span><span>{{ r.dep }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+      <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Import, eksport i saldo są dostępne tylko dla krajów OECD (27 w Europie). Import netto / konsumpcja poniżej zera oznacza eksportera netto.</div>
+    </div>
+    </sc-if>
+
+    <!-- VIEW: Przepływy handlowe -->
+    <sc-if value="{{ vFlows }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 style="margin:0;font-size:22px;font-weight:800">{{ viewHead }}</h2>
+      <sc-if value="{{ noTrade }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:24px;border:1px solid #1c2b4d;border-radius:18px;background:#0e1830;color:#a9b9d6;font-size:14px;line-height:1.6">IEA MODS publikuje dane handlowe tylko dla krajów OECD. Wybierz kraj z listy, np. Polskę, Niemcy lub Włochy.</div>
+      </sc-if>
+      <sc-if value="{{ hasTrade }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+            <h3 style="margin:0;font-size:17px;font-weight:700;color:#5eead4">Import — kraje pochodzenia ({{ ul }})</h3>
+            <div style="overflow-x:auto">
+              <div style="min-width:700px;display:flex;flex-direction:column;gap:4px">
+                <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;padding:6px 4px;font-size:12px;font-weight:700;color:#a9b9d6">
+                  <span>Kraj</span>
+                  <sc-for list="{{ yearHead }}" as="y" hint-placeholder-count="7"><span style="text-align:right;{{ y.style }}">{{ y.y }}</span></sc-for>
+                </div>
+                <sc-for list="{{ impMatrix }}" as="r" hint-placeholder-count="6">
+                  <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;align-items:center;font-size:13px;{{ r.rowStyle }}">
+                    <span style="font-weight:700;padding:6px 4px">{{ r.name }} <span style="font-weight:500;color:#8fa3c4">{{ r.code }}</span></span>
+                    <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span style="padding:6px 8px;border-radius:6px;text-align:right;{{ c.style }}">{{ c.v }}</span></sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+            <h3 style="margin:0;font-size:17px;font-weight:700;color:#ffc978">Eksport — kraje przeznaczenia ({{ ul }})</h3>
+            <div style="overflow-x:auto">
+              <div style="min-width:700px;display:flex;flex-direction:column;gap:4px">
+                <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;padding:6px 4px;font-size:12px;font-weight:700;color:#a9b9d6">
+                  <span>Kraj</span>
+                  <sc-for list="{{ yearHead }}" as="y" hint-placeholder-count="7"><span style="text-align:right;{{ y.style }}">{{ y.y }}</span></sc-for>
+                </div>
+                <sc-for list="{{ expMatrix }}" as="r" hint-placeholder-count="6">
+                  <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;align-items:center;font-size:13px;{{ r.rowStyle }}">
+                    <span style="font-weight:700;padding:6px 4px">{{ r.name }} <span style="font-weight:500;color:#8fa3c4">{{ r.code }}</span></span>
+                    <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span style="padding:6px 8px;border-radius:6px;text-align:right;{{ c.style }}">{{ c.v }}</span></sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+          <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Pokazano do 8 największych partnerów w latach 2019–2025 (IEA publikuje po 5 największych w każdym roku). Pusta komórka „–” oznacza rok, w którym partner nie był w piątce największych. Wiersz „Razem” to całkowity import lub eksport.</div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- VIEW: Zapasy -->
+    <sc-if value="{{ vStocks }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 style="margin:0;font-size:22px;font-weight:800">{{ viewHead }}</h2>
+      <sc-if value="{{ noStocks }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:24px;border:1px solid #1c2b4d;border-radius:18px;background:#0e1830;color:#a9b9d6;font-size:14px;line-height:1.6">Dane o zapasach IEA MODS obejmują tylko kraje OECD. Wybierz kraj z listy, np. Polskę, Niemcy lub Włochy.</div>
+      </sc-if>
+      <sc-if value="{{ hasStocks }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+            <sc-for list="{{ stockKpis }}" as="k" hint-placeholder-count="3">
+              <div style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:13px;color:#a9b9d6;font-weight:600">{{ k.label }}</span>
+                <span style="font-size:26px;font-weight:800">{{ k.val }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px">
+            <h3 style="margin:0;font-size:17px;font-weight:700">Zapasy na koniec roku (Mt)</h3>
+            <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ stockAria }}" style="display:block;height:auto">
+              <sc-for list="{{ stockTicks }}" as="t" hint-placeholder-count="5">
+                <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
+                <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="12" text-anchor="end">{{ t.label }}</text>
+              </sc-for>
+              <sc-for list="{{ stockBars }}" as="b" hint-placeholder-count="7">
+                <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="5" fill="{{ b.color }}"/>
+                <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="13" font-weight="700" text-anchor="middle">{{ b.lbl }}</text>
+                <text x="{{ b.cx }}" y="176" fill="#a9b9d6" font-size="12" font-weight="600" text-anchor="middle">{{ b.yr }}</text>
+              </sc-for>
+            </svg>
+          </section>
+          <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px">
+            <h3 style="margin:0;font-size:17px;font-weight:700">Zmiana zapasów w roku (Mt; „+” wzrost, „−” spadek)</h3>
+            <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ chgAria }}" style="display:block;height:auto">
+              <sc-for list="{{ chgTicks }}" as="t" hint-placeholder-count="5">
+                <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
+                <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="12" text-anchor="end">{{ t.label }}</text>
+              </sc-for>
+              <sc-for list="{{ chgBars }}" as="b" hint-placeholder-count="7">
+                <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="4" fill="{{ b.color }}"/>
+                <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="13" font-weight="700" text-anchor="middle">{{ b.lbl }}</text>
+                <text x="{{ b.cx }}" y="176" fill="#a9b9d6" font-size="12" font-weight="600" text-anchor="middle">{{ b.yr }}</text>
+              </sc-for>
+            </svg>
+          </section>
+          <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Zapasy w terytorium kraju (przemysłowe i rządowe) na koniec grudnia. Zapasy to wolumen, więc ten widok jest zawsze w Mt, niezależnie od wybranej jednostki. Pokrycie konsumpcji = zapasy / dzienna konsumpcja.</div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- VIEW: Raporty -->
+    <sc-if value="{{ vReports }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 style="margin:0;font-size:22px;font-weight:800">{{ viewHead }}</h2>
+      <section style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <h3 style="margin:0;font-size:17px;font-weight:700">Bilans roczny ({{ ul }})</h3>
+        <div style="overflow-x:auto">
+          <div style="min-width:700px;display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:minmax(190px,1.8fr) repeat(7,minmax(64px,1fr));gap:6px;padding:8px 4px;font-size:12px;font-weight:700;color:#a9b9d6;border-bottom:1px solid #1c2b4d">
+              <span>Pozycja</span>
+              <sc-for list="{{ yearHead }}" as="y" hint-placeholder-count="7"><span style="text-align:right;{{ y.style }}">{{ y.y }}</span></sc-for>
+            </div>
+            <sc-for list="{{ repRows }}" as="r" hint-placeholder-count="7">
+              <div style="display:grid;grid-template-columns:minmax(190px,1.8fr) repeat(7,minmax(64px,1fr));gap:6px;align-items:center;padding:6px 4px;font-size:14px;border-bottom:1px solid #16264a;{{ r.rowStyle }}">
+                <span>{{ r.label }}</span>
+                <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span style="text-align:right;padding:4px 6px;border-radius:6px;{{ c.style }}">{{ c.v }}</span></sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+      <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Konsumpcja = produkcja + import + transfery + zmiana zapasów (+ = spadek zapasów) + bunkry i inne − eksport. „Bunkry i inne” to bunkry morskie, różnice statystyczne i drobne pozycje bilansu. Kolumna wybranego roku jest podświetlona.</div>
+    </div>
+    </sc-if>
+
+    <!-- footer -->
+    <div style="border-top:1px solid #16264a;padding-top:16px;font-size:12px;color:#a9b9d6;line-height:1.6">
+      Źródło: IEA Monthly Oil Data Service (MODS) — Monthly Oil Balance: Product (bilans, kt), Imports i Exports by trading country (partnerzy handlowi) oraz Global Demand by Product (kb/d, dla krajów spoza OECD). Dane miesięczne zsumowane do roku; bilans i handel obejmują tylko kraje OECD. Wartości w kb/d i konsumpcja spoza OECD przeliczone wg przybliżonej gęstości produktu. „Ropa naftowa" i produkty pośrednie nie są uwzględnione. Rok 2025 to ostatni pełny rok.
+    </div>
+  </main>
+</div>
+</script>
+<script>/* Minimalny silnik szablonów .dc.html dla zwykłej przeglądarki.
+   Obsługuje: {{ pola }} (ścieżki z kropką), <sc-for list as>, <sc-if value>, zdarzenia onClick/onInput/onChange/onMouseEnter/onMouseLeave. */
+(function () {
+  var VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1 };
+  var EVENTS = { onclick: 'click', oninput: 'input', onchange: 'change', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var ONE = /^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/;
+
+  function lookup(scope, path) {
+    var v = scope; var parts = path.split('.');
+    for (var i = 0; i < parts.length; i += 1) { if (v == null) { return undefined; } v = v[parts[i]]; }
+    return v;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escA(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
+  function str(v) { return v == null || v === false ? '' : String(v); }
+
+  window.DCLogic = function DCLogic() { this.state = {}; };
+  window.DCLogic.prototype.setState = function (o) {
+    var changed = false;
+    for (var k in o) { if (this.state[k] !== o[k]) { changed = true; } }
+    if (!changed) { return; }
+    Object.assign(this.state, o);
+    window.__dcSchedule();
+  };
+
+  window.dcStart = function (tplText, rootEl, CompCls) {
+    tplText = tplText.replace(/<sc-for\b/g, '<template data-sc="for"').replace(/<\/sc-for>/g, '</template>')
+      .replace(/<sc-if\b/g, '<template data-sc="if"').replace(/<\/sc-if>/g, '</template>');
+    var doc = new DOMParser().parseFromString('<!doctype html><body>' + tplText + '</body>', 'text/html');
+    var tplRoot = doc.body;
+    var comp = new CompCls();
+    var handlers = {}; var hid = 0;
+
+    function kids(node) {
+      return (node.content ? node.content.childNodes : node.childNodes);
+    }
+    function emitKids(node, scope) {
+      var out = ''; var c = kids(node);
+      for (var i = 0; i < c.length; i += 1) { out += emit(c[i], scope); }
+      return out;
+    }
+    function emit(node, scope) {
+      if (node.nodeType === 3) {
+        return node.nodeValue.replace(HOLE, function (_, p) { return esc(str(lookup(scope, p))); });
+      }
+      if (node.nodeType !== 1) { return ''; }
+      var tag = node.localName;
+      if (tag === 'template' && node.getAttribute('data-sc') === 'for') {
+        var lm = /\{\{\s*([\w.$]+)\s*\}\}/.exec(node.getAttribute('list') || '');
+        var list = lm ? lookup(scope, lm[1]) : null; var alias = node.getAttribute('as');
+        var out = '';
+        if (Array.isArray(list)) {
+          for (var i = 0; i < list.length; i += 1) {
+            var s = Object.create(scope); s[alias] = list[i]; s.$index = i;
+            out += emitKids(node, s);
+          }
+        }
+        return out;
+      }
+      if (tag === 'template' && node.getAttribute('data-sc') === 'if') {
+        var vm = /\{\{\s*([\w.$]+)\s*\}\}/.exec(node.getAttribute('value') || '');
+        return vm && lookup(scope, vm[1]) ? emitKids(node, scope) : '';
+      }
+      var attrs = '';
+      for (var a = 0; a < node.attributes.length; a += 1) {
+        var at = node.attributes[a]; var name = at.name; var val = at.value;
+        var low = name.toLowerCase();
+        if (low.indexOf('hint-') === 0) { continue; }
+        var one = ONE.exec(val);
+        if (EVENTS[low]) {
+          var fn = one ? lookup(scope, one[1]) : null;
+          if (typeof fn === 'function') { hid += 1; handlers[hid] = fn; attrs += ' data-ev-' + EVENTS[low] + '="' + hid + '"'; }
+          continue;
+        }
+        if (tag === 'select' && low === 'value' && one) { attrs += ' data-selval="' + escA(str(lookup(scope, one[1]))) + '"'; continue; }
+        if (one) {
+          var v = lookup(scope, one[1]);
+          if (v === false || v == null) {
+            if (low.indexOf('aria-') === 0) { attrs += ' ' + name + '="false"'; }
+            continue;
+          }
+          if (v === true) { attrs += ' ' + name + '="' + (low.indexOf('aria-') === 0 ? 'true' : '') + '"'; continue; }
+          attrs += ' ' + name + '="' + escA(String(v)) + '"';
+        } else {
+          attrs += ' ' + name + '="' + escA(val.replace(HOLE, function (_, p) { return str(lookup(scope, p)); })) + '"';
+        }
+      }
+      if (VOID[tag]) { return '<' + tag + attrs + '>'; }
+      return '<' + tag + attrs + '>' + emitKids(node, scope) + '</' + tag + '>';
+    }
+
+    var pending = false; var first = true;
+    function render() {
+      pending = false;
+      var scope = comp.renderVals();
+      var ae = document.activeElement; var keep = null;
+      if (ae && ae.tagName === 'INPUT' && rootEl.contains(ae)) {
+        keep = { label: ae.getAttribute('aria-label'), value: ae.value, s: ae.selectionStart, e: ae.selectionEnd };
+      }
+      handlers = {}; hid = 0;
+      rootEl.innerHTML = emitKids(tplRoot, scope);
+      var sels = rootEl.querySelectorAll('select[data-selval]');
+      for (var i = 0; i < sels.length; i += 1) { sels[i].value = sels[i].getAttribute('data-selval'); }
+      if (keep) {
+        var inp = rootEl.querySelector('input[aria-label="' + keep.label + '"]');
+        if (inp) { inp.value = keep.value; inp.focus(); try { inp.setSelectionRange(keep.s, keep.e); } catch (x) { /* ignore */ } }
+      }
+      if (first) { first = false; if (comp.componentDidMount) { comp.componentDidMount(); } }
+    }
+    window.__dcSchedule = function () { if (!pending) { pending = true; (window.requestAnimationFrame || setTimeout)(render); } };
+
+    function fire(type, ev, el) {
+      var id = el && el.getAttribute('data-ev-' + type);
+      if (id && handlers[id]) { handlers[id](ev); }
+    }
+    ['click', 'input', 'change'].forEach(function (t) {
+      rootEl.addEventListener(t, function (ev) {
+        var el = ev.target.closest ? ev.target.closest('[data-ev-' + t + ']') : null; fire(t, ev, el);
+      });
+    });
+    rootEl.addEventListener('mouseover', function (ev) {
+      var el = ev.target.closest ? ev.target.closest('[data-ev-mouseenter]') : null;
+      if (el && !(ev.relatedTarget && el.contains(ev.relatedTarget))) { fire('mouseenter', ev, el); }
+    });
+    rootEl.addEventListener('mouseout', function (ev) {
+      var el = ev.target.closest ? ev.target.closest('[data-ev-mouseleave]') : null;
+      if (el && !(ev.relatedTarget && el.contains(ev.relatedTarget))) { fire('mouseleave', ev, el); }
+    });
+    render();
+  };
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    fetch('data/petroflow-data.json')
+      .then((r) => { if (!r.ok) { throw new Error('http'); } return r.json(); })
+      .then((d) => this.setState({ data: d }))
+      .catch(() => this.setState({ err: true }));
+    fetch('assets/europe-geo.json')
+      .then((r) => { if (!r.ok) { throw new Error('http'); } return r.json(); })
+      .then((g) => this.setState({ geo: g }))
+      .catch(() => {});
+  }
+
+  renderVals() {
+    const st = Object.assign({ prod: 'MG', year: 2025, ctry: 'PL', unit: 'mt', view: 'overview', sortKey: 'cons', data: null, err: false, zoom: 1, hover: null, geo: null }, this.state || {});
+    const D = st.data;
+    const getD = () => (this.state && this.state.data) || null;
+    const btnOn = 'background:#2f7bff;color:#06152e;font-weight:800;';
+    const btnOff = 'background:#0b1530;color:#c4d2ea;font-weight:700;';
+    const NAV = [
+      ['overview', 'Przegląd', 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z'],
+      ['products', 'Produkty', 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'],
+      ['countries', 'Kraje', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],
+      ['flows', 'Przepływy handlowe', 'M4 8h14l-3-3M20 16H6l3 3'],
+      ['stocks', 'Zapasy', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'],
+      ['reports', 'Raporty', 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6']
+    ];
+    const TABICON = {
+      MG: 'M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 21h10M7 8h6M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3',
+      ON: 'M2 6h11v10H2zM13 9h5l3 3v4h-8M6 19a1.5 1.5 0 1 0 .01 0M17 19a1.5 1.5 0 1 0 .01 0',
+      JET: 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z',
+      LPG: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 0z'
+    };
+    const out = {
+      navItems: NAV.map((n) => ({
+        label: n[1], icon: n[2], cur: st.view === n[0] ? 'page' : undefined,
+        style: st.view === n[0] ? 'background:linear-gradient(90deg,#1f5fe0,#2f7bff);color:#ffffff;font-weight:700;' : 'background:transparent;color:#a9b9d6;font-weight:600;',
+        pick: () => this.setState({ view: n[0] })
+      })),
+      vOverview: st.view === 'overview', vProducts: st.view === 'products', vCountries: st.view === 'countries',
+      vFlows: st.view === 'flows', vStocks: st.view === 'stocks', vReports: st.view === 'reports',
+      zoomIn: () => this.setState({ zoom: Math.min(3.3, ((this.state && this.state.zoom) || 1) * 1.8) }),
+      zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
+      hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
+      fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
+      viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
+      hasStocks: false, noStocks: false, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
+      loading: !D && !st.err, error: !!st.err,
+      title: '', subtitle: '', year: String(st.year), ctry: st.ctry,
+      yearOpts: [], ctryOpts: [], tabs: [], kpis: [], tiles: [], legend: [],
+      mapTitle: '', wfTitle: '', wfAria: '', wfNote: '', ticks: [], conns: [], bars: [],
+      hasWf: false, noCons: false, hasTrade: false, noTrade: false,
+      unitRows: [], ul: st.unit === 'mt' ? 'Mt' : 'kb/d',
+      flowTitle: 'Przepływy handlowe', imports: [], exports: [], nodeCode: '', nodeVal: '',
+      impSegs: [], expSegs: [], impTotal: '—', expTotal: '—',
+      mtStyle: st.unit === 'mt' ? btnOn : btnOff, kbdStyle: st.unit === 'kbd' ? btnOn : btnOff,
+      setMt: () => this.setState({ unit: 'mt' }),
+      setKbd: () => this.setState({ unit: 'kbd' }),
+      onYear: (e) => this.setState({ year: parseInt(e.target.value, 10) }),
+      onCtry: (e) => this.setState({ ctry: e.target.value }),
+      onSearch: (e) => {
+        const dd = getD();
+        const q = ((e && e.target && e.target.value) || '').trim().toLowerCase();
+        if (!dd || !q) { return; }
+        const keys = Object.keys(dd.ctry);
+        const hit = keys.find((c) => dd.ctry[c].n.toLowerCase().indexOf(q) === 0) || keys.find((c) => dd.ctry[c].n.toLowerCase().indexOf(q) >= 0);
+        if (hit) { this.setState({ ctry: hit }); }
+      }
+    };
+    if (!D) { return out; }
+
+    const unit = st.unit;
+    const ul = unit === 'mt' ? 'Mt' : 'kb/d';
+    const prod = D.prods.find((p) => p.k === st.prod) || D.prods[0];
+    const bbl = prod.bbl;
+    const yi = D.years.indexOf(st.year);
+    const cname = D.ctry[st.ctry].n;
+    const nf = (v, d) => v.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const conv = (kt) => (unit === 'mt' ? kt / 1000 : (kt * bbl) / 365);
+    const fv = (x) => {
+      if (x === 0) { return '0'; }
+      const a = Math.abs(x);
+      const d = unit === 'mt' ? (a >= 10 ? 1 : (a >= 0.1 ? 2 : 3)) : (a >= 10 ? 0 : (a >= 1 ? 1 : 2));
+      return nf(x, d);
+    };
+    const sg = (x) => (x > 0 ? '+' : (x < 0 ? '−' : '')) + fv(Math.abs(x));
+    const demKt = (c, i) => {
+      const bq = D.bal && D.bal[prod.k] && D.bal[prod.k][c];
+      if (bq && bq.gd[i] !== null && bq.gd[i] !== undefined) { return bq.gd[i]; }
+      const a = D.dem[prod.k] && D.dem[prod.k][c];
+      if (!a || a[i] === null || a[i] === undefined) { return null; }
+      return (a[i] * 365) / bbl;
+    };
+    const hasTrade = D.ctry[st.ctry].t === 1;
+    const zeros = D.years.map(() => 0);
+    const impS = hasTrade ? ((D.imp[prod.k] && D.imp[prod.k][st.ctry]) || zeros) : null;
+    const expS = hasTrade ? ((D.exp[prod.k] && D.exp[prod.k][st.ctry]) || zeros) : null;
+
+    out.title = cname + ' — rynek produktów naftowych';
+    out.subtitle = 'Konsumpcja, handel i bilans na tle Europy · ' + prod.n + ' · rok ' + st.year;
+    out.yearOpts = D.years.map((y) => ({ v: String(y), t: String(y) }));
+    out.ctryOpts = Object.keys(D.ctry).map((c) => ({ v: c, t: D.ctry[c].n })).sort((a, b) => a.t.localeCompare(b.t, 'pl'));
+    out.tabs = D.prods.map((p) => ({
+      name: p.n, sel: p.k === prod.k, icon: TABICON[p.k] || TABICON.MG,
+      style: p.k === prod.k ? 'border:1px solid #2f7bff;background:linear-gradient(90deg,#1f5fe0,#2f7bff);color:#ffffff;font-weight:700;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;',
+      pick: () => this.setState({ prod: p.k })
+    }));
+
+    // KPI cards
+    const mkKpi = (label, series, signed, pct, icon, bg, fg) => {
+      const cur = series ? series[yi] : null;
+      const prev = series && yi > 0 ? series[yi - 1] : null;
+      let val = '—'; let delta = ''; let dcolor = '#5eead4';
+      if (!series) { delta = 'brak danych handlowych'; dcolor = '#a9b9d6'; }
+      if (cur !== null && cur !== undefined) { val = (signed ? sg(conv(cur)) : fv(conv(cur))) + ' ' + ul; }
+      if (series && cur !== null && cur !== undefined && prev !== null && prev !== undefined) {
+        if (pct) {
+          if (prev !== 0) {
+            const p = ((cur - prev) / Math.abs(prev)) * 100;
+            delta = (p >= 0 ? '▲ +' : '▼ −') + nf(Math.abs(p), 1) + '% r/r'; dcolor = p >= 0 ? '#5eead4' : '#ffb454';
+          }
+        } else {
+          const df = cur - prev;
+          delta = (df >= 0 ? '▲ ' : '▼ ') + sg(conv(df)) + ' ' + ul + ' r/r'; dcolor = df >= 0 ? '#5eead4' : '#ffb454';
+        }
+      }
+      let spark = '';
+      if (series) {
+        const vals = series.map((v) => (v === null || v === undefined ? null : conv(v)));
+        const ok = vals.filter((v) => v !== null);
+        if (ok.length > 1) {
+          const mn = Math.min.apply(null, ok); const mx = Math.max.apply(null, ok); const rg = (mx - mn) || 1;
+          spark = vals.map((v, i) => (v === null ? '' : (2 + (i * 80) / (vals.length - 1)).toFixed(1) + ',' + (36 - ((v - mn) / rg) * 30).toFixed(1))).filter((s) => s).join(' ');
+        }
+      }
+      return { label, val, delta, dcolor, spark, icon, bg, fg };
+    };
+    const consS = D.years.map((y, i) => demKt(st.ctry, i));
+    const balS = hasTrade ? D.years.map((y, i) => expS[i] - impS[i]) : null;
+    out.kpis = [
+      mkKpi('Konsumpcja (' + st.year + ')', consS, false, true, 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z', '#12306b', '#7dbbff'),
+      mkKpi('Import (' + st.year + ')', impS, false, true, 'M12 3v12M7 10l5 5 5-5M4 20h16', '#2d1c5e', '#c9b0ff'),
+      mkKpi('Eksport (' + st.year + ')', expS, false, true, 'M12 15V3M7 8l5-5 5 5M4 20h16', '#4a3210', '#ffc978'),
+      mkKpi('Saldo handlowe (eksport − import)', balS, true, false, 'M12 4v16M6 20h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z', '#0f3b3a', '#5eead4')
+    ];
+
+    // Mapa Europy (Natural Earth, rzut LAEA)
+    const G = st.geo;
+    const geoSh = (G && G.shapes) || {};
+    const cent = (G && G.cent) || {};
+    const codes = Object.keys(D.ctry);
+    const vals = {};
+    codes.forEach((c) => { const k = demKt(c, yi); vals[c] = k === null ? null : conv(k); });
+    const sorted = codes.map((c) => vals[c]).filter((v) => v !== null).sort((a, b) => a - b);
+    const q = (p) => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] : 0);
+    const th = [q(0.2), q(0.4), q(0.6), q(0.8)];
+    const COL5 = ['#9fd0ff', '#6fb1ff', '#3d86f0', '#2358b0', '#17398a'];
+    const bucket = (v) => { let b = 0; while (b < 4 && v > th[b]) { b += 1; } return b; };
+    out.legend = [
+      { color: COL5[0], label: '≤ ' + fv(th[0]) }, { color: COL5[1], label: fv(th[0]) + '–' + fv(th[1]) },
+      { color: COL5[2], label: fv(th[1]) + '–' + fv(th[2]) }, { color: COL5[3], label: fv(th[2]) + '–' + fv(th[3]) },
+      { color: COL5[4], label: '> ' + fv(th[3]) }
+    ];
+    const VB = (G && G.vb) || [0, 0, 1000, 692];
+    const z = st.zoom || 1;
+    let vx = VB[0]; let vy = VB[1]; let vw = VB[2]; let vh = VB[3];
+    if (z > 1.05) {
+      vw = VB[2] / z; vh = VB[3] / z;
+      const mc = cent[st.ctry] || [VB[0] + VB[2] / 2, VB[1] + VB[3] / 2];
+      vx = Math.min(Math.max(mc[0] - vw / 2, VB[0]), VB[0] + VB[2] - vw);
+      vy = Math.min(Math.max(mc[1] - vh / 2, VB[1]), VB[1] + VB[3] - vh);
+    }
+    out.mapVB = vx.toFixed(1) + ' ' + vy.toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1);
+    const noop = () => {};
+    const bgShapes = [].map((d) => ({ d, fill: '#15213f', stroke: 'none', sw: 0, pick: noop, enter: noop, leave: noop }));
+    const order = Object.keys(geoSh).sort((a, b) => ((a === st.ctry ? 1 : 0) - (b === st.ctry ? 1 : 0)));
+    out.mapShapes = bgShapes.concat(order.map((c) => {
+      const inD = !!D.ctry[c]; const v = inD ? vals[c] : null; const sel = c === st.ctry;
+      return {
+        d: geoSh[c].d,
+        fill: v === null || v === undefined ? (inD ? '#1d2c52' : '#15213f') : COL5[bucket(v)],
+        stroke: sel ? '#ffb454' : '#0a1429', sw: (sel ? 2.6 : 0.9) / Math.max(1, z * 0.8),
+        pick: inD ? () => this.setState({ ctry: c }) : noop,
+        enter: inD ? () => this.setState({ hover: c }) : noop,
+        leave: inD ? () => this.setState({ hover: null }) : noop
+      };
+    }));
+    out.hasTip = false; out.tipStyle = 'display:none;'; out.tipName = ''; out.tipVal = ''; out.tipDelta = ''; out.tipDc = '#5eead4'; out.tipNote = '';
+    const hc = st.hover && D.ctry[st.hover] ? st.hover : null;
+    if (hc && cent[hc]) {
+      const lx = ((cent[hc][0] - vx) / vw) * 100; const ly = ((cent[hc][1] - vy) / vh) * 100;
+      if (lx > 0 && lx < 100 && ly > 0 && ly < 100) {
+        out.hasTip = true; out.tipStyle = 'left:' + lx.toFixed(1) + '%;top:' + ly.toFixed(1) + '%;z-index:5;';
+        const cur = demKt(hc, yi); const prv = yi > 0 ? demKt(hc, yi - 1) : null;
+        out.tipName = D.ctry[hc].n;
+        out.tipVal = cur === null ? 'brak danych' : fv(conv(cur)) + ' ' + ul;
+        if (cur !== null && prv !== null && prv !== 0) {
+          const pc = ((cur - prv) / Math.abs(prv)) * 100;
+          out.tipDelta = (pc >= 0 ? '▲ +' : '▼ −') + nf(Math.abs(pc), 1) + '% r/r'; out.tipDc = pc >= 0 ? '#5eead4' : '#ffb454';
+        }
+        out.tipNote = D.ctry[hc].t === 1 ? 'Dostawy krajowe (IEA MODS)' : 'Szacunek popytu (GLOBALDEM)';
+      }
+    }
+    out.zoomIn = () => this.setState({ zoom: Math.min(3.3, (this.state && this.state.zoom || 1) * 1.8) });
+    out.zoomOut = () => this.setState({ zoom: Math.max(1, (this.state && this.state.zoom || 1) / 1.8) });
+    out.mapTitle = 'Konsumpcja — ' + prod.n.toLowerCase() + ' w Europie (' + st.year + ', ' + ul + ')';
+
+    // Waterfall
+    const cons = demKt(st.ctry, yi);
+    out.wfTitle = 'Bilans rynku — ' + cname + ', ' + prod.n.toLowerCase() + ' (' + st.year + ')';
+    out.hasTrade = hasTrade; out.noTrade = !hasTrade;
+    out.nodeCode = D.ctry[st.ctry] ? st.ctry : '';
+    out.nodeVal = cons === null ? '—' : fv(conv(cons)) + ' ' + ul;
+    out.flowTitle = 'Przepływy handlowe — ' + cname;
+    if (cons === null) {
+      out.noCons = true; out.hasWf = false;
+    } else {
+      const imp = hasTrade ? impS[yi] : 0; const exp = hasTrade ? expS[yi] : 0;
+      let steps;
+      const bl = hasTrade && D.bal && D.bal[prod.k] ? D.bal[prod.k][st.ctry] : null;
+      if (bl) {
+        const ref = bl.ref[yi]; const tr = bl.tr[yi]; const stk = -bl.sc[yi];
+        const r1 = ref + imp; const r2 = r1 + tr; const r3 = r2 + stk;
+        const oth = cons - r3 + exp;
+        const r4 = r3 + oth; const r5 = r4 - exp;
+        steps = [
+          { c1: 'Produkcja', c2: 'rafinerii', a: 0, b: ref, color: '#5aa2ff', lbl: fv(conv(ref)) },
+          { c1: 'Import', c2: '', a: ref, b: r1, color: '#2dd4bf', lbl: sg(conv(imp)) },
+          { c1: 'Transfery', c2: '', a: r1, b: r2, color: '#b48cff', lbl: sg(conv(tr)) },
+          { c1: 'Zmiana', c2: 'zapasów', a: r2, b: r3, color: '#f472b6', lbl: sg(conv(stk)) },
+          { c1: 'Bunkry', c2: 'i inne*', a: r3, b: r4, color: '#8a99b8', lbl: sg(conv(oth)) },
+          { c1: 'Eksport', c2: '', a: r4, b: r5, color: '#ffb454', lbl: sg(conv(-exp)) },
+          { c1: 'Konsumpcja', c2: 'krajowa', a: 0, b: cons, color: '#3d86f0', lbl: fv(conv(cons)) }
+        ];
+      } else if (hasTrade) {
+        const res = cons + exp - imp;
+        steps = [
+          { c1: 'Produkcja', c2: '+ zapasy*', a: 0, b: res, color: '#5aa2ff', lbl: fv(conv(res)) },
+          { c1: 'Import', c2: '', a: res, b: res + imp, color: '#2dd4bf', lbl: sg(conv(imp)) },
+          { c1: 'Eksport', c2: '', a: res + imp, b: cons, color: '#ffb454', lbl: sg(conv(-exp)) },
+          { c1: 'Konsumpcja', c2: 'krajowa', a: 0, b: cons, color: '#3d86f0', lbl: fv(conv(cons)) }
+        ];
+      } else {
+        steps = [{ c1: 'Konsumpcja', c2: 'krajowa', a: 0, b: cons, color: '#3d86f0', lbl: fv(conv(cons)) }];
+      }
+      const lv = [0];
+      steps.forEach((s) => { lv.push(conv(s.a), conv(s.b)); });
+      const lo = Math.min.apply(null, lv); const hi = Math.max.apply(null, lv) * 1.12 || 1;
+      const raw = (hi - Math.min(lo, 0)) / 4;
+      const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      const nn = raw / mag;
+      const step = (nn <= 1 ? 1 : (nn <= 2 ? 2 : (nn <= 2.5 ? 2.5 : (nn <= 5 ? 5 : 10)))) * mag;
+      const tmin = Math.floor(Math.min(lo, 0) / step) * step; const tmax = Math.ceil(hi / step) * step;
+      const Y = (v) => 250 - ((v - tmin) / (tmax - tmin)) * 220;
+      const dec = Math.max(0, -Math.floor(Math.log10(step)) + (nn === 2.5 ? 1 : 0));
+      for (let t = tmin; t <= tmax + step / 1000; t += step) {
+        out.ticks.push({ y: Y(t).toFixed(1), ty: (Y(t) + 4).toFixed(1), label: nf(Math.round(t / step) * step, Math.min(dec, 3)) });
+      }
+      const n = steps.length; const slot = 634 / n; const bw = Math.min(84, slot * 0.6);
+      out.bars = steps.map((s, i) => {
+        const ya = Y(conv(s.a)); const yb = Y(conv(s.b));
+        const top = Math.min(ya, yb); const h = Math.max(Math.abs(ya - yb), 3);
+        const cx = 56 + slot * (i + 0.5);
+        return { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ly: (top - 7).toFixed(1), color: s.color, lbl: s.lbl, c1: s.c1, c2: s.c2 };
+      });
+      out.conns = [];
+      for (let i = 0; i < n - 1; i += 1) {
+        const lvl = Y(conv(steps[i].b));
+        out.conns.push({ x1: (56 + slot * (i + 0.5) + bw / 2).toFixed(1), x2: (56 + slot * (i + 1.5) - bw / 2).toFixed(1), y: lvl.toFixed(1) });
+      }
+      out.hasWf = true;
+      out.wfAria = 'Wykres wodospadowy (' + ul + '): ' + steps.map((s) => s.c1 + ' ' + s.lbl).join(', ');
+    }
+    out.wfNote = hasTrade
+      ? '* Bunkry morskie, różnice statystyczne i drobne pozycje bilansu. Konsumpcja = dostawy krajowe brutto wg IEA MODS. Zmiana zapasów: „+” oznacza spadek zapasów, „−” ich wzrost.'
+      : 'Brak danych handlowych MODS dla tego kraju — pokazano samą konsumpcję.';
+
+    // Trade partners
+    const COLS = ['#4da3ff', '#2dd4bf', '#ffb454', '#b48cff', '#f472b6'];
+    const GRAY = '#8a99b8';
+    const C = 326.73;
+    const build = (list, total, kind) => {
+      const rows = (list || []).map((e) => {
+        const pn = D.pn[e[0]] || ['--', e[0]];
+        return { code: pn[0] === '--' ? '—' : pn[0], name: pn[1], kt: e[1], key: pn[0] === '--' ? '' : kind + pn[0] };
+      });
+      const sumTop = rows.reduce((a, r) => a + r.kt, 0);
+      const base = Math.max(total, sumTop);
+      const rest = base - sumTop;
+      if (rest > Math.max(0.5, base * 0.005)) { rows.push({ code: '…', name: 'Inne', kt: rest, other: true }); }
+      const mx = Math.max.apply(null, rows.map((r) => r.kt).concat([1]));
+      let cum = 0;
+      const flows = rows.map((r) => ({ code: r.code, name: r.name, val: fv(conv(r.kt)) + ' ' + ul, w: Math.max(4, (r.kt / mx) * 100).toFixed(0) + '%', bg: r.key && st.fsel === r.key ? 'rgba(47,123,255,0.18)' : 'transparent', pick: r.key ? () => this.setState({ fsel: st.fsel === r.key ? null : r.key }) : () => {} }));
+      const segs = rows.map((r, i) => {
+        const len = base > 0 ? (r.kt / base) * C : 0;
+        const s = { name: r.name, pct: nf(base > 0 ? (r.kt / base) * 100 : 0, 1) + '%', color: r.other ? GRAY : COLS[i % COLS.length], dash: len.toFixed(2) + ' ' + C, off: (-cum).toFixed(2) };
+        cum += len;
+        return s;
+      });
+      return { flows, segs, base };
+    };
+    if (hasTrade) {
+      const ip = (D.ip[prod.k] && D.ip[prod.k][st.ctry] && D.ip[prod.k][st.ctry][yi]) || [];
+      const ep = (D.ep[prod.k] && D.ep[prod.k][st.ctry] && D.ep[prod.k][st.ctry][yi]) || [];
+      const bi = build(ip, impS[yi], 'i'); const be = build(ep, expS[yi], 'e');
+      out.imports = bi.flows; out.exports = be.flows; out.impSegs = bi.segs; out.expSegs = be.segs;
+      out.impTotal = fv(conv(bi.base)) + ' ' + ul; out.expTotal = fv(conv(be.base)) + ' ' + ul;
+    }
+
+    // Mapa przepływów (okno wokół wybranego kraju)
+    out.fmShapes = []; out.fmArrows = []; out.fmLabels = []; out.fmVB = '0 0 480 350';
+    out.fmAria = 'Mapa przepływów handlowych: ' + cname;
+    const cc = cent[st.ctry];
+    if (G && cc) {
+      const FW = 480; const FH = 350;
+      out.fmVB = (cc[0] - FW / 2).toFixed(1) + ' ' + (cc[1] - FH / 2).toFixed(1) + ' ' + FW + ' ' + FH;
+      const ipL = hasTrade ? ((D.ip[prod.k] && D.ip[prod.k][st.ctry] && D.ip[prod.k][st.ctry][yi]) || []) : [];
+      const epL = hasTrade ? ((D.ep[prod.k] && D.ep[prod.k][st.ctry] && D.ep[prod.k][st.ctry][yi]) || []) : [];
+      const partners = (list, kind) => list.map((e) => {
+        const pn = D.pn[e[0]];
+        return (pn && pn[0] && pn[0] !== '--' && pn[0] !== st.ctry && cent[pn[0]]) ? { iso: pn[0], kt: e[1], kind } : null;
+      }).filter((x) => x);
+      const pi = partners(ipL, 'i'); const pe = partners(epL, 'e');
+      const isI = {}; const isE = {};
+      pi.forEach((x) => { isI[x.iso] = 1; }); pe.forEach((x) => { isE[x.iso] = 1; });
+      out.fmShapes = Object.keys(geoSh).sort((a, b) => ((a === st.ctry ? 1 : 0) - (b === st.ctry ? 1 : 0))).map((c) => ({
+        d: geoSh[c].d,
+        fill: c === st.ctry ? '#2f7bff' : (isI[c] ? '#14605c' : (isE[c] ? '#7a5420' : '#17284d')),
+        stroke: '#0a1429', sw: 0.8
+      }));
+      const all = pi.concat(pe);
+      const mxv = Math.max.apply(null, all.map((x) => x.kt).concat([1]));
+      const hasSel = all.some((x) => (x.kind + x.iso) === st.fsel);
+      all.forEach((x) => {
+        const pc = cent[x.iso];
+        let dx = pc[0] - cc[0]; let dy = pc[1] - cc[1];
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist; const uy = dy / dist;
+        const t = Math.min(1, (FW / 2 - 24) / (Math.abs(dx) || 1e-9), (FH / 2 - 24) / (Math.abs(dy) || 1e-9));
+        let far = Math.max(42, Math.hypot(dx * t, dy * t));
+        const fxp = cc[0] + ux * far; const fyp = cc[1] + uy * far;
+        const nx = cc[0] + ux * 16; const ny = cc[1] + uy * 16;
+        const len = Math.hypot(fxp - nx, fyp - ny);
+        const sgn = x.kind === 'i' ? 1 : -1;
+        const qx = (nx + fxp) / 2 - uy * len * 0.22 * sgn; const qy = (ny + fyp) / 2 + ux * len * 0.22 * sgn;
+        const f1 = (v) => v.toFixed(1);
+        const d = x.kind === 'i'
+          ? 'M' + f1(fxp) + ' ' + f1(fyp) + ' Q' + f1(qx) + ' ' + f1(qy) + ' ' + f1(nx) + ' ' + f1(ny)
+          : 'M' + f1(nx) + ' ' + f1(ny) + ' Q' + f1(qx) + ' ' + f1(qy) + ' ' + f1(fxp) + ' ' + f1(fyp);
+        const key = x.kind + x.iso;
+        const isSel = st.fsel === key;
+        const col = x.kind === 'i' ? '#2dd4bf' : '#ffb454';
+        out.fmArrows.push({ d, color: col, w: (1.6 + 4.2 * Math.sqrt(x.kt / mxv)).toFixed(1), marker: x.kind === 'i' ? 'url(#ahI)' : 'url(#ahE)', op: hasSel && !isSel ? '0.35' : '0.95', pick: () => this.setState({ fsel: isSel ? null : key }) });
+        const q0x = x.kind === 'i' ? fxp : nx; const q0y = x.kind === 'i' ? fyp : ny;
+        const q2x = x.kind === 'i' ? nx : fxp; const q2y = x.kind === 'i' ? ny : fyp;
+        const tt = 0.22;
+        const mx2 = (1 - tt) * (1 - tt) * q0x + 2 * (1 - tt) * tt * qx + tt * tt * q2x;
+        const my2 = (1 - tt) * (1 - tt) * q0y + 2 * (1 - tt) * tt * qy + tt * tt * q2y;
+        const pnm = (D.pn[Object.keys(D.pn).find((k) => D.pn[k][0] === x.iso)] || [x.iso, x.iso])[1];
+        const vtxt = fv(conv(x.kt)) + ' ' + ul;
+        const line1 = isSel ? ((x.kind === 'i' ? 'Import z: ' : 'Eksport do: ') + pnm) : (x.iso + '  ' + vtxt);
+        const line2 = isSel ? (vtxt + ' (' + nf((x.kt / (x.kind === 'i' ? Math.max(impS[yi], ipL.reduce((q, r) => q + r[1], 0)) : Math.max(expS[yi], epL.reduce((q, r) => q + r[1], 0)))) * 100, 1) + '% ' + (x.kind === 'i' ? 'importu' : 'eksportu') + ')') : '';
+        const bw2 = Math.max(line1.length, line2.length) * (isSel ? 6.6 : 6.2) + 14;
+        const bh = isSel ? 38 : 19;
+        const bx = Math.min(Math.max(mx2 - bw2 / 2, cc[0] - 240 + 3), cc[0] + 240 - bw2 - 3);
+        const by = Math.min(Math.max(my2 - bh / 2, cc[1] - 175 + 3), cc[1] + 175 - bh - 3);
+        out.fmLabels.push({ x: bx, y: by, w: bw2, h: bh, name: line1, val: line2, color: col, sel: isSel, pos: '' });
+      });
+      const rest = out.fmLabels.filter((l) => !l.sel).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < rest.length; i += 1) {
+        const pl = rest[i - 1]; const cl = rest[i];
+        const ox = Math.min(pl.x + pl.w, cl.x + cl.w) - Math.max(pl.x, cl.x);
+        const need = pl.y + pl.h + 3;
+        if (ox > 0 && cl.y < need) {
+          const ny2 = need;
+          cl.y = ny2;
+        }
+      }
+      out.fmLabels = rest.concat(out.fmLabels.filter((l) => l.sel));
+      const vx0 = cc[0] - FW / 2; const vy0 = cc[1] - FH / 2;
+      out.fmLabels.forEach((l) => {
+        l.pos = 'left:' + (((l.x + l.w / 2 - vx0) / FW) * 100).toFixed(2) + '%;top:' + (((l.y + l.h / 2 - vy0) / FH) * 100).toFixed(2) + '%;';
+      });
+    }
+
+    // ===== Widoki dodatkowe (Produkty, Kraje, Przepływy, Zapasy, Raporty) =====
+    out.ul = ul;
+    out.unitRows = D.prods.map((p) => ({ name: p.n, bbl: nf(p.bbl, 2), kbd: nf((1000 * p.bbl) / 365, 1) }));
+    const dash = '—';
+    const bblK = (k) => (D.prods.find((p) => p.k === k) || prod).bbl;
+    const cvK = (kt, k) => (unit === 'mt' ? kt / 1000 : (kt * bblK(k)) / 365);
+    const dK = (k, c, i) => {
+      const b = D.bal && D.bal[k] && D.bal[k][c];
+      if (b && b.gd[i] !== null && b.gd[i] !== undefined) { return b.gd[i]; }
+      const a = D.dem[k] && D.dem[k][c];
+      if (!a || a[i] === null || a[i] === undefined) { return null; }
+      return (a[i] * 365) / bblK(k);
+    };
+    const mk = (k, c, i) => {
+      const b = D.bal && D.bal[k] && D.bal[k][c];
+      const cn = dK(k, c, i);
+      if (!b) { return { cons: cn, has: false }; }
+      return { cons: cn, has: true, ref: b.ref[i], imp: b.imp[i], exp: b.exp[i] };
+    };
+    const fk = (kt, k) => (kt === null || kt === undefined ? dash : fv(cvK(kt, k)));
+    const sk = (kt, k) => (kt === null || kt === undefined ? dash : sg(cvK(kt, k)));
+    const depTxt = (m) => (m.has && m.cons ? nf(((m.imp - m.exp) / m.cons) * 100, 0) + '%' : dash);
+    const view = st.view;
+    out.yearHead = D.years.map((y) => ({ y: String(y), style: y === st.year ? 'color:#ffffff;' : '' }));
+
+    if (view === 'products') {
+      out.viewHead = 'Porównanie produktów — ' + cname + ' (' + st.year + ')';
+      out.prodCards = D.prods.map((p) => {
+        const m = mk(p.k, st.ctry, yi); const mp = yi > 0 ? mk(p.k, st.ctry, yi - 1) : null;
+        let delta = ''; let dc = '#5eead4';
+        if (m.cons !== null && mp && mp.cons) {
+          const pc = ((m.cons - mp.cons) / mp.cons) * 100;
+          delta = (pc >= 0 ? '▲ +' : '▼ −') + nf(Math.abs(pc), 1) + '% r/r'; dc = pc >= 0 ? '#5eead4' : '#ffb454';
+        }
+        return {
+          name: p.n, val: m.cons === null ? dash : fk(m.cons, p.k) + ' ' + ul, delta, dc,
+          sub: m.has ? 'Produkcja ' + fk(m.ref, p.k) + ' · Import ' + fk(m.imp, p.k) + ' · Eksport ' + fk(m.exp, p.k) : 'brak danych bilansowych dla tego kraju',
+          style: p.k === prod.k ? 'border:1px solid #2f7bff;' : 'border:1px solid #1c2b4d;',
+          pick: () => this.setState({ prod: p.k, view: 'overview' })
+        };
+      });
+      out.prodRows = D.prods.map((p) => {
+        const m = mk(p.k, st.ctry, yi);
+        return {
+          name: p.n, cons: fk(m.cons, p.k), ref: m.has ? fk(m.ref, p.k) : dash, imp: m.has ? fk(m.imp, p.k) : dash,
+          exp: m.has ? fk(m.exp, p.k) : dash, bal: m.has ? sk(m.exp - m.imp, p.k) : dash, dep: depTxt(m)
+        };
+      });
+    }
+
+    if (view === 'countries') {
+      out.viewHead = 'Kraje Europy — ' + prod.n.toLowerCase() + ' (' + st.year + ')';
+      const sortKey = st.sortKey || 'cons';
+      const cRows = Object.keys(D.ctry).map((c) => {
+        const m = mk(prod.k, c, yi);
+        return { c, name: D.ctry[c].n, m, cons: m.cons, imp: m.has ? m.imp : null, exp: m.has ? m.exp : null, net: m.has ? m.exp - m.imp : null };
+      });
+      const keyVal = (r) => (r[sortKey] === null || r[sortKey] === undefined ? -Infinity : r[sortKey]);
+      cRows.sort((a, b) => keyVal(b) - keyVal(a));
+      const maxCons = Math.max.apply(null, cRows.map((r) => r.cons || 0).concat([1]));
+      out.cRows = cRows.map((r, i) => ({
+        rank: i + 1, name: r.name, code: r.c, cons: fk(r.cons, prod.k),
+        imp: r.m.has ? fk(r.imp, prod.k) : dash, exp: r.m.has ? fk(r.exp, prod.k) : dash,
+        net: r.m.has ? sk(r.net, prod.k) : dash, dep: depTxt(r.m),
+        w: Math.max(2, ((r.cons || 0) / maxCons) * 100).toFixed(0) + '%',
+        style: r.c === st.ctry ? 'background:rgba(47,123,255,0.16);' : '',
+        pick: () => this.setState({ ctry: r.c, view: 'overview' })
+      }));
+      out.sortBtns = [['cons', 'Konsumpcja'], ['imp', 'Import'], ['exp', 'Eksport'], ['net', 'Saldo handlowe']].map((s) => ({
+        label: s[1], style: sortKey === s[0] ? btnOn : btnOff, pick: () => this.setState({ sortKey: s[0] })
+      }));
+    }
+
+    if (view === 'flows') {
+      out.viewHead = 'Partnerzy handlowi 2019–2025 — ' + cname + ', ' + prod.n.toLowerCase();
+      const matrix = (listObj, totalArr, rgb) => {
+        const per = D.years.map((y, i) => (listObj[prod.k] && listObj[prod.k][st.ctry] && listObj[prod.k][st.ctry][i]) || []);
+        const sum = {};
+        per.forEach((l) => l.forEach((e) => { sum[e[0]] = (sum[e[0]] || 0) + e[1]; }));
+        const keys = Object.keys(sum).sort((a, b) => sum[b] - sum[a]).slice(0, 8);
+        let mx = 1;
+        keys.forEach((k) => per.forEach((l) => { const e = l.find((x) => x[0] === k); if (e && e[1] > mx) { mx = e[1]; } }));
+        const rows = keys.map((k) => {
+          const pn = D.pn[k] || ['--', k];
+          return {
+            name: pn[1], code: pn[0] === '--' ? '—' : pn[0], rowStyle: '',
+            cells: per.map((l) => {
+              const e = l.find((x) => x[0] === k);
+              return e ? { v: fv(conv(e[1])), style: 'background:rgba(' + rgb + ',' + (0.1 + 0.35 * (e[1] / mx)).toFixed(2) + ');' } : { v: '–', style: 'color:#6b7fa6;' };
+            })
+          };
+        });
+        rows.push({ name: 'Razem', code: 'Σ', rowStyle: 'border-top:1px solid #2a3d6b;font-weight:800;', cells: totalArr.map((v) => ({ v: fv(conv(v)), style: 'font-weight:800;' })) });
+        return rows;
+      };
+      if (hasTrade) {
+        out.impMatrix = matrix(D.ip, impS, '45,212,191');
+        out.expMatrix = matrix(D.ep, expS, '255,180,84');
+      }
+    }
+
+    if (view === 'stocks') {
+      out.viewHead = 'Zapasy — ' + cname + ', ' + prod.n.toLowerCase();
+      const bs = hasTrade && D.bal && D.bal[prod.k] ? D.bal[prod.k][st.ctry] : null;
+      out.hasStocks = !!bs; out.noStocks = !bs;
+      if (bs) {
+        const fm = (x) => { if (x === 0) { return '0'; } const a = Math.abs(x); return nf(x, a >= 10 ? 1 : (a >= 0.1 ? 2 : 3)); };
+        const sm = (x) => (x > 0 ? '+' : (x < 0 ? '−' : '')) + fm(Math.abs(x));
+        const niceT = (lo, hi) => {
+          const raw = ((hi - lo) || 1) / 4;
+          const mg = Math.pow(10, Math.floor(Math.log10(raw))); const n2 = raw / mg;
+          const stp = (n2 <= 1 ? 1 : (n2 <= 2 ? 2 : (n2 <= 2.5 ? 2.5 : (n2 <= 5 ? 5 : 10)))) * mg;
+          return { tmin: Math.floor(lo / stp) * stp, tmax: Math.ceil(hi / stp) * stp, stp, dc: Math.min(3, Math.max(0, -Math.floor(Math.log10(stp)) + (n2 === 2.5 ? 1 : 0))) };
+        };
+        const barChart = (vals, color, negColor, lblFn) => {
+          const ok = vals.filter((v) => v !== null && v !== undefined);
+          const lo = Math.min.apply(null, ok.concat([0]));
+          const hi = (Math.max.apply(null, ok.concat([0])) * 1.12) || 1;
+          const nz = niceT(lo, hi);
+          const Y = (v) => 150 - ((v - nz.tmin) / (nz.tmax - nz.tmin)) * 120;
+          const ticks = [];
+          for (let t = nz.tmin; t <= nz.tmax + nz.stp / 1000; t += nz.stp) {
+            ticks.push({ y: Y(t).toFixed(1), ty: (Y(t) + 4).toFixed(1), label: nf(Math.round(t / nz.stp) * nz.stp, nz.dc) });
+          }
+          const slot = 634 / vals.length; const bw = Math.min(56, slot * 0.6); const y0 = Y(0);
+          const bars = vals.map((v, i) => {
+            const cx = 56 + slot * (i + 0.5);
+            const has = v !== null && v !== undefined;
+            const yy = has ? Y(v) : y0; const top = Math.min(yy, y0); const h = has ? Math.max(Math.abs(yy - y0), 2) : 0;
+            return { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ly: (top - 6).toFixed(1), color: has && v < 0 ? negColor : color, lbl: has ? lblFn(v) : '–', yr: String(D.years[i]) };
+          });
+          return { bars, ticks };
+        };
+        const lvl = bs.cs.map((v) => (v === null || v === undefined ? null : v / 1000));
+        const chg = bs.sc.map((v) => v / 1000);
+        const c1 = barChart(lvl, '#4da3ff', '#4da3ff', fm);
+        const c2 = barChart(chg, '#2dd4bf', '#ffb454', sm);
+        out.stockBars = c1.bars; out.stockTicks = c1.ticks; out.chgBars = c2.bars; out.chgTicks = c2.ticks;
+        out.stockAria = 'Zapasy na koniec roku w Mt: ' + c1.bars.map((b) => b.yr + ' ' + b.lbl).join(', ');
+        out.chgAria = 'Zmiana zapasów w Mt: ' + c2.bars.map((b) => b.yr + ' ' + b.lbl).join(', ');
+        const csY = bs.cs[yi]; const gdY = bs.gd[yi];
+        const days = csY !== null && csY !== undefined && gdY ? (csY / gdY) * 365 : null;
+        out.stockKpis = [
+          { label: 'Zapasy na koniec ' + st.year, val: csY === null || csY === undefined ? dash : fm(csY / 1000) + ' Mt' },
+          { label: 'Zmiana zapasów w ' + st.year + ' („+” wzrost)', val: sm(bs.sc[yi] / 1000) + ' Mt' },
+          { label: 'Pokrycie konsumpcji', val: days === null ? dash : nf(days, 0) + ' dni' }
+        ];
+      }
+    }
+
+    if (view === 'reports') {
+      out.viewHead = 'Raport bilansowy — ' + cname + ', ' + prod.n.toLowerCase();
+      const bl2 = hasTrade && D.bal && D.bal[prod.k] ? D.bal[prod.k][st.ctry] : null;
+      const rowOf = (label, fn, signed, strong) => ({
+        label, rowStyle: strong ? 'font-weight:800;' : '',
+        cells: D.years.map((y, i) => {
+          const v = fn(i);
+          return { v: v === null || v === undefined ? '–' : (signed ? sg(conv(v)) : fv(conv(v))), style: y === st.year ? 'background:rgba(47,123,255,0.16);' : '' };
+        })
+      });
+      if (bl2) {
+        out.repRows = [
+          rowOf('Produkcja rafinerii', (i) => bl2.ref[i], false, false),
+          rowOf('Import', (i) => bl2.imp[i], true, false),
+          rowOf('Transfery', (i) => bl2.tr[i], true, false),
+          rowOf('Zmiana zapasów (+ = spadek zapasów)', (i) => -bl2.sc[i], true, false),
+          rowOf('Bunkry i inne', (i) => (bl2.gd[i] === null || bl2.gd[i] === undefined ? null : bl2.gd[i] - (bl2.ref[i] + bl2.imp[i] + bl2.tr[i] - bl2.sc[i] - bl2.exp[i])), true, false),
+          rowOf('Eksport', (i) => -bl2.exp[i], true, false),
+          rowOf('Konsumpcja krajowa', (i) => bl2.gd[i], false, true)
+        ];
+      } else {
+        out.repRows = [rowOf('Konsumpcja (popyt)', (i) => dK(prod.k, st.ctry, i), false, true)];
+      }
+    }
+    return out;
+  }
+}
+</script>
+<script>dcStart(document.getElementById('tpl').textContent, document.getElementById('app'), Component);</script>
+</body>
+</html>

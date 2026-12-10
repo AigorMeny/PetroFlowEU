@@ -50,3 +50,16 @@ Skrypty w `scripts/` i `tests/` zawierają ścieżki robocze z miejsca, w który
 - Popyt spoza OECD (GLOBALDEM) może różnić się od dostaw krajowych (kilka procent; dla LPG więcej, bo obejmuje też etan).
 - Niepełne szeregi: m.in. Estonia (paliwo lotnicze 2025, 5 miesięcy), Luksemburg (LPG 2019–2024 bez dostaw, użyty popyt).
 - Suma partnerów z pliku handlowego bywa różna od sumy z bilansu; wtedy udziały liczone są względem większej z nich.
+
+## Strona WWW (GitHub Pages)
+
+Plik `index.html` w głównym katalogu to samodzielna wersja działająca w zwykłej przeglądarce (bez Claude).
+Po włączeniu GitHub Pages (Settings → Pages → Deploy from branch → `main` / `/ (root)`) raport jest dostępny pod:
+
+https://aigormeny.github.io/PetroFlowEU/
+
+Przebudowa po zmianach w `app/Main.dc.html`:
+
+```
+python3 scripts/web/build_standalone.py
+```
