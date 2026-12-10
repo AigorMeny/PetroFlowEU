@@ -136,10 +136,10 @@ input::placeholder{color:#8fa3c4}
     <!-- map + waterfall -->
     <div style="display:flex;flex-wrap:wrap;gap:16px">
 
-      <section style="flex:1 1 400px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <section style="flex:1 1 100%;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
         <h2 style="margin:0;font-size:17px;font-weight:700">{{ mapTitle }}</h2>
         <div style="display:flex;gap:12px;align-items:stretch">
-          <div style="position:relative;flex:1;min-width:0">
+          <div style="position:relative;flex:1;min-width:0;max-width:1000px;margin:0 auto">
             <svg viewBox="{{ mapVB }}" width="100%" role="img" aria-label="Mapa konsumpcji w Europie. Kliknij kraj, aby go wybrać." style="display:block;height:auto;border-radius:12px;background:#0a1429">
               <sc-for list="{{ mapShapes }}" as="s" hint-placeholder-count="70">
                 <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round" onClick="{{ s.pick }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" style="cursor:pointer"/>
@@ -169,7 +169,7 @@ input::placeholder{color:#8fa3c4}
         </div>
       </section>
 
-      <section style="flex:1.5 1 520px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <section style="flex:1 1 100%;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <h2 style="margin:0;font-size:17px;font-weight:700">{{ wfTitle }}</h2>
           <div style="display:flex;border:1px solid #1c3166;border-radius:10px;overflow:hidden">
@@ -204,7 +204,7 @@ input::placeholder{color:#8fa3c4}
     <!-- flows + donuts -->
     <div style="display:flex;flex-wrap:wrap;gap:16px">
 
-      <section style="flex:2 1 520px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <section style="flex:1 1 100%;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
         <h2 style="margin:0;font-size:17px;font-weight:700">{{ flowTitle }}</h2>
         <sc-if value="{{ noTrade }}" hint-placeholder-val="{{ false }}">
           <div style="padding:24px 10px;color:#a9b9d6;font-size:14px;line-height:1.6">IEA MODS publikuje dane handlowe tylko dla krajów OECD (w Europie: 27 krajów). Dla tego kraju pokazujemy wyłącznie konsumpcję.</div>
@@ -225,7 +225,7 @@ input::placeholder{color:#8fa3c4}
               </sc-for>
             </div>
             <div style="order:-1;flex:1 1 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
-              <div style="position:relative;width:100%;max-width:720px">
+              <div style="position:relative;width:100%;max-width:1060px">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
                   <marker id="ahI" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
