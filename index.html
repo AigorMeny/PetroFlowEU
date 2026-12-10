@@ -266,7 +266,7 @@ input::placeholder{color:#8fa3c4}
               </sc-for>
               </div>
               <div style="font-size:11px;color:#8a99b8">Przy strzałkach są wolumeny. Kliknij strzałkę lub kraj z listy, aby zobaczyć szczegóły.</div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b9d6"><span style="padding:3px 9px;border-radius:7px;background:#10306e;color:#ffffff;font-weight:800">{{ nodeCode }}</span>konsumpcja {{ nodeVal }}</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b9d6"><span style="padding:3px 9px;border-radius:7px;background:#10306e;color:#ffffff;font-weight:800">{{ nodeCode }}</span>{{ nodeLbl }} {{ nodeVal }}</div>
             </div>
             <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:12px;font-weight:700;color:#ffc978;letter-spacing:0.06em;white-space:nowrap">EKSPORT DO</div>
@@ -616,6 +616,63 @@ input::placeholder{color:#8fa3c4}
         <div style="font-size:12px;color:#8a99b8">Źródło: IEA MODS (import/eksport ropy wg kierunków, zapasy ropy łącznie: przemysłowe i rządowe). Przeliczenie: 1 t ropy ≈ 7,33 bbl. Dostępne dla 27 krajów OECD.</div>
         </sc-if>
       </section>
+      <section style="flex:1 1 100%;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xFl }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">{{ flowTitle }}</h2><button type="button" aria-label="{{ xFlTxt }}" title="{{ xFlTxt }}" onClick="{{ togFl }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xFlTxt }}</button></div>
+        <sc-if value="{{ noTrade }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:24px 10px;color:#a9b9d6;font-size:14px;line-height:1.6">IEA MODS publikuje dane handlowe tylko dla krajów OECD (w Europie: 27 krajów). Dla tego kraju pokazujemy wyłącznie konsumpcję.</div>
+        </sc-if>
+        <sc-if value="{{ hasTrade }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+            <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:12px;font-weight:700;color:#5eead4;letter-spacing:0.06em;white-space:nowrap">IMPORT Z</div>
+              <sc-for list="{{ imports }}" as="p" hint-placeholder-count="6">
+                <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                  <span style="flex:0 0 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15;width:92px">
+                    <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
+                    <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
+                  </span>
+                  <span style="flex:1;display:flex;justify-content:flex-end"><span style="height:14px;border-radius:7px 0 0 7px;background:linear-gradient(90deg,rgba(45,212,191,0.25),#2dd4bf);width:{{ p.w }}"></span></span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="order:-1;flex:1 1 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+              <div style="position:relative;width:100%;max-width:{{ flMax }}">
+              <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
+                <defs>
+                  <marker id="ahI" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+                  <marker id="ahE" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
+                </defs>
+                <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
+                  <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
+                </sc-for>
+                <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
+                  <path class="pfflow" d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                </sc-for>
+              </svg>
+              <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
+                <div style="position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;background:rgba(11,21,48,0.94);border:1px solid {{ l.color }};border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.4;color:#e6eeff;{{ l.pos }}">{{ l.name }}<div style="color:{{ l.color }};font-weight:600">{{ l.val }}</div></div>
+              </sc-for>
+              </div>
+              <div style="font-size:11px;color:#8a99b8">Przy strzałkach są wolumeny. Kliknij strzałkę lub kraj z listy, aby zobaczyć szczegóły.</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b9d6"><span style="padding:3px 9px;border-radius:7px;background:#10306e;color:#ffffff;font-weight:800">{{ nodeCode }}</span>{{ nodeLbl }} {{ nodeVal }}</div>
+            </div>
+            <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:12px;font-weight:700;color:#ffc978;letter-spacing:0.06em;white-space:nowrap">EKSPORT DO</div>
+              <sc-for list="{{ exports }}" as="p" hint-placeholder-count="6">
+                <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
+                  <span style="flex:1;display:flex;justify-content:flex-start"><span style="height:14px;border-radius:0 7px 7px 0;background:linear-gradient(270deg,rgba(255,180,84,0.25),#ffb454);width:{{ p.w }}"></span></span>
+                  <span style="flex:0 0 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15;width:92px;text-align:right">
+                    <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
+                    <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
+                  </span>
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </section>
       <h3 style="margin:8px 0 0;font-size:18px;font-weight:800">Ceny ropy na rynku</h3>
       <sc-if value="{{ oilNo }}" hint-placeholder-val="{{ false }}">
         <div style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:24px;color:#c4d2ea;font-size:14px;line-height:1.6">Notowania ropy pojawią się po pierwszej codziennej aktualizacji (Actions → „Codzienna aktualizacja” → Run workflow).</div>
@@ -907,7 +964,7 @@ class Component extends DCLogic {
       mapTitle: '', wfTitle: '', wfAria: '', wfNote: '', ticks: [], conns: [], bars: [],
       hasWf: false, noCons: false, hasTrade: false, noTrade: false,
       unitRows: [], ul: st.unit === 'mt' ? 'Mt' : 'kb/d',
-      flowTitle: 'Przepływy handlowe', imports: [], exports: [], nodeCode: '', nodeVal: '',
+      flowTitle: 'Przepływy handlowe', imports: [], exports: [], nodeCode: '', nodeVal: '', nodeLbl: 'konsumpcja',
       impSegs: [], expSegs: [], impTotal: '—', expTotal: '—',
       mtStyle: st.unit === 'mt' ? btnOn : btnOff, kbdStyle: st.unit === 'kbd' ? btnOn : btnOff,
       setMt: () => this.setState({ unit: 'mt' }),
@@ -1026,7 +1083,8 @@ class Component extends DCLogic {
     const unit = st.unit;
     const ul = unit === 'mt' ? 'Mt' : 'kb/d';
     const prod = D.prods.find((p) => p.k === st.prod) || D.prods[0];
-    const bbl = prod.bbl;
+    const CRV = (st.view === 'oil' && st.crude && st.crude.c && st.crude.c[st.ctry]) ? st.crude : null;
+    const bbl = CRV ? 7.33 : prod.bbl;
     const yi = D.years.indexOf(st.year);
     const cname = D.ctry[st.ctry].n;
     {
@@ -1237,7 +1295,19 @@ class Component extends DCLogic {
     out.hasTrade = hasTrade; out.noTrade = !hasTrade;
     out.nodeCode = D.ctry[st.ctry] ? st.ctry : '';
     out.nodeVal = cons === null ? '—' : fv(conv(cons)) + ' ' + ul;
+    out.nodeLbl = 'konsumpcja';
     out.flowTitle = 'Przepływy handlowe — ' + cname;
+    const sumK = (a) => (a || []).reduce((x, y) => x + (y || 0), 0);
+    const crRec = CRV ? CRV.c[st.ctry] : null;
+    const PNX = {};
+    if (CRV) {
+      Object.keys(CRV.iso).forEach((k) => { PNX[k] = [CRV.iso[k], CRV.pl[k] || k]; });
+      out.flowTitle = 'Przepływy ropy naftowej — ' + cname;
+      out.nodeLbl = 'import ropy'; out.nodeVal = fv(conv(sumK(crRec.imp[st.year]))) + ' ' + ul;
+    }
+    const impBaseK = CRV ? sumK(crRec.imp[st.year]) : (hasTrade ? impS[yi] : 0);
+    const expBaseK = CRV ? sumK(crRec.exp[st.year]) : (hasTrade ? expS[yi] : 0);
+    const topList = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
     if (cons === null) {
       out.noCons = true; out.hasWf = false;
     } else {
@@ -1307,7 +1377,7 @@ class Component extends DCLogic {
     const C = 326.73;
     const build = (list, total, kind) => {
       const rows = (list || []).map((e) => {
-        const pn = D.pn[e[0]] || ['--', e[0]];
+        const pn = (CRV ? PNX[e[0]] : D.pn[e[0]]) || ['--', e[0]];
         return { code: pn[0] === '--' ? '—' : pn[0], name: pn[1], kt: e[1], key: pn[0] === '--' ? '' : kind + pn[0] };
       });
       const sumTop = rows.reduce((a, r) => a + r.kt, 0);
@@ -1326,9 +1396,9 @@ class Component extends DCLogic {
       return { flows, segs, base };
     };
     if (hasTrade) {
-      const ip = (D.ip[prod.k] && D.ip[prod.k][st.ctry] && D.ip[prod.k][st.ctry][yi]) || [];
-      const ep = (D.ep[prod.k] && D.ep[prod.k][st.ctry] && D.ep[prod.k][st.ctry][yi]) || [];
-      const bi = build(ip, impS[yi], 'i'); const be = build(ep, expS[yi], 'e');
+      const ip = CRV ? topList(crRec.orig[st.year]) : ((D.ip[prod.k] && D.ip[prod.k][st.ctry] && D.ip[prod.k][st.ctry][yi]) || []);
+      const ep = CRV ? topList(crRec.dest[st.year]) : ((D.ep[prod.k] && D.ep[prod.k][st.ctry] && D.ep[prod.k][st.ctry][yi]) || []);
+      const bi = build(ip, impBaseK, 'i'); const be = build(ep, expBaseK, 'e');
       out.imports = bi.flows; out.exports = be.flows; out.impSegs = bi.segs; out.expSegs = be.segs;
       out.impTotal = fv(conv(bi.base)) + ' ' + ul; out.expTotal = fv(conv(be.base)) + ' ' + ul;
     }
@@ -1340,10 +1410,10 @@ class Component extends DCLogic {
     if (G && cc) {
       const FW = 480; const FH = 350;
       out.fmVB = (cc[0] - FW / 2).toFixed(1) + ' ' + (cc[1] - FH / 2).toFixed(1) + ' ' + FW + ' ' + FH;
-      const ipL = hasTrade ? ((D.ip[prod.k] && D.ip[prod.k][st.ctry] && D.ip[prod.k][st.ctry][yi]) || []) : [];
-      const epL = hasTrade ? ((D.ep[prod.k] && D.ep[prod.k][st.ctry] && D.ep[prod.k][st.ctry][yi]) || []) : [];
+      const ipL = CRV ? topList(crRec.orig[st.year]) : (hasTrade ? ((D.ip[prod.k] && D.ip[prod.k][st.ctry] && D.ip[prod.k][st.ctry][yi]) || []) : []);
+      const epL = CRV ? topList(crRec.dest[st.year]) : (hasTrade ? ((D.ep[prod.k] && D.ep[prod.k][st.ctry] && D.ep[prod.k][st.ctry][yi]) || []) : []);
       const partners = (list, kind) => list.map((e) => {
-        const pn = D.pn[e[0]];
+        const pn = CRV ? PNX[e[0]] : D.pn[e[0]];
         return (pn && pn[0] && pn[0] !== '--' && pn[0] !== st.ctry && cent[pn[0]]) ? { iso: pn[0], kt: e[1], kind } : null;
       }).filter((x) => x);
       const pi = partners(ipL, 'i'); const pe = partners(epL, 'e');
@@ -1382,10 +1452,11 @@ class Component extends DCLogic {
         const tt = 0.22;
         const mx2 = (1 - tt) * (1 - tt) * q0x + 2 * (1 - tt) * tt * qx + tt * tt * q2x;
         const my2 = (1 - tt) * (1 - tt) * q0y + 2 * (1 - tt) * tt * qy + tt * tt * q2y;
-        const pnm = (D.pn[Object.keys(D.pn).find((k) => D.pn[k][0] === x.iso)] || [x.iso, x.iso])[1];
+        const PNS = CRV ? PNX : D.pn;
+        const pnm = (PNS[Object.keys(PNS).find((k) => PNS[k][0] === x.iso)] || [x.iso, x.iso])[1];
         const vtxt = fv(conv(x.kt)) + ' ' + ul;
         const line1 = isSel ? ((x.kind === 'i' ? 'Import z: ' : 'Eksport do: ') + pnm) : (x.iso + '  ' + vtxt);
-        const line2 = isSel ? (vtxt + ' (' + nf((x.kt / (x.kind === 'i' ? Math.max(impS[yi], ipL.reduce((q, r) => q + r[1], 0)) : Math.max(expS[yi], epL.reduce((q, r) => q + r[1], 0)))) * 100, 1) + '% ' + (x.kind === 'i' ? 'importu' : 'eksportu') + ')') : '';
+        const line2 = isSel ? (vtxt + ' (' + nf((x.kt / (x.kind === 'i' ? Math.max(impBaseK, ipL.reduce((q, r) => q + r[1], 0)) : Math.max(expBaseK, epL.reduce((q, r) => q + r[1], 0)))) * 100, 1) + '% ' + (x.kind === 'i' ? 'importu' : 'eksportu') + ')') : '';
         const bw2 = Math.max(line1.length, line2.length) * (isSel ? 6.6 : 6.2) + 14;
         const bh = isSel ? 38 : 19;
         const bx = Math.min(Math.max(mx2 - bw2 / 2, cc[0] - 240 + 3), cc[0] + 240 - bw2 - 3);
