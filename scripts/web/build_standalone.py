@@ -1,6 +1,7 @@
 """Buduje samodzielny index.html z app/Main.dc.html (do GitHub Pages).
 Użycie (z katalogu głównego repozytorium):  python scripts/web/build_standalone.py"""
-import re, pathlib, os, base64, sys
+import re, pathlib, os, base64, sys, datetime
+BUILD = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).strftime('%d.%m %H:%M')
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -90,6 +91,7 @@ html = f'''<!doctype html>
 </head>
 <body>
 <div id="app"></div>
+<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja {BUILD}</div>
 <script id="tpl" type="text/html">{tpl}</script>
 <script>{runtime}</script>
 <script>{script}</script>
