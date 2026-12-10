@@ -15,6 +15,9 @@ body{margin:0;background:#070d1c}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 input::placeholder{color:#8fa3c4}
+@keyframes pfflow{to{stroke-dashoffset:-32}}
+.pfflow{stroke-dasharray:10 8;animation:pfflow 0.9s linear infinite}
+@media (prefers-reduced-motion:reduce){.pfflow{animation:none}}
 </style>
 </helmet>
 <div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%), #070d1c;color:#e6eeff;font-family:'Manrope',system-ui,sans-serif">
@@ -118,10 +121,10 @@ input::placeholder{color:#8fa3c4}
     <!-- map + waterfall -->
     <div style="display:flex;flex-wrap:wrap;gap:16px">
 
-      <section style="flex:2 1 520px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
-        <h2 style="margin:0;font-size:17px;font-weight:700">{{ mapTitle }}</h2>
+      <section style="flex:2 1 520px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xMap }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">{{ mapTitle }}</h2><button type="button" aria-label="{{ xMapTxt }}" title="{{ xMapTxt }}" onClick="{{ togMap }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xMapTxt }}</button></div>
         <div style="display:flex;flex-direction:column;gap:12px;align-items:stretch">
-          <div style="position:relative;width:100%;min-width:0;max-width:1000px;margin:0 auto">
+          <div style="position:relative;width:100%;min-width:0;max-width:{{ mapMax }};margin:0 auto">
             <svg viewBox="{{ mapVB }}" width="100%" role="img" aria-label="Mapa konsumpcji w Europie. Kliknij kraj, aby go wybrać." style="display:block;height:auto;border-radius:12px;background:#0a1429">
               <sc-for list="{{ mapShapes }}" as="s" hint-placeholder-count="70">
                 <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round" onClick="{{ s.pick }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" style="cursor:pointer"/>
@@ -151,19 +154,20 @@ input::placeholder{color:#8fa3c4}
         </div>
       </section>
 
-      <section style="flex:1 1 380px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <section style="flex:1 1 380px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xWf }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <h2 style="margin:0;font-size:17px;font-weight:700">{{ wfTitle }}</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" aria-label="{{ xWfTxt }}" title="{{ xWfTxt }}" onClick="{{ togWf }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xWfTxt }}</button>
           <div style="display:flex;border:1px solid #1c3166;border-radius:10px;overflow:hidden">
             <button type="button" onClick="{{ setMt }}" style="height:34px;padding:0 16px;border:0;font-size:13px;{{ mtStyle }}">Mt</button>
             <button type="button" onClick="{{ setKbd }}" style="height:34px;padding:0 16px;border:0;font-size:13px;{{ kbdStyle }}">kb/d</button>
-          </div>
+          </div></div>
         </div>
         <sc-if value="{{ noCons }}" hint-placeholder-val="{{ false }}">
           <div style="padding:30px 10px;text-align:center;color:#a9b9d6;font-size:14px">Brak danych o konsumpcji tego produktu dla wybranego kraju i roku.</div>
         </sc-if>
         <sc-if value="{{ hasWf }}" hint-placeholder-val="{{ true }}">
-          <svg viewBox="0 0 700 300" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto">
+          <svg viewBox="0 0 700 300" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto;max-height:calc(100vh - 230px)">
             <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="5">
               <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
               <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="12" text-anchor="end">{{ t.label }}</text>
@@ -186,8 +190,8 @@ input::placeholder{color:#8fa3c4}
     <!-- flows + donuts -->
     <div style="display:flex;flex-wrap:wrap;gap:16px">
 
-      <section style="flex:1 1 560px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
-        <h2 style="margin:0;font-size:17px;font-weight:700">{{ flowTitle }}</h2>
+      <section style="flex:1 1 560px;min-width:0;box-sizing:border-box;background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xFl }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">{{ flowTitle }}</h2><button type="button" aria-label="{{ xFlTxt }}" title="{{ xFlTxt }}" onClick="{{ togFl }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xFlTxt }}</button></div>
         <sc-if value="{{ noTrade }}" hint-placeholder-val="{{ false }}">
           <div style="padding:24px 10px;color:#a9b9d6;font-size:14px;line-height:1.6">IEA MODS publikuje dane handlowe tylko dla krajów OECD (w Europie: 27 krajów). Dla tego kraju pokazujemy wyłącznie konsumpcję.</div>
         </sc-if>
@@ -207,7 +211,7 @@ input::placeholder{color:#8fa3c4}
               </sc-for>
             </div>
             <div style="order:-1;flex:1 1 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
-              <div style="position:relative;width:100%;max-width:1060px">
+              <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
                   <marker id="ahI" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
@@ -217,7 +221,7 @@ input::placeholder{color:#8fa3c4}
                   <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
                 </sc-for>
                 <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
-                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                  <path class="pfflow" d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
                 </sc-for>
               </svg>
               <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
@@ -540,6 +544,7 @@ input::placeholder{color:#8fa3c4}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
 class Component extends DCLogic {
   componentDidMount() {
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state && this.state.exp) { this.setState({ exp: null }); } });
     fetch('/_blob/ed5725cc25c96abaf174776a8869c27a')
       .then((r) => { if (!r.ok) { throw new Error('http'); } return r.json(); })
       .then((d) => this.setState({ data: d }))
@@ -551,7 +556,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const st = Object.assign({ prod: 'MG', year: 2025, ctry: 'PL', unit: 'mt', view: 'overview', sortKey: 'cons', data: null, err: false, zoom: 1, hover: null, geo: null }, this.state || {});
+    const st = Object.assign({ prod: 'MG', year: 2025, ctry: 'PL', unit: 'mt', view: 'overview', sortKey: 'cons', data: null, err: false, zoom: 1, hover: null, geo: null, exp: null }, this.state || {});
     const D = st.data;
     const getD = () => (this.state && this.state.data) || null;
     const btnOn = 'background:#2f7bff;color:#06152e;font-weight:800;';
@@ -580,7 +585,7 @@ class Component extends DCLogic {
       vFlows: st.view === 'flows', vStocks: st.view === 'stocks', vReports: st.view === 'reports',
       zoomIn: () => this.setState({ zoom: Math.min(3.3, ((this.state && this.state.zoom) || 1) * 1.8) }),
       zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
-      hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
+      xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1000px', flMax: '1060px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
       fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
       viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
       hasStocks: false, noStocks: false, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
@@ -740,6 +745,17 @@ class Component extends DCLogic {
         out.tipNote = D.ctry[hc].t === 1 ? 'Dostawy krajowe (IEA MODS)' : 'Szacunek popytu (GLOBALDEM)';
       }
     }
+    const ex = st.exp;
+    const OV = 'position:fixed;inset:12px;z-index:60;overflow:auto;flex:none;box-shadow:0 0 0 100vmax rgba(3,7,16,0.84);';
+    out.xMap = ex === 'map' ? OV : ''; out.xWf = ex === 'wf' ? OV : ''; out.xFl = ex === 'fl' ? OV : '';
+    out.xMapTxt = ex === 'map' ? '✕ Zamknij' : '⤢ Powiększ';
+    out.xWfTxt = ex === 'wf' ? '✕ Zamknij' : '⤢ Powiększ';
+    out.xFlTxt = ex === 'fl' ? '✕ Zamknij' : '⤢ Powiększ';
+    out.togMap = () => this.setState({ exp: ex === 'map' ? null : 'map' });
+    out.togWf = () => this.setState({ exp: ex === 'wf' ? null : 'wf' });
+    out.togFl = () => this.setState({ exp: ex === 'fl' ? null : 'fl' });
+    out.mapMax = ex === 'map' ? 'min(1500px, calc((100vh - 200px) * 1.44))' : '1000px';
+    out.flMax = ex === 'fl' ? 'min(1500px, calc((100vh - 250px) * 1.36))' : '1060px';
     out.zoomIn = () => this.setState({ zoom: Math.min(3.3, (this.state && this.state.zoom || 1) * 1.8) });
     out.zoomOut = () => this.setState({ zoom: Math.max(1, (this.state && this.state.zoom || 1) / 1.8) });
     out.mapTitle = 'Konsumpcja — ' + prod.n.toLowerCase() + ' w Europie (' + st.year + ', ' + ul + ')';
