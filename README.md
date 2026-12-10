@@ -63,3 +63,11 @@ Przebudowa po zmianach w `app/Main.dc.html`:
 ```
 python3 scripts/web/build_standalone.py
 ```
+
+### Hasło
+
+Strona jest chroniona hasłem: dane (`data/petroflow-data.enc`, `assets/europe-geo.enc`) są zaszyfrowane (AES-256-GCM, klucz z PBKDF2) i odszyfrowywane w przeglądarce po podaniu hasła. Przebudowa wymaga pliku źródłowego `data/petroflow-data.json` (lokalnie, nie jest w repozytorium) i hasła:
+
+```
+PFE_PASSWORD=twoje_haslo python3 scripts/web/build_standalone.py
+```

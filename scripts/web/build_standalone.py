@@ -1,15 +1,28 @@
 """Buduje samodzielny index.html z app/Main.dc.html (do GitHub Pages).
 Użycie (z katalogu głównego repozytorium):  python scripts/web/build_standalone.py"""
-import re, pathlib
+import re, pathlib, os, base64, sys
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
+PASS = os.environ.get('PFE_PASSWORD')
+assert PASS, 'ustaw zmienną PFE_PASSWORD (hasło do raportu)'
+ITER = 200000
+def enc(src, dst):
+    salt, iv = os.urandom(16), os.urandom(12)
+    key = PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(PASS.encode())
+    ct = AESGCM(key).encrypt(iv, (root / src).read_bytes(), None)
+    (root / dst).write_text(base64.b64encode(salt + iv + ct).decode())
+
 root = pathlib.Path(__file__).resolve().parents[2]
 src = (root / 'app' / 'Main.dc.html').read_text(encoding='utf-8')
 title = re.search(r'<title>(.*?)</title>', src, re.S).group(1)
 helmet = re.search(r'<helmet>(.*?)</helmet>', src, re.S).group(1)
 tpl = src[src.index('</helmet>') + len('</helmet>'):src.index('</x-dc>')]
 script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', src, re.S).group(1)
+enc('data/petroflow-data.json','data/petroflow-data.enc'); enc('assets/europe-geo.json','assets/europe-geo.enc')
 MAP = {
-    '/_blob/ed5725cc25c96abaf174776a8869c27a': 'data/petroflow-data.json',
-    '/_blob/40a2a410ff60e2354be81a7b2eeb5ac9': 'assets/europe-geo.json',
+    '/_blob/ed5725cc25c96abaf174776a8869c27a': 'data/petroflow-data.enc',
+    '/_blob/40a2a410ff60e2354be81a7b2eeb5ac9': 'assets/europe-geo.enc',
     '/_blob/0c5d868e1dfc4cc9c4ee5ab0b7a04fd7': 'assets/refinery-banner.svg',
 }
 for k, v in MAP.items():
@@ -31,6 +44,33 @@ MOBILE = '''<style>
   h1{font-size:26px !important}
 }
 </style>'''
+GATE = r'''
+(function(){
+  var ITER=%d, app=document.getElementById('app');
+  var box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#070d1c;z-index:99;font-family:Manrope,system-ui,sans-serif';
+  box.innerHTML='<form style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:28px;width:min(340px,86vw);display:flex;flex-direction:column;gap:14px;color:#e6eeff"><div style="font-size:22px;font-weight:800">PetroFlowEU</div><div style="font-size:13px;color:#a9b9d6">Raport chroniony hasłem. Podaj hasło, aby wejść.</div><input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" style="height:46px;padding:0 14px;border-radius:12px;border:1px solid #1c3166;background:#0b1530;color:#e6eeff;font-size:16px"><button style="height:46px;border:0;border-radius:12px;background:#2f7bff;color:#fff;font-size:15px;font-weight:700;cursor:pointer">Wejdź</button><div id="pwe" style="font-size:13px;color:#ff8a8a;min-height:16px"></div></form>';
+  document.body.appendChild(box);
+  function b64(t){var s=atob(t.trim()),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
+  async function dec(url,pw){
+    var r=await fetch(url); if(!r.ok) throw new Error('http');
+    var d=b64(await r.text()), salt=d.slice(0,16), iv=d.slice(16,28), ct=d.slice(28);
+    var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct));
+  }
+  var form=box.querySelector('form'), err=box.querySelector('#pwe');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault(); err.textContent='';
+    var pw=box.querySelector('#pw').value, files=['data/petroflow-data.enc','assets/europe-geo.enc'], out={};
+    try{ for(var f of files) out[f]=await dec(f,pw); }catch(x){ err.textContent='Nieprawidłowe hasło.'; return; }
+    var of=window.fetch.bind(window);
+    window.fetch=function(u,o){ for(var f in out){ if(String(u).indexOf(f)>=0) return Promise.resolve(new Response(out[f],{status:200,headers:{'Content-Type':'application/json'}})); } return of(u,o); };
+    box.remove(); dcStart(document.getElementById('tpl').textContent, app, Component);
+  });
+  box.querySelector('#pw').focus();
+})();
+''' % ITER
 runtime = (root / 'scripts' / 'web' / 'runtime.js').read_text(encoding='utf-8')
 html = f'''<!doctype html>
 <html lang="pl">
@@ -47,7 +87,7 @@ html = f'''<!doctype html>
 <script id="tpl" type="text/html">{tpl}</script>
 <script>{runtime}</script>
 <script>{script}</script>
-<script>dcStart(document.getElementById('tpl').textContent, document.getElementById('app'), Component);</script>
+<script>{GATE}</script>
 </body>
 </html>
 '''
