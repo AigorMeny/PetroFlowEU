@@ -21,7 +21,7 @@ input,select{font-family:inherit}
 input::placeholder{color:#8fa3c4}
 @keyframes pfflow{to{stroke-dashoffset:-12.2}}
 .pfdash{stroke-dasharray:1.2 11;animation:pfflow 0.9s linear infinite;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.pfdash{animation:none}}
+@media (prefers-reduced-motion:reduce){.pfp{display:none}}
 </style>
 
 <style>
@@ -43,7 +43,7 @@ input::placeholder{color:#8fa3c4}
 </head>
 <body>
 <div id="app"></div>
-<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 11.12 09:28</div>
+<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 11.12 09:37</div>
 <script id="tpl" type="text/html">
 <div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%), #070d1c;color:#e6eeff;font-family:'Manrope',system-ui,sans-serif">
 
@@ -168,6 +168,7 @@ input::placeholder{color:#8fa3c4}
               <sc-for list="{{ mapShapes }}" as="s" hint-placeholder-count="70">
                 <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round" onClick="{{ s.pick }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" style="cursor:pointer"/>
               </sc-for>
+                <image href="assets/relief.webp" x="0" y="0" width="1000" height="692" preserveAspectRatio="none" opacity="0.5" style="pointer-events:none"/>
             </svg>
             <sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute;transform:translate(-50%,-115%);pointer-events:none;{{ tipStyle }}">
@@ -253,16 +254,21 @@ input::placeholder{color:#8fa3c4}
               <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
-                  <marker id="ahI" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
-                  <marker id="ahE" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
+                  <marker id="ahI" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1" stroke-linejoin="round"/></marker>
+                  <marker id="ahE" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#ffb454" stroke="#ffb454" stroke-width="1" stroke-linejoin="round"/></marker>
+                <filter id="pfg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
                 </defs>
                 <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
                   <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
                 </sc-for>
+                <image href="assets/relief.webp" x="0" y="0" width="1000" height="692" preserveAspectRatio="none" opacity="0.5" style="pointer-events:none"/>
                 <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
-                  <path d="{{ a.d }}" fill="none" stroke="#050b1c" stroke-width="{{ a.wc }}" stroke-linecap="round" opacity="{{ a.op }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path class="pfdash" d="{{ a.d }}" fill="none" stroke="#ffffff" stroke-width="{{ a.wh }}" stroke-linecap="round" opacity="{{ a.oh }}"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.gw }}" stroke-linecap="round" opacity="{{ a.og }}" filter="url(#pfg)" style="pointer-events:none"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" style="pointer-events:none"/>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-0.87s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-1.73s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <path d="{{ a.d }}" fill="none" stroke="rgba(0,0,0,0)" stroke-width="16" stroke-linecap="round" onClick="{{ a.pick }}" style="cursor:pointer"/>
                 </sc-for>
               </svg>
               <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
@@ -644,16 +650,21 @@ input::placeholder{color:#8fa3c4}
               <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
-                  <marker id="ahI" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
-                  <marker id="ahE" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
+                  <marker id="ahI" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1" stroke-linejoin="round"/></marker>
+                  <marker id="ahE" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#ffb454" stroke="#ffb454" stroke-width="1" stroke-linejoin="round"/></marker>
+                <filter id="pfg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
                 </defs>
                 <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
                   <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
                 </sc-for>
+                <image href="assets/relief.webp" x="0" y="0" width="1000" height="692" preserveAspectRatio="none" opacity="0.5" style="pointer-events:none"/>
                 <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
-                  <path d="{{ a.d }}" fill="none" stroke="#050b1c" stroke-width="{{ a.wc }}" stroke-linecap="round" opacity="{{ a.op }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path class="pfdash" d="{{ a.d }}" fill="none" stroke="#ffffff" stroke-width="{{ a.wh }}" stroke-linecap="round" opacity="{{ a.oh }}"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.gw }}" stroke-linecap="round" opacity="{{ a.og }}" filter="url(#pfg)" style="pointer-events:none"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" style="pointer-events:none"/>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-0.87s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-1.73s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <path d="{{ a.d }}" fill="none" stroke="rgba(0,0,0,0)" stroke-width="16" stroke-linecap="round" onClick="{{ a.pick }}" style="cursor:pointer"/>
                 </sc-for>
               </svg>
               <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
@@ -1426,7 +1437,7 @@ class Component extends DCLogic {
         const key = x.kind + x.iso;
         const isSel = st.fsel === key;
         const col = x.kind === 'i' ? '#2dd4bf' : '#ffb454';
-        out.fmArrows.push({ d, color: col, w: (1.8 + 3.2 * Math.sqrt(x.kt / mxv)).toFixed(1), wc: (1.8 + 3.2 * Math.sqrt(x.kt / mxv) + 2.2).toFixed(1), wh: Math.max(0.9, (1.8 + 3.2 * Math.sqrt(x.kt / mxv)) * 0.3).toFixed(1), oh: hasSel && !isSel ? '0.25' : '0.9', marker: x.kind === 'i' ? 'url(#ahI)' : 'url(#ahE)', op: hasSel && !isSel ? '0.35' : '0.95', pick: () => this.setState({ fsel: isSel ? null : key }) });
+        out.fmArrows.push({ d, color: col, w: (1.6 + 2.6 * Math.sqrt(x.kt / mxv)).toFixed(1), gw: (6 + 6 * Math.sqrt(x.kt / mxv)).toFixed(1), og: hasSel && !isSel ? '0.08' : '0.35', pr: (1.3 + 1.1 * Math.sqrt(x.kt / mxv)).toFixed(1), oh: hasSel && !isSel ? '0.25' : '0.95', marker: x.kind === 'i' ? 'url(#ahI)' : 'url(#ahE)', op: hasSel && !isSel ? '0.35' : '0.95', pick: () => this.setState({ fsel: isSel ? null : key }) });
         const q0x = x.kind === 'i' ? fxp : nx; const q0y = x.kind === 'i' ? fyp : ny;
         const q2x = x.kind === 'i' ? nx : fxp; const q2y = x.kind === 'i' ? ny : fyp;
         const tt = 0.22;
@@ -1642,9 +1653,43 @@ class Component extends DCLogic {
 <script>
 (function(){
   var ITER=200000, app=document.getElementById('app');
-  var box=document.createElement('div');
-  box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#070d1c;z-index:99;font-family:Manrope,system-ui,sans-serif';
-  box.innerHTML='<form style="background:#0e1830;border:1px solid #1c2b4d;border-radius:18px;padding:28px;width:min(340px,86vw);display:flex;flex-direction:column;gap:14px;color:#e6eeff"><div style="font-size:22px;font-weight:800">PetroFlowEU</div><div style="font-size:13px;color:#a9b9d6">Raport chroniony hasłem. Podaj hasło, aby wejść.</div><input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" style="height:46px;padding:0 14px;border-radius:12px;border:1px solid #1c3166;background:#0b1530;color:#e6eeff;font-size:16px"><button style="height:46px;border:0;border-radius:12px;background:#2f7bff;color:#fff;font-size:15px;font-weight:700;cursor:pointer">Wejdź</button><div id="pwe" style="font-size:13px;color:#ff8a8a;min-height:16px"></div></form>';
+  var css=document.createElement('style');
+  css.textContent=`
+  @keyframes pfspin{to{transform:rotate(360deg)}}
+  @keyframes pfshake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+  @keyframes pfglow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+  @keyframes pfscan{from{left:-4%}to{left:104%}}
+  @keyframes pfwipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+  @keyframes pfrise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes pfbar{from{width:0}to{width:100%}}
+  @keyframes pfdrift{from{background-position:0 0,0 0}to{background-position:120px 60px,0 0}}
+  #pfgate{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;font-family:Manrope,system-ui,sans-serif;color:#e6eeff;
+    background:radial-gradient(900px 520px at 78% 8%,rgba(47,123,255,.28),transparent 60%),radial-gradient(700px 500px at 12% 92%,rgba(124,92,255,.18),transparent 60%),#060c1c}
+  #pfgate:before{content:"";position:absolute;inset:0;background:url(assets/refinery-banner.webp) right top/min(1400px,100%) auto no-repeat;opacity:.9;pointer-events:none}
+  #pfgate:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(79,140,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,140,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%);pointer-events:none}
+  #pfcard{position:relative;z-index:2;width:min(380px,88vw);padding:30px 28px 26px;border-radius:22px;background:rgba(11,21,48,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(79,140,255,.28);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset,0 0 60px rgba(47,123,255,.12);display:flex;flex-direction:column;gap:16px;transition:border-color .4s,box-shadow .4s}
+  #pfcard.bad{animation:pfshake .5s}
+  #pfcard.ok{border-color:rgba(45,212,191,.7);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(45,212,191,.25)}
+  .pflogo{position:relative;width:52px;height:52px;flex:0 0 52px}
+  .pflogo i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,#4da3ff,#2dd4bf,#b48cff,#4da3ff)}
+  .pflogo b{position:absolute;inset:8px;border-radius:50%;background:#0a1226}
+  .pflogo:before{content:"";position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(circle,rgba(77,163,255,.5),transparent 68%);animation:pfglow 3s ease-in-out infinite}
+  #pfcard.ok .pflogo i{animation:pfspin .9s linear infinite}
+  #pfcard input{height:48px;padding:0 16px;border-radius:13px;border:1px solid #1c3166;background:rgba(7,14,32,.85);color:#e6eeff;font-size:16px;outline:0;transition:border-color .2s,box-shadow .2s}
+  #pfcard input:focus{border-color:#2f7bff;box-shadow:0 0 0 3px rgba(47,123,255,.25)}
+  #pfcard button{height:48px;border:0;border-radius:13px;background:linear-gradient(90deg,#1f5fe0,#2f7bff);color:#fff;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:.02em;position:relative;overflow:hidden}
+  #pfcard button:disabled{opacity:.7;cursor:default}
+  #pfbar{height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;opacity:0;transition:opacity .3s}
+  #pfcard.ok #pfbar,#pfcard.load #pfbar{opacity:1}
+  #pfbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7bff,#2dd4bf)}
+  #pfcard.ok #pfbar i{animation:pfbar .9s ease-out forwards}
+  #pfscan{position:fixed;top:0;bottom:0;width:3px;z-index:101;left:-4%;background:linear-gradient(180deg,transparent,#6fb1ff 20%,#2dd4bf 80%,transparent);box-shadow:0 0 40px 14px rgba(77,163,255,.55),0 0 120px 40px rgba(45,212,191,.25);pointer-events:none}
+  .pf-in #app > * > aside{animation:pfrise .6s both}
+  .pf-in #app section,.pf-in #app article,.pf-in #app h2,.pf-in #app [role=tab]{animation:pfrise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--pfi,0) * 55ms + 250ms)}
+  @media (prefers-reduced-motion:reduce){#pfgate *,.pf-in *{animation:none !important}}`;
+  document.head.appendChild(css);
+  var box=document.createElement('div'); box.id='pfgate';
+  box.innerHTML='<form id="pfcard"><div style="display:flex;align-items:center;gap:16px"><div class="pflogo"><i></i><b></b></div><div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:26px;font-weight:800;letter-spacing:.02em">PetroFlow</span><span style="font-size:12.5px;color:#a9b9d6;margin-top:3px">Europa · dane IEA MODS</span></div></div><div id="pfmsg" style="font-size:13.5px;color:#a9b9d6;line-height:1.5">Raport chroniony hasłem. Podaj hasło, aby wejść.</div><input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" aria-label="Hasło"><button id="pfgo">Wejdź</button><div id="pfbar"><i></i></div><div id="pwe" style="font-size:13px;color:#ff8a8a;min-height:16px"></div></form>';
   document.body.appendChild(box);
   function b64(t){var s=atob(t.trim()),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
   async function dec(url,pw){
@@ -1654,14 +1699,29 @@ class Component extends DCLogic {
     var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
     return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct));
   }
-  var form=box.querySelector('form'), err=box.querySelector('#pwe');
-  form.addEventListener('submit',async function(e){
-    e.preventDefault(); err.textContent='';
+  var card=box.querySelector('#pfcard'), err=box.querySelector('#pwe'), msg=box.querySelector('#pfmsg'), go=box.querySelector('#pfgo');
+  function stagger(){
+    var els=app.querySelectorAll('section,article,h2,[role=tab]'), i=0;
+    els.forEach(function(e){ e.style.setProperty('--pfi', Math.min(i++,14)); });
+  }
+  card.addEventListener('submit',async function(e){
+    e.preventDefault(); err.textContent=''; card.classList.remove('bad');
     var pw=box.querySelector('#pw').value, files=['data/petroflow-data.enc','assets/europe-geo.enc','data/crude.enc'], out={};
-    try{ for(var f of files) out[f]=await dec(f,pw); }catch(x){ err.textContent='Nieprawidłowe hasło.'; return; }
+    go.disabled=true; go.textContent='Sprawdzam…'; card.classList.add('load');
+    try{ for(var f of files) out[f]=await dec(f,pw); }catch(x){
+      card.classList.remove('load'); go.disabled=false; go.textContent='Wejdź';
+      err.textContent='Nieprawidłowe hasło.'; void card.offsetWidth; card.classList.add('bad'); return; }
+    card.classList.remove('load'); card.classList.add('ok'); msg.textContent='Dostęp przyznany. Ładuję dane IEA…'; go.textContent='Witaj ✓';
     var of=window.fetch.bind(window);
     window.fetch=function(u,o){ for(var f in out){ if(String(u).indexOf(f)>=0) return Promise.resolve(new Response(out[f],{status:200,headers:{'Content-Type':'application/json'}})); } return of(u,o); };
-    box.remove(); dcStart(document.getElementById('tpl').textContent, app, Component);
+    dcStart(document.getElementById('tpl').textContent, app, Component);
+    document.body.classList.add('pf-in'); stagger();
+    setTimeout(function(){
+      var sc=document.createElement('div'); sc.id='pfscan'; sc.style.animation='pfscan .95s cubic-bezier(.65,0,.35,1) forwards'; document.body.appendChild(sc);
+      box.style.animation='pfwipe .95s cubic-bezier(.65,0,.35,1) forwards';
+      setTimeout(function(){ box.remove(); sc.remove(); },1000);
+      setTimeout(function(){ document.body.classList.remove('pf-in'); },2600);
+    },850);
   });
   box.querySelector('#pw').focus();
 })();

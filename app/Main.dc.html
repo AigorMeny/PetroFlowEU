@@ -17,7 +17,7 @@ input,select{font-family:inherit}
 input::placeholder{color:#8fa3c4}
 @keyframes pfflow{to{stroke-dashoffset:-12.2}}
 .pfdash{stroke-dasharray:1.2 11;animation:pfflow 0.9s linear infinite;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.pfdash{animation:none}}
+@media (prefers-reduced-motion:reduce){.pfp{display:none}}
 </style>
 </helmet>
 <div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%), #070d1c;color:#e6eeff;font-family:'Manrope',system-ui,sans-serif">
@@ -143,6 +143,7 @@ input::placeholder{color:#8fa3c4}
               <sc-for list="{{ mapShapes }}" as="s" hint-placeholder-count="70">
                 <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round" onClick="{{ s.pick }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" style="cursor:pointer"/>
               </sc-for>
+                <image href="/_blob/relief000000000000000000000000000a" x="0" y="0" width="1000" height="692" preserveAspectRatio="none" opacity="0.5" style="pointer-events:none"/>
             </svg>
             <sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute;transform:translate(-50%,-115%);pointer-events:none;{{ tipStyle }}">
@@ -228,16 +229,21 @@ input::placeholder{color:#8fa3c4}
               <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
-                  <marker id="ahI" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
-                  <marker id="ahE" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
+                  <marker id="ahI" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1" stroke-linejoin="round"/></marker>
+                  <marker id="ahE" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#ffb454" stroke="#ffb454" stroke-width="1" stroke-linejoin="round"/></marker>
+                <filter id="pfg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
                 </defs>
                 <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
                   <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
                 </sc-for>
+                <image href="/_blob/relief000000000000000000000000000a" x="0" y="0" width="1000" height="692" preserveAspectRatio="none" opacity="0.5" style="pointer-events:none"/>
                 <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
-                  <path d="{{ a.d }}" fill="none" stroke="#050b1c" stroke-width="{{ a.wc }}" stroke-linecap="round" opacity="{{ a.op }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path class="pfdash" d="{{ a.d }}" fill="none" stroke="#ffffff" stroke-width="{{ a.wh }}" stroke-linecap="round" opacity="{{ a.oh }}"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.gw }}" stroke-linecap="round" opacity="{{ a.og }}" filter="url(#pfg)" style="pointer-events:none"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" style="pointer-events:none"/>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-0.87s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-1.73s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <path d="{{ a.d }}" fill="none" stroke="rgba(0,0,0,0)" stroke-width="16" stroke-linecap="round" onClick="{{ a.pick }}" style="cursor:pointer"/>
                 </sc-for>
               </svg>
               <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
@@ -619,16 +625,21 @@ input::placeholder{color:#8fa3c4}
               <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
-                  <marker id="ahI" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
-                  <marker id="ahE" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
+                  <marker id="ahI" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1" stroke-linejoin="round"/></marker>
+                  <marker id="ahE" viewBox="0 0 10 10" refX="6.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1.5 1.2L8.8 5L1.5 8.8z" fill="#ffb454" stroke="#ffb454" stroke-width="1" stroke-linejoin="round"/></marker>
+                <filter id="pfg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
                 </defs>
                 <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
                   <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
                 </sc-for>
+                <image href="/_blob/relief000000000000000000000000000a" x="0" y="0" width="1000" height="692" preserveAspectRatio="none" opacity="0.5" style="pointer-events:none"/>
                 <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
-                  <path d="{{ a.d }}" fill="none" stroke="#050b1c" stroke-width="{{ a.wc }}" stroke-linecap="round" opacity="{{ a.op }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
-                  <path class="pfdash" d="{{ a.d }}" fill="none" stroke="#ffffff" stroke-width="{{ a.wh }}" stroke-linecap="round" opacity="{{ a.oh }}"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.gw }}" stroke-linecap="round" opacity="{{ a.og }}" filter="url(#pfg)" style="pointer-events:none"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" style="pointer-events:none"/>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-0.87s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <circle class="pfp" r="{{ a.pr }}" fill="#ffffff" opacity="{{ a.oh }}" style="pointer-events:none"><animateMotion dur="2.6s" begin="-1.73s" repeatCount="indefinite" path="{{ a.d }}"/></circle>
+                  <path d="{{ a.d }}" fill="none" stroke="rgba(0,0,0,0)" stroke-width="16" stroke-linecap="round" onClick="{{ a.pick }}" style="cursor:pointer"/>
                 </sc-for>
               </svg>
               <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
@@ -1268,7 +1279,7 @@ class Component extends DCLogic {
         const key = x.kind + x.iso;
         const isSel = st.fsel === key;
         const col = x.kind === 'i' ? '#2dd4bf' : '#ffb454';
-        out.fmArrows.push({ d, color: col, w: (1.8 + 3.2 * Math.sqrt(x.kt / mxv)).toFixed(1), wc: (1.8 + 3.2 * Math.sqrt(x.kt / mxv) + 2.2).toFixed(1), wh: Math.max(0.9, (1.8 + 3.2 * Math.sqrt(x.kt / mxv)) * 0.3).toFixed(1), oh: hasSel && !isSel ? '0.25' : '0.9', marker: x.kind === 'i' ? 'url(#ahI)' : 'url(#ahE)', op: hasSel && !isSel ? '0.35' : '0.95', pick: () => this.setState({ fsel: isSel ? null : key }) });
+        out.fmArrows.push({ d, color: col, w: (1.6 + 2.6 * Math.sqrt(x.kt / mxv)).toFixed(1), gw: (6 + 6 * Math.sqrt(x.kt / mxv)).toFixed(1), og: hasSel && !isSel ? '0.08' : '0.35', pr: (1.3 + 1.1 * Math.sqrt(x.kt / mxv)).toFixed(1), oh: hasSel && !isSel ? '0.25' : '0.95', marker: x.kind === 'i' ? 'url(#ahI)' : 'url(#ahE)', op: hasSel && !isSel ? '0.35' : '0.95', pick: () => this.setState({ fsel: isSel ? null : key }) });
         const q0x = x.kind === 'i' ? fxp : nx; const q0y = x.kind === 'i' ? fyp : ny;
         const q2x = x.kind === 'i' ? nx : fxp; const q2y = x.kind === 'i' ? ny : fyp;
         const tt = 0.22;
