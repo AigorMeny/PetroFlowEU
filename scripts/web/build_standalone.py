@@ -7,7 +7,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
 PASS = os.environ.get('PFE_PASSWORD')
 assert PASS, 'ustaw zmienną PFE_PASSWORD (hasło do raportu)'
-ITER = 200000
+ITER = 1000000
 def enc(src, dst):
     salt, iv = os.urandom(16), os.urandom(12)
     key = PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(PASS.encode())
