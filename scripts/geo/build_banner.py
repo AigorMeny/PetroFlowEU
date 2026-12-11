@@ -24,11 +24,11 @@ for k,(amp,ph,off,wd) in enumerate([(70,0,.40,5),(90,.6,.43,9),(60,1.2,.47,4),(1
 wave=np.asarray(Image.fromarray(np.clip(wave*255,0,255).astype('u1')).filter(ImageFilter.GaussianBlur(5)),dtype='f4')/255
 sky+=wave[...,None]*np.array([90,170,255.])*1.1
 # horizon glow
-g=np.exp(-((yy-H*.78)/(H*.22))**2)[...,None]*np.array([40,110,230.])*.55
+g=np.exp(-((yy-H*.60)/(H*.20))**2)[...,None]*np.array([40,110,230.])*.55
 sky+=g
 base=Image.fromarray(np.clip(sky,0,255).astype('u1')).convert('RGB')
 # silhouette layers
-gy=int(H*.80)
+gy=int(H*.62)
 def layer(seed,hs,ws,gyo,dens,lightp,spacing):
     random.seed(seed)
     sil=Image.new('L',(W,H),0); d=ImageDraw.Draw(sil)
@@ -69,7 +69,7 @@ def layer(seed,hs,ws,gyo,dens,lightp,spacing):
     for _ in range(50):
         px=random.randint(0,W); w=random.randint(100,300); h=random.randint(36,90)
         d.rectangle([px,g-h,px+w,g],fill=255); d.pieslice([px,g-h-16,px+w,g-h+16],180,360,fill=255)
-    d.rectangle([0,g,W,H],fill=255)
+    d.rectangle([0,g,W,g+12],fill=255)
     return sil.filter(ImageFilter.GaussianBlur(1.0)),lt,rim.filter(ImageFilter.GaussianBlur(2))
 b=np.asarray(base,dtype='f4')
 out=b.copy(); Ltot=np.zeros((H,W,3),'f4')
@@ -86,18 +86,41 @@ out+=np.asarray(lt,dtype='f4')+bl*1.5+bl2*2.0
 # ground: sparse lights + haze
 random.seed(5)
 gl=Image.new('RGB',(W,H)); gd=ImageDraw.Draw(gl)
-for _ in range(260):
-    px,py=random.randint(0,W),random.randint(gy+4,gy+40); gd.ellipse([px-2,py-2,px+2,py+2],fill=random.choice([(170,215,255),(90,170,255)]))
+for _ in range(140):
+    px,py=random.randint(0,W),random.randint(gy-6,gy+6); gd.ellipse([px-2,py-2,px+2,py+2],fill=random.choice([(170,215,255),(90,170,255)]))
 glb=gl.filter(ImageFilter.GaussianBlur(1)); out+=np.asarray(glb,dtype='f4')+np.asarray(gl.filter(ImageFilter.GaussianBlur(16)),dtype='f4')*1.4
 m=fbm()[...,None]*np.exp(-((yy-gy+60)/(H*.14))**2)[...,None]*np.array([50,115,225.])*.7
 out+=m
+# --- water with reflection
+R=H-(gy+12)
+src=out[gy+11-R:gy+11][::-1].copy()          # mirrored scene
+ii=np.arange(R)[:,None]
+shift=(np.sin(ii/23.0)*5*(1+ii/R*3)+np.sin(ii/7.0)*2).astype(int)
+cols=(np.arange(W)[None,:]+shift)%W
+refl=src[np.arange(R)[:,None],cols]
+rim_=Image.fromarray(np.clip(refl,0,255).astype('u1')).filter(ImageFilter.GaussianBlur(7))
+refl=np.asarray(rim_,dtype='f4')
+# stripy ripples
+rip=(0.85+0.15*np.sin(ii/40.0+np.arange(W)[None,:]/210.0))
+fade=np.exp(-ii/R*1.1)
+wt=np.linspace(0,1,R)[:,None,None]
+wbase=np.array([6,18,52.])*(1-wt)+np.array([3,8,26.])*wt
+water=wbase+refl*(0.85*fade*rip)[...,None]*np.array([0.8,1.0,1.15])
+# light glints on water
+gl2=np.zeros((R,W),'f4'); rr=np.random.RandomState(9)
+for _ in range(500):
+    gx=rr.randint(0,W); gyy=rr.randint(0,int(R*.7)); gl2[gyy,gx:gx+rr.randint(20,90)]=rr.rand()*180
+gl2=np.asarray(Image.fromarray(np.clip(gl2,0,255).astype('u1')).filter(ImageFilter.GaussianBlur(1.6)),dtype='f4')*np.exp(-ii/R*2.2)
+water+=gl2[...,None]*np.array([.5,.8,1.])
+edge=np.clip(1-np.arange(R)[:,None]/10,0,1)[...,None]*np.array([40,110,220.])*.5
+out[gy+12:]=water+edge
 out+=np.random.randn(H,W,1)*2.2
 rgb=np.clip(out,0,255).astype('u1')
 # alpha fades
 a=np.ones((H,W),'f4')
 a*=np.clip(x/0.22,0,1)[0][None,:]**1.3
 a*=np.clip((1-x)/0.04,0,1)[0][None,:]
-a*=np.clip((1-y)/0.30,0,1)**1.2
+a*=np.clip((1-y)/0.22,0,1)**1.1
 a=np.broadcast_to(a,(H,W))
 img=Image.fromarray(np.dstack([rgb,(a*255).astype('u1')]),'RGBA')
 img.save('assets/refinery-banner.webp',quality=88,method=6)
