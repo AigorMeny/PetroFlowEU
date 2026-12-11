@@ -75,7 +75,6 @@ PFE_PASSWORD=twoje_haslo python3 scripts/web/build_standalone.py
 ## Aktualizacje (codziennie)
 
 Workflow `.github/workflows/daily.yml` (GitHub Actions, codziennie ok. 6:15) uruchamia:
-- `scripts/update/update_news.py` - nagłówki o ropie, paliwach i OPEC (Reuters, AP, Bloomberg, PAP) do `news.json`,
 - `scripts/update/check_iea.py` - sprawdza stronę IEA MODS i zapisuje `status.json`; przy nowym wydaniu w raporcie świeci dzwoneczek z czerwoną kropką.
 
 Po wgraniu nowych danych zatwierdź punkt odniesienia: `python3 scripts/update/check_iea.py --accept`.
