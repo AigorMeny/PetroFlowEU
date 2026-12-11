@@ -24,7 +24,7 @@ enc('data/petroflow-data.json','data/petroflow-data.enc'); enc('assets/europe-ge
 MAP = {
     '/_blob/ed5725cc25c96abaf174776a8869c27a': 'data/petroflow-data.enc',
     '/_blob/40a2a410ff60e2354be81a7b2eeb5ac9': 'assets/europe-geo.enc',
-    '/_blob/0c5d868e1dfc4cc9c4ee5ab0b7a04fd7': 'assets/refinery-banner.svg',
+    '/_blob/0c5d868e1dfc4cc9c4ee5ab0b7a04fd7': 'assets/refinery-banner.webp',
 }
 for k, v in MAP.items():
     tpl = tpl.replace(k, v); script = script.replace(k, v)

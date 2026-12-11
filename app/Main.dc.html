@@ -15,9 +15,9 @@ body{margin:0;background:#070d1c}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 input::placeholder{color:#8fa3c4}
-@keyframes pfflow{to{stroke-dashoffset:-32}}
-.pfflow{stroke-dasharray:10 8;animation:pfflow 0.9s linear infinite}
-@media (prefers-reduced-motion:reduce){.pfflow{animation:none}}
+@keyframes pfflow{to{stroke-dashoffset:-12.2}}
+.pfdash{stroke-dasharray:1.2 11;animation:pfflow 0.9s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.pfdash{animation:none}}
 </style>
 </helmet>
 <div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%), #070d1c;color:#e6eeff;font-family:'Manrope',system-ui,sans-serif">
@@ -215,7 +215,7 @@ input::placeholder{color:#8fa3c4}
               <div style="font-size:12px;font-weight:700;color:#5eead4;letter-spacing:0.06em;white-space:nowrap">IMPORT Z</div>
               <sc-for list="{{ imports }}" as="p" hint-placeholder-count="6">
                 <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
-                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden"><img src="{{ p.flag }}" alt="{{ p.code }}" onerror="this.style.display='none'" style="display:{{ p.fd }};width:24px;height:17px;object-fit:cover;border-radius:3px"><span style="display:{{ p.cd }}">{{ p.code }}</span></span>
                   <span style="flex:0 0 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15;width:92px">
                     <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
                     <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
@@ -228,18 +228,20 @@ input::placeholder{color:#8fa3c4}
               <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
-                  <marker id="ahI" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
-                  <marker id="ahE" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
+                  <marker id="ahI" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
+                  <marker id="ahE" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
                 </defs>
                 <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
                   <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
                 </sc-for>
                 <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
-                  <path class="pfflow" d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                  <path d="{{ a.d }}" fill="none" stroke="#050b1c" stroke-width="{{ a.wc }}" stroke-linecap="round" opacity="{{ a.op }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                  <path class="pfdash" d="{{ a.d }}" fill="none" stroke="#ffffff" stroke-width="{{ a.wh }}" stroke-linecap="round" opacity="{{ a.oh }}"/>
                 </sc-for>
               </svg>
               <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
-                <div style="position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;background:rgba(11,21,48,0.94);border:1px solid {{ l.color }};border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.4;color:#e6eeff;{{ l.pos }}">{{ l.name }}<div style="color:{{ l.color }};font-weight:600">{{ l.val }}</div></div>
+                <div style="position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;background:rgba(11,21,48,0.94);border:1px solid {{ l.color }};border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.4;color:#e6eeff;{{ l.pos }}"><img src="{{ l.flag }}" alt="" onerror="this.style.display='none'" style="display:{{ l.fd }};width:17px;height:12px;object-fit:cover;border-radius:2px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.25)">{{ l.name }}<div style="color:{{ l.color }};font-weight:600">{{ l.val }}</div></div>
               </sc-for>
               </div>
               <div style="font-size:11px;color:#8a99b8">Przy strzałkach są wolumeny. Kliknij strzałkę lub kraj z listy, aby zobaczyć szczegóły.</div>
@@ -254,7 +256,7 @@ input::placeholder{color:#8fa3c4}
                     <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
                     <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
                   </span>
-                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden"><img src="{{ p.flag }}" alt="{{ p.code }}" onerror="this.style.display='none'" style="display:{{ p.fd }};width:24px;height:17px;object-fit:cover;border-radius:3px"><span style="display:{{ p.cd }}">{{ p.code }}</span></span>
                 </button>
               </sc-for>
             </div>
@@ -604,7 +606,7 @@ input::placeholder{color:#8fa3c4}
               <div style="font-size:12px;font-weight:700;color:#5eead4;letter-spacing:0.06em;white-space:nowrap">IMPORT Z</div>
               <sc-for list="{{ imports }}" as="p" hint-placeholder-count="6">
                 <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
-                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden"><img src="{{ p.flag }}" alt="{{ p.code }}" onerror="this.style.display='none'" style="display:{{ p.fd }};width:24px;height:17px;object-fit:cover;border-radius:3px"><span style="display:{{ p.cd }}">{{ p.code }}</span></span>
                   <span style="flex:0 0 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15;width:92px">
                     <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
                     <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
@@ -617,18 +619,20 @@ input::placeholder{color:#8fa3c4}
               <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
-                  <marker id="ahI" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
-                  <marker id="ahE" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
+                  <marker id="ahI" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
+                  <marker id="ahE" viewBox="-1 -1 12 12" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454" stroke="#050b1c" stroke-width="1.2" stroke-linejoin="round"/></marker>
                 </defs>
                 <sc-for list="{{ fmShapes }}" as="s" hint-placeholder-count="70">
                   <path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" stroke-linejoin="round"/>
                 </sc-for>
                 <sc-for list="{{ fmArrows }}" as="a" hint-placeholder-count="8">
-                  <path class="pfflow" d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                  <path d="{{ a.d }}" fill="none" stroke="#050b1c" stroke-width="{{ a.wc }}" stroke-linecap="round" opacity="{{ a.op }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                  <path d="{{ a.d }}" fill="none" stroke="{{ a.color }}" stroke-width="{{ a.w }}" stroke-linecap="round" opacity="{{ a.op }}" marker-end="{{ a.marker }}" onClick="{{ a.pick }}" style="cursor:pointer"/>
+                  <path class="pfdash" d="{{ a.d }}" fill="none" stroke="#ffffff" stroke-width="{{ a.wh }}" stroke-linecap="round" opacity="{{ a.oh }}"/>
                 </sc-for>
               </svg>
               <sc-for list="{{ fmLabels }}" as="l" hint-placeholder-count="0">
-                <div style="position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;background:rgba(11,21,48,0.94);border:1px solid {{ l.color }};border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.4;color:#e6eeff;{{ l.pos }}">{{ l.name }}<div style="color:{{ l.color }};font-weight:600">{{ l.val }}</div></div>
+                <div style="position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;background:rgba(11,21,48,0.94);border:1px solid {{ l.color }};border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.4;color:#e6eeff;{{ l.pos }}"><img src="{{ l.flag }}" alt="" onerror="this.style.display='none'" style="display:{{ l.fd }};width:17px;height:12px;object-fit:cover;border-radius:2px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.25)">{{ l.name }}<div style="color:{{ l.color }};font-weight:600">{{ l.val }}</div></div>
               </sc-for>
               </div>
               <div style="font-size:11px;color:#8a99b8">Przy strzałkach są wolumeny. Kliknij strzałkę lub kraj z listy, aby zobaczyć szczegóły.</div>
@@ -643,7 +647,7 @@ input::placeholder{color:#8fa3c4}
                     <span style="font-size:13px;font-weight:700">{{ p.name }}</span>
                     <span style="font-size:11px;color:#a9b9d6">{{ p.val }}</span>
                   </span>
-                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{ p.code }}</span>
+                  <span style="flex:0 0 34px;height:26px;border-radius:7px;background:#17284d;border:1px solid #2a3d6b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden"><img src="{{ p.flag }}" alt="{{ p.code }}" onerror="this.style.display='none'" style="display:{{ p.fd }};width:24px;height:17px;object-fit:cover;border-radius:3px"><span style="display:{{ p.cd }}">{{ p.code }}</span></span>
                 </button>
               </sc-for>
             </div>
@@ -893,6 +897,7 @@ class Component extends DCLogic {
     const unit = st.unit;
     const ul = unit === 'mt' ? 'Mt' : 'kb/d';
     const prod = D.prods.find((p) => p.k === st.prod) || D.prods[0];
+    const FL = (iso) => (/^[A-Z]{2}$/.test(iso || '') ? 'https://flagcdn.com/w40/' + iso.toLowerCase() + '.png' : '');
     const CRV = (st.view === 'oil' && st.crude && st.crude.c && st.crude.c[st.ctry]) ? st.crude : null;
     const bbl = CRV ? 7.33 : prod.bbl;
     const yi = D.years.indexOf(st.year);
@@ -1194,7 +1199,8 @@ class Component extends DCLogic {
     const build = (list, total, kind) => {
       const rows = (list || []).map((e) => {
         const pn = (CRV ? PNX[e[0]] : D.pn[e[0]]) || ['--', e[0]];
-        return { code: pn[0] === '--' ? '—' : pn[0], name: pn[1], kt: e[1], key: pn[0] === '--' ? '' : kind + pn[0] };
+        const fl = FL(pn[0]);
+        return { code: pn[0] === '--' ? '—' : pn[0], name: pn[1], kt: e[1], key: pn[0] === '--' ? '' : kind + pn[0], flag: fl, fd: fl ? 'block' : 'none', cd: fl ? 'none' : 'inline' };
       });
       const sumTop = rows.reduce((a, r) => a + r.kt, 0);
       const base = Math.max(total, sumTop);
@@ -1202,7 +1208,7 @@ class Component extends DCLogic {
       if (rest > Math.max(0.5, base * 0.005)) { rows.push({ code: '…', name: 'Inne', kt: rest, other: true }); }
       const mx = Math.max.apply(null, rows.map((r) => r.kt).concat([1]));
       let cum = 0;
-      const flows = rows.map((r) => ({ code: r.code, name: r.name, val: fv(conv(r.kt)) + ' ' + ul, w: Math.max(4, (r.kt / mx) * 100).toFixed(0) + '%', bg: r.key && st.fsel === r.key ? 'rgba(47,123,255,0.18)' : 'transparent', pick: r.key ? () => this.setState({ fsel: st.fsel === r.key ? null : r.key }) : () => {} }));
+      const flows = rows.map((r) => ({ flag: r.flag || '', fd: r.fd || 'none', cd: r.cd || 'inline', code: r.code, name: r.name, val: fv(conv(r.kt)) + ' ' + ul, w: Math.max(4, (r.kt / mx) * 100).toFixed(0) + '%', bg: r.key && st.fsel === r.key ? 'rgba(47,123,255,0.18)' : 'transparent', pick: r.key ? () => this.setState({ fsel: st.fsel === r.key ? null : r.key }) : () => {} }));
       const segs = rows.map((r, i) => {
         const len = base > 0 ? (r.kt / base) * C : 0;
         const s = { name: r.name, pct: nf(base > 0 ? (r.kt / base) * 100 : 0, 1) + '%', color: r.other ? GRAY : COLS[i % COLS.length], dash: len.toFixed(2) + ' ' + C, off: (-cum).toFixed(2) };
@@ -1262,7 +1268,7 @@ class Component extends DCLogic {
         const key = x.kind + x.iso;
         const isSel = st.fsel === key;
         const col = x.kind === 'i' ? '#2dd4bf' : '#ffb454';
-        out.fmArrows.push({ d, color: col, w: (1.6 + 4.2 * Math.sqrt(x.kt / mxv)).toFixed(1), marker: x.kind === 'i' ? 'url(#ahI)' : 'url(#ahE)', op: hasSel && !isSel ? '0.35' : '0.95', pick: () => this.setState({ fsel: isSel ? null : key }) });
+        out.fmArrows.push({ d, color: col, w: (1.8 + 3.2 * Math.sqrt(x.kt / mxv)).toFixed(1), wc: (1.8 + 3.2 * Math.sqrt(x.kt / mxv) + 2.2).toFixed(1), wh: Math.max(0.9, (1.8 + 3.2 * Math.sqrt(x.kt / mxv)) * 0.3).toFixed(1), oh: hasSel && !isSel ? '0.25' : '0.9', marker: x.kind === 'i' ? 'url(#ahI)' : 'url(#ahE)', op: hasSel && !isSel ? '0.35' : '0.95', pick: () => this.setState({ fsel: isSel ? null : key }) });
         const q0x = x.kind === 'i' ? fxp : nx; const q0y = x.kind === 'i' ? fyp : ny;
         const q2x = x.kind === 'i' ? nx : fxp; const q2y = x.kind === 'i' ? ny : fyp;
         const tt = 0.22;
@@ -1273,11 +1279,12 @@ class Component extends DCLogic {
         const vtxt = fv(conv(x.kt)) + ' ' + ul;
         const line1 = isSel ? ((x.kind === 'i' ? 'Import z: ' : 'Eksport do: ') + pnm) : (x.iso + '  ' + vtxt);
         const line2 = isSel ? (vtxt + ' (' + nf((x.kt / (x.kind === 'i' ? Math.max(impBaseK, ipL.reduce((q, r) => q + r[1], 0)) : Math.max(expBaseK, epL.reduce((q, r) => q + r[1], 0)))) * 100, 1) + '% ' + (x.kind === 'i' ? 'importu' : 'eksportu') + ')') : '';
-        const bw2 = Math.max(line1.length, line2.length) * (isSel ? 6.6 : 6.2) + 14;
+        const fl2 = FL(x.iso);
+        const bw2 = Math.max(line1.length, line2.length) * (isSel ? 6.6 : 6.2) + 14 + (fl2 ? 22 : 0);
         const bh = isSel ? 38 : 19;
         const bx = Math.min(Math.max(mx2 - bw2 / 2, cc[0] - 240 + 3), cc[0] + 240 - bw2 - 3);
         const by = Math.min(Math.max(my2 - bh / 2, cc[1] - 175 + 3), cc[1] + 175 - bh - 3);
-        out.fmLabels.push({ x: bx, y: by, w: bw2, h: bh, name: line1, val: line2, color: col, sel: isSel, pos: '' });
+        out.fmLabels.push({ x: bx, y: by, w: bw2, h: bh, name: line1, val: line2, color: col, sel: isSel, pos: '', flag: fl2, fd: fl2 ? 'inline-block' : 'none' });
       });
       const rest = out.fmLabels.filter((l) => !l.sel).sort((a, b) => a.y - b.y);
       for (let i = 1; i < rest.length; i += 1) {
