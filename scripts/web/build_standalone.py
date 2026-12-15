@@ -59,7 +59,7 @@ MOBILE = '''<style>
   h1{font-size:26px !important}
 }
 </style>'''
-MOBILE += '<style>body{background:#070d1c url(' + BANNER + ') right top/max(100%,1500px) auto no-repeat}</style>'
+MOBILE += '<style>body{background:url(' + BANNER + ') right top/max(100%,1500px) auto no-repeat,linear-gradient(180deg,#0d2250 0,#0b1b42 380px,#09142f 900px,#070f24 1600px) #070f24}</style>'
 GATE = r'''
 (function(){
   var ITER=%d, app=document.getElementById('app');
