@@ -43,7 +43,7 @@ input::placeholder{color:#8fa3c4}
 </head>
 <body>
 <div id="app"></div>
-<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 10:49</div>
+<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 10:54</div>
 <script id="tpl" type="text/html">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pfbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient></defs></svg>
 <div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%);color:#e6eeff;font-family:'Inter',system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased">
@@ -119,6 +119,15 @@ input::placeholder{color:#8fa3c4}
         <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height:44px;padding:0 20px;border-radius:999px;font-size:14px;display:flex;align-items:center;gap:9px;{{ t.style }}">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"/></svg>{{ t.name }}</button>
       </sc-for>
+    </div>
+
+    <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-radius:14px;border:1px solid #1c3166;background:linear-gradient(135deg,rgba(14,26,58,.96),rgba(10,20,44,.96));backdrop-filter:blur(6px)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5aa8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+        <div style="font-size:14px;font-weight:800;color:#ffffff">{{ descTitle }}</div>
+        <div style="font-size:13.5px;line-height:1.55;color:#c4d2ea">{{ descText }}</div>
+        <div style="font-size:12.5px;line-height:1.5;color:#ffc978">{{ descNote }}</div>
+      </div>
     </div>
 
     <button type="button" aria-label="Powiadomienia o nowych danych IEA" onClick="{{ bellToggle }}" style="position:fixed;bottom:20px;right:20px;z-index:70;min-width:48px;height:48px;padding:0 16px;gap:8px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer">
@@ -929,7 +938,10 @@ class Component extends DCLogic {
       MG: 'M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 21h10M7 8h6M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3',
       ON: 'M2 6h11v10H2zM13 9h5l3 3v4h-8M6 19a1.5 1.5 0 1 0 .01 0M17 19a1.5 1.5 0 1 0 .01 0',
       JET: 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z',
-      LPG: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 0z'
+      LPG: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 0z',
+      AVGAS: 'M12 2v6M12 8l-8 5v2l8-1.5M12 8l8 5v2l-8-1.5M12 13.5V19M9 21h6',
+      ETH: 'M7 7a2 2 0 1 0 .01 0M17 7a2 2 0 1 0 .01 0M7 17a2 2 0 1 0 .01 0M17 17a2 2 0 1 0 .01 0M9 7h6M9 17h6M7 9v6M17 9v6',
+      NGL: 'M12 3c2.5 3.5 5 6 5 9.5a5 5 0 0 1-10 0C7 9 9.5 6.5 12 3zM4 21h16'
     };
     const out = {
       navItems: NAV.map((n) => ({
@@ -944,7 +956,7 @@ class Component extends DCLogic {
       zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
       dImp: 140, dExp: 140, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1000px', flMax: '1060px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
       fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
-      viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
+      descTitle: '', descText: '', descNote: '', viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
       hasStocks: false, noStocks: false, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
       loading: !D && !st.err, error: !!st.err,
       title: '', subtitle: '', year: String(st.year), ctry: st.ctry,
@@ -1115,6 +1127,19 @@ class Component extends DCLogic {
     out.yearOpts = D.years.map((y) => ({ v: String(y), t: String(y) }));
     out.ctryOpts = Object.keys(D.ctry).map((c) => ({ v: c, t: D.ctry[c].n })).sort((a, b) => a.t.localeCompare(b.t, 'pl'));
     const inOil = st.view === 'oil';
+
+    const DESC = {
+      MG: ['Benzyna silnikowa', 'Paliwo do samochodów osobowych z silnikami benzynowymi (Pb95, Pb98 i mieszanki z biokomponentami). Największy udział w ruchu drogowym, obok oleju napędowego główny produkt rafinerii.', ''],
+      ON: ['Olej napędowy (ON)', 'Diesel do samochodów ciężarowych, autobusów, maszyn rolniczych, kolei i części aut osobowych, razem z lekkim olejem opałowym. W Europie najważniejszy produkt rafineryjny.', ''],
+      JET: ['Paliwo lotnicze i nafta', 'Paliwo odrzutowe Jet A-1 dla samolotów pasażerskich i transportowych oraz pozostałe frakcje naftowe (nafta oświetleniowa i grzewcza). Nie obejmuje benzyny lotniczej do silników tłokowych.', ''],
+      LPG: ['LPG (gaz płynny)', 'Propan, butan i ich mieszanki: autogaz, ogrzewanie i gaz w butlach, a także surowiec dla przemysłu chemicznego. Powstaje w rafineriach i przy wydobyciu gazu ziemnego.', ''],
+      AVGAS: ['Benzyna lotnicza (AVGAS)', 'Wysokooktanowe paliwo do lotniczych silników tłokowych: małych samolotów, szybowców z napędem, aeroklubów i szkolenia pilotów. To odrębny produkt od paliwa odrzutowego Jet A-1, o niewielkim wolumenie.', 'Dane IEA dla tego produktu obejmują mniej krajów, a handel wg partnerów jest dostępny tylko dla nielicznych. Puste pola oznaczają brak danych.'],
+      ETH: ['Etan', 'Lekki gaz węglowodorowy (C2) wydzielany z gazu ziemnego i ropy, używany niemal wyłącznie jako surowiec do produkcji etylenu w przemyśle petrochemicznym (tworzywa sztuczne).', 'IEA publikuje etan tylko dla kilku krajów i bez pełnego handlu oraz zapasów. Puste pola oznaczają brak danych.'],
+      NGL: ['NGL (ciecze gazu ziemnego)', 'Ciekłe frakcje wydzielane z gazu ziemnego przy jego wydobyciu: etan, propan, butany i benzyna gazowa. Trafiają do petrochemii, do produkcji LPG i jako dodatek do paliw.', 'W danych IEA to najrzadziej raportowany produkt: tylko kilka krajów, bez handlu i zapasów. Puste pola oznaczają brak danych.'],
+      OIL: ['Ropa naftowa', 'Surowiec kopalny, który rafinerie przerabiają na benzynę, olej napędowy, paliwo lotnicze, LPG i inne produkty. Dane dotyczą importu, eksportu i zapasów (bez wydobycia).', '']
+    };
+    const dsc = DESC[inOil ? 'OIL' : prod.k] || ['', '', ''];
+    out.descTitle = dsc[0]; out.descText = dsc[1]; out.descNote = dsc[2];
     out.tabs = D.prods.map((p) => ({
       name: p.n, sel: p.k === prod.k && !inOil, icon: TABICON[p.k] || TABICON.MG,
       style: (p.k === prod.k && !inOil) ? 'border:1px solid #2f7bff;background:linear-gradient(90deg,#1f5fe0,#2f7bff);color:#ffffff;font-weight:700;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;',
