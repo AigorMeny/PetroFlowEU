@@ -41,6 +41,7 @@ MAP['/_blob/0c5d868e1dfc4cc9c4ee5ab0b7a04fd7'] = BANNER
 MAP['/_blob/relief000000000000000000000000000a'] = ver('assets/relief.webp')
 for k, v in MAP.items():
     tpl = tpl.replace(k, v); script = script.replace(k, v)
+MAP_BANNER_USED = True
 assert '/_blob/' not in tpl + script, 'zostały adresy /_blob/'
 MOBILE = '''<style>
 @media (max-width:760px){
@@ -58,6 +59,7 @@ MOBILE = '''<style>
   h1{font-size:26px !important}
 }
 </style>'''
+MOBILE += '<style>body{background:#070d1c url(' + BANNER + ') right top/max(100%,1500px) auto no-repeat}</style>'
 GATE = r'''
 (function(){
   var ITER=%d, app=document.getElementById('app');
