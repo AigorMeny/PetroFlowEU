@@ -162,5 +162,8 @@ html = f'''<!doctype html>
 </html>
 '''
 html = html.replace('assets/refinery-banner.webp', BANNER)
+for _ic in ('favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png'):
+    _h = hashlib.md5((root / 'assets' / _ic).read_bytes()).hexdigest()[:8]
+    html = html.replace('assets/' + _ic, 'assets/' + _ic + '?v=' + _h)
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('OK index.html', len(html), 'bajtów')
