@@ -17,6 +17,7 @@ input,select{font-family:inherit}
 input::placeholder{color:#8fa3c4}
 @keyframes pfgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes pffade{from{opacity:0}to{opacity:1}}
+.pft{opacity:0;transition:opacity .12s}.pfh:hover .pft{opacity:1}.pfh:hover>circle{fill:rgba(125,187,255,.18)}.pfh:hover>rect:first-child{fill:rgba(125,187,255,.08)}
 .pfwb{transform-box:fill-box;transform-origin:50% 100%;animation:pfgrow .8s cubic-bezier(.2,.8,.2,1) both}
 .pfwh{transform-box:fill-box;transform-origin:0 50%;animation:pfgrowx .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pfgrowx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -284,7 +285,7 @@ input::placeholder{color:#8fa3c4}
           <path d="{{ seasMain }}" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#pfsg)" opacity=".5"/>
           <path d="{{ seasMain }}" fill="none" stroke="url(#pfsl)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           <sc-for list="{{ seasDots }}" as="d" hint-placeholder-count="12">
-            <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.fill }}" stroke="{{ d.stroke }}" stroke-width="{{ d.sw }}"><title>{{ d.tip }}</title></circle>
+            <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.fill }}" stroke="{{ d.stroke }}" stroke-width="{{ d.sw }}"></circle>
           </sc-for>
           <sc-for list="{{ seasLbls }}" as="d" hint-placeholder-count="12">
             <text x="{{ d.x }}" y="{{ d.y }}" fill="#e6eeff" font-size="13" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ d.t }}</text>
@@ -647,6 +648,7 @@ input::placeholder{color:#8fa3c4}
                   <span style="font-size:13px;color:#a9b9d6;font-weight:600">{{ k.label }}</span>
                   <span style="font-size:26px;font-weight:800;white-space:nowrap">{{ k.val }}</span>
                   <span style="font-size:13px;font-weight:700;color:{{ k.dcolor }}">{{ k.delta }}</span>
+                  <span style="font-size:11.5px;color:#8fa3c4;line-height:1.35">{{ k.hint }}</span>
                 </div>
                 <svg width="84" height="40" viewBox="0 0 84 40" fill="none" stroke="{{ k.fg }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="{{ k.spark }}"/></svg>
               </div>
@@ -674,11 +676,14 @@ input::placeholder{color:#8fa3c4}
                 <path d="{{ stkMPath }}" fill="none" stroke="#4d8dff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#pfslg)" opacity=".5"/>
                 <path d="{{ stkMPath }}" fill="none" stroke="url(#pfsl)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                 <sc-for list="{{ stkMDots }}" as="d" hint-placeholder-count="12">
-                  <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="#0b1530" stroke="#7dbbff" stroke-width="2.4"><title>{{ d.tip }}</title></circle>
+                  <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="#0b1530" stroke="#7dbbff" stroke-width="2.4"></circle>
                   <text x="{{ d.x }}" y="{{ d.ly }}" fill="#dcebff" font-size="12.5" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ d.t }}</text>
                 </sc-for>
+                <sc-for list="{{ stkMDots }}" as="d" hint-placeholder-count="12">
+                  <g class="pfh"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="18" fill="transparent" style="cursor:crosshair"/><g class="pft" pointer-events="none"><rect x="{{ d.tx }}" y="{{ d.ty }}" width="178" height="66" rx="10" fill="rgba(8,16,36,.97)" stroke="#3b64b8"/><text x="{{ d.t1x }}" y="{{ d.y1 }}" fill="#a9b9d6" font-size="13" font-weight="600">{{ d.l1 }}</text><text x="{{ d.t1x }}" y="{{ d.y2 }}" fill="#ffffff" font-size="15" font-weight="800">{{ d.l2 }}</text><text x="{{ d.t1x }}" y="{{ d.y3 }}" fill="#5eead4" font-size="12.5" font-weight="700">{{ d.l3 }}</text></g></g>
+                </sc-for>
               </svg>
-              <div style="font-size:12px;color:#8fa3c4">Linia ciągła — {{ stkMYear }}, przerywana — rok wcześniej. Najedź na punkt, aby zobaczyć r/r.</div>
+              <div style="font-size:12px;color:#8fa3c4">Linia ciągła — {{ stkMYear }}, przerywana — rok wcześniej. Najedź na punkt, aby zobaczyć r/r i m/m.</div>
             </section>
             <section style="flex:1 1 460px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
               <h3 style="margin:0;font-size:17px;font-weight:700">{{ stkMcTitle }}</h3>
@@ -691,13 +696,16 @@ input::placeholder{color:#8fa3c4}
                 <line x1="56" x2="690" y1="{{ stkMcZ }}" y2="{{ stkMcZ }}" stroke="#34508f" stroke-width="1.5"/>
                 <sc-for list="{{ stkMcBars }}" as="b" hint-placeholder-count="12">
                   <g class="pfrow">
-                    <title>{{ b.tip }}</title>
+                    
                     <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" filter="url(#pfsgm)" fill-opacity=".45" class="pfwb" style="animation-delay:{{ b.d }}"/>
                     <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" stroke="rgba(200,225,255,.45)" stroke-width="1" class="pfwb" style="animation-delay:{{ b.d }}"/>
                     <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="url(#pfbar)" style="pointer-events:none"/>
                     <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="12.5" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ b.lbl }}</text>
                     <text x="{{ b.cx }}" y="278" fill="#c4d2ea" font-size="14" font-weight="600" text-anchor="middle">{{ b.yr }}</text>
                   </g>
+                </sc-for>
+                <sc-for list="{{ stkMcBars }}" as="b" hint-placeholder-count="7">
+                  <g class="pfh"><rect x="{{ b.hx }}" y="24" width="{{ b.hw }}" height="250" fill="transparent" style="cursor:crosshair"/><g class="pft" pointer-events="none"><rect x="{{ b.tx }}" y="{{ b.ty }}" width="178" height="66" rx="10" fill="rgba(8,16,36,.97)" stroke="#3b64b8"/><text x="{{ b.t1x }}" y="{{ b.y1 }}" fill="#a9b9d6" font-size="13" font-weight="600">{{ b.l1 }}</text><text x="{{ b.t1x }}" y="{{ b.y2 }}" fill="#ffffff" font-size="15" font-weight="800">{{ b.l2 }}</text><text x="{{ b.t1x }}" y="{{ b.y3 }}" fill="#5eead4" font-size="12.5" font-weight="700">{{ b.l3 }}</text></g></g>
                 </sc-for>
               </svg>
             </section>
@@ -715,7 +723,7 @@ input::placeholder{color:#8fa3c4}
               <line x1="56" x2="690" y1="{{ saZ }}" y2="{{ saZ }}" stroke="#34508f" stroke-width="1.5"/>
               <sc-for list="{{ stockBars }}" as="b" hint-placeholder-count="7">
                 <g class="pfrow">
-                  <title>{{ b.tip }}</title>
+                  
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" filter="url(#pfsgsa)" fill-opacity=".45" class="pfwb" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" stroke="rgba(200,225,255,.45)" stroke-width="1" class="pfwb" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="url(#pfbar)" style="pointer-events:none" class="pfwb" />
@@ -724,6 +732,9 @@ input::placeholder{color:#8fa3c4}
                   <text x="{{ b.cx }}" y="296" fill="{{ b.dc }}" font-size="12" font-weight="700" text-anchor="middle">{{ b.rr }}</text>
                 </g>
               </sc-for>
+                <sc-for list="{{ stockBars }}" as="b" hint-placeholder-count="7">
+                  <g class="pfh"><rect x="{{ b.hx }}" y="24" width="{{ b.hw }}" height="250" fill="transparent" style="cursor:crosshair"/><g class="pft" pointer-events="none"><rect x="{{ b.tx }}" y="{{ b.ty }}" width="178" height="66" rx="10" fill="rgba(8,16,36,.97)" stroke="#3b64b8"/><text x="{{ b.t1x }}" y="{{ b.y1 }}" fill="#a9b9d6" font-size="13" font-weight="600">{{ b.l1 }}</text><text x="{{ b.t1x }}" y="{{ b.y2 }}" fill="#ffffff" font-size="15" font-weight="800">{{ b.l2 }}</text><text x="{{ b.t1x }}" y="{{ b.y3 }}" fill="#5eead4" font-size="12.5" font-weight="700">{{ b.l3 }}</text></g></g>
+                </sc-for>
             </svg>
           </section>
           <section style="flex:1 1 460px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xChg }}">
@@ -737,7 +748,7 @@ input::placeholder{color:#8fa3c4}
               <line x1="56" x2="690" y1="{{ sbZ }}" y2="{{ sbZ }}" stroke="#34508f" stroke-width="1.5"/>
               <sc-for list="{{ chgBars }}" as="b" hint-placeholder-count="7">
                 <g class="pfrow">
-                  <title>{{ b.tip }}</title>
+                  
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" filter="url(#pfsgsb)" fill-opacity=".45" class="pfwb" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" stroke="rgba(200,225,255,.45)" stroke-width="1" class="pfwb" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="url(#pfbar)" style="pointer-events:none" class="pfwb" />
@@ -746,10 +757,13 @@ input::placeholder{color:#8fa3c4}
                   <text x="{{ b.cx }}" y="296" fill="{{ b.dc }}" font-size="12" font-weight="700" text-anchor="middle">{{ b.rr }}</text>
                 </g>
               </sc-for>
+                <sc-for list="{{ chgBars }}" as="b" hint-placeholder-count="7">
+                  <g class="pfh"><rect x="{{ b.hx }}" y="24" width="{{ b.hw }}" height="250" fill="transparent" style="cursor:crosshair"/><g class="pft" pointer-events="none"><rect x="{{ b.tx }}" y="{{ b.ty }}" width="178" height="66" rx="10" fill="rgba(8,16,36,.97)" stroke="#3b64b8"/><text x="{{ b.t1x }}" y="{{ b.y1 }}" fill="#a9b9d6" font-size="13" font-weight="600">{{ b.l1 }}</text><text x="{{ b.t1x }}" y="{{ b.y2 }}" fill="#ffffff" font-size="15" font-weight="800">{{ b.l2 }}</text><text x="{{ b.t1x }}" y="{{ b.y3 }}" fill="#5eead4" font-size="12.5" font-weight="700">{{ b.l3 }}</text></g></g>
+                </sc-for>
             </svg>
           </section>
           </div>
-          <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Zapasy w terytorium kraju (przemysłowe i rządowe). Wykresy miesięczne pokazują stan na koniec każdego miesiąca wybranego roku; wykresy roczne — stan na koniec grudnia (lub wybranego miesiąca). Zapasy to wolumen, więc ten widok jest zawsze w Mt, niezależnie od wybranej jednostki. Pokrycie konsumpcji = zapasy / dzienna konsumpcja.</div>
+          <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Zapasy w terytorium kraju (przemysłowe i rządowe). Wykresy miesięczne pokazują stan na koniec każdego miesiąca wybranego roku; wykresy roczne — stan na koniec grudnia (lub wybranego miesiąca). Zapasy to wolumen, więc ten widok jest zawsze w Mt, niezależnie od wybranej jednostki. Pokrycie konsumpcji = liczba dni, przez które zapasy wystarczyłyby na pokrycie krajowej konsumpcji bez żadnego importu i produkcji (zapasy ÷ średnia dzienna konsumpcja).</div>
         </div>
       </sc-if>
     </div>
@@ -795,7 +809,7 @@ input::placeholder{color:#8fa3c4}
               <line x1="56" x2="690" y1="250" y2="250" stroke="#34508f" stroke-width="1.5"/>
               <sc-for list="{{ crBars }}" as="b" hint-placeholder-count="12">
                 <g class="pfrow">
-                  <title>{{ b.tip }}</title>
+                  
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="#4da3ff" filter="url(#pfoilg)" fill-opacity=".5" class="pfwb" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="url(#pfoil)" stroke="rgba(190,220,255,.55)" stroke-width="1" class="pfwb pfbar" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.sx }}" y="{{ b.y }}" width="{{ b.sw }}" height="{{ b.h }}" fill="#fff" fill-opacity=".16" class="pfwb" style="animation-delay:{{ b.d }}"/>
@@ -824,7 +838,7 @@ input::placeholder{color:#8fa3c4}
               <path d="{{ crStPath }}" fill="none" stroke="#ff9a3c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#pfolg)" opacity=".5"/>
               <path d="{{ crStPath }}" fill="none" stroke="url(#pfol)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
               <sc-for list="{{ crStDots }}" as="d" hint-placeholder-count="12">
-                <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="#0b1530" stroke="#ffb454" stroke-width="2.4"><title>{{ d.tip }}</title></circle>
+                <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="#0b1530" stroke="#ffb454" stroke-width="2.4"></circle>
                 <text x="{{ d.x }}" y="{{ d.ly }}" fill="#ffe2b8" font-size="12.5" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ d.t }}</text>
               </sc-for>
             </svg>
@@ -1711,6 +1725,7 @@ class Component extends DCLogic {
           const stp = (n2 <= 1 ? 1 : (n2 <= 2 ? 2 : (n2 <= 2.5 ? 2.5 : (n2 <= 5 ? 5 : 10)))) * mg;
           return { tmin: Math.floor(lo / stp) * stp, tmax: Math.ceil(hi / stp) * stp, stp, dc: Math.min(3, Math.max(0, -Math.floor(Math.log10(stp)) + (n2 === 2.5 ? 1 : 0))) };
         };
+        const tipAt = (cx, ytop, l1, l2, l3) => { const TW = 178; const TH = 66; const tx = Math.max(58, Math.min(690 - TW, cx - TW / 2)); let ty = ytop - TH - 12; if (ty < 4) { ty = ytop + 22; } return { tx: tx.toFixed(1), ty: ty.toFixed(1), t1x: (tx + 12).toFixed(1), y1: (ty + 21).toFixed(1), y2: (ty + 40).toFixed(1), y3: (ty + 58).toFixed(1), l1, l2, l3 }; };
         const barChart = (vals, color, negColor, lblFn, labels, tipFn, rrFn) => {
           const ok = vals.filter((v) => v !== null && v !== undefined);
           const lo = Math.min.apply(null, ok.concat([0]));
@@ -1727,7 +1742,7 @@ class Component extends DCLogic {
             const has = v !== null && v !== undefined;
             const yy = has ? Y(v) : y0; const top = Math.min(yy, y0); const h = has ? Math.max(Math.abs(yy - y0), 2) : 0;
             const rr = rrFn ? rrFn(i) : null;
-            return { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ly: has && v < 0 ? (top + h + 16).toFixed(1) : (top - 7).toFixed(1), color: has && v < 0 ? negColor : color, lbl: has ? lblFn(v) : '–', yr: labels[i], d: (i * 0.05).toFixed(2) + 's', tip: tipFn(i, v), rr: rr ? rr.t : '', dc: rr ? rr.c : '#8fa3c4' };
+            return { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ly: has && v < 0 ? (top + h + 16).toFixed(1) : (top - 7).toFixed(1), color: has && v < 0 ? negColor : color, lbl: has ? lblFn(v) : '–', yr: labels[i], d: (i * 0.05).toFixed(2) + 's', hx: (cx - slot / 2).toFixed(1), hw: slot.toFixed(1), ...tipAt(cx, top, ...tipFn(i, v)), rr: rr ? rr.t : '', dc: rr ? rr.c : '#8fa3c4' };
           });
           return { bars, ticks, z: y0.toFixed(1) };
         };
@@ -1735,8 +1750,8 @@ class Component extends DCLogic {
         const yLbl = D.years.map(String);
         const lvl = bs.cs.map((v) => (v === null || v === undefined ? null : v / 1000));
         const chg = bs.sc.map((v) => v / 1000);
-        const c1 = barChart(lvl, '#4da3ff', '#4da3ff', fm, yLbl, (i, v) => yLbl[i] + ': ' + (v === null || v === undefined ? 'brak danych' : fm(v) + ' Mt'), rrOf(lvl));
-        const c2 = barChart(chg, '#2dd4bf', '#ffb454', sm, yLbl, (i, v) => yLbl[i] + ': ' + sm(v) + ' Mt', null);
+        const c1 = barChart(lvl, '#4da3ff', '#4da3ff', fm, yLbl, (i, v) => { const pv = i > 0 ? lvl[i - 1] : null; const ok2 = v !== null && v !== undefined; return [yLbl[i] + ' — koniec okresu', ok2 ? 'Zapasy: ' + fm(v) + ' Mt' : 'brak danych', ok2 && pv ? 'r/r: ' + (v >= pv ? '+' : '−') + nf(Math.abs((v / pv - 1) * 100), 1) + '% (' + sm(v - pv) + ' Mt)' : '']; }, rrOf(lvl));
+        const c2 = barChart(chg, '#2dd4bf', '#ffb454', sm, yLbl, (i, v) => [yLbl[i], 'Zmiana: ' + sm(v) + ' Mt', v >= 0 ? 'zapasy wzrosły' : 'zapasy spadły'], null);
         out.saZ = c1.z; out.sbZ = c2.z;
         out.stockBars = c1.bars; out.stockTicks = c1.ticks; out.chgBars = c2.bars; out.chgTicks = c2.ticks;
         out.stockAria = 'Zapasy na koniec roku w Mt: ' + c1.bars.map((b) => b.yr + ' ' + b.lbl).join(', ');
@@ -1749,9 +1764,9 @@ class Component extends DCLogic {
         const dK1 = dl(csY, yi > 0 ? bs.cs[yi - 1] : null);
         const dK3 = dl(days, yi > 0 && dayS[yi - 1] ? dayS[yi - 1] : null);
         out.stockKpis = [
-          Object.assign({ label: 'Zapasy na koniec ' + (mon ? MN[mon - 1] + ' ' + st.year : st.year), val: csY === null || csY === undefined ? dash : fm(csY / 1000) + ' Mt', icon: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', bg: '#12306b', fg: '#7dbbff', spark: spk(bs.cs) }, dK1),
-          { label: 'Zmiana zapasów w ' + yl + ' („+” wzrost)', val: sm(bs.sc[yi] / 1000) + ' Mt', delta: bs.sc[yi] >= 0 ? 'zapasy rosną' : 'zapasy spadają', dcolor: bs.sc[yi] >= 0 ? '#5eead4' : '#ffb454', icon: 'M7 17l5-5 4 4 5-7M3 20h18', bg: '#0f3b3a', fg: '#5eead4', spark: spk(bs.sc) },
-          Object.assign({ label: 'Pokrycie konsumpcji', val: days === null ? dash : nf(days, 0) + ' dni', icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', bg: '#4a3210', fg: '#ffc978', spark: spk(dayS) }, dK3)
+          Object.assign({ label: 'Zapasy na koniec ' + (mon ? MN[mon - 1] + ' ' + st.year : st.year), val: csY === null || csY === undefined ? dash : fm(csY / 1000) + ' Mt', icon: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', bg: '#12306b', fg: '#7dbbff', spark: spk(bs.cs), hint: 'stan na koniec okresu' }, dK1),
+          { label: 'Zmiana zapasów w ' + yl + ' („+” wzrost)', val: sm(bs.sc[yi] / 1000) + ' Mt', delta: bs.sc[yi] >= 0 ? 'zapasy rosną' : 'zapasy spadają', dcolor: bs.sc[yi] >= 0 ? '#5eead4' : '#ffb454', icon: 'M7 17l5-5 4 4 5-7M3 20h18', bg: '#0f3b3a', fg: '#5eead4', spark: spk(bs.sc), hint: 'koniec okresu − początek' },
+          Object.assign({ label: 'Pokrycie konsumpcji', val: days === null ? dash : nf(days, 0) + ' dni', icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', bg: '#4a3210', fg: '#ffc978', spark: spk(dayS), hint: 'na ile dni wystarczą zapasy przy obecnym dziennym zużyciu (zapasy ÷ dzienna konsumpcja)' }, dK3)
         ];
         // wykresy miesięczne
         const msb = MONTHLY && MONTHLY.b && MONTHLY.b[prod.k] ? MONTHLY.b[prod.k][st.ctry] : null;
@@ -1771,11 +1786,11 @@ class Component extends DCLogic {
           out.stkMPath = pc2.length ? toD(pc2) : ''; out.stkMPrev = pp2.length ? toD(pp2) : '';
           out.stkMArea = pc2.length ? out.stkMPath + ' L' + pc2[pc2.length - 1][0].toFixed(1) + ' 250 L' + pc2[0][0].toFixed(1) + ' 250 Z' : '';
           const mx2 = Math.max(...cur.filter((v) => v !== null)); const mn2 = Math.min(...cur.filter((v) => v !== null)); const lastI = cur.map((v) => v !== null).lastIndexOf(true);
-          out.stkMDots = cur.map((v, i) => { if (v === null) { return null; } const pv = prv[i]; const rr = pv ? ' (' + (v >= pv ? '+' : '−') + nf(Math.abs((v / pv - 1) * 100), 1) + '% r/r)' : ''; return { x: XM(i).toFixed(1), y: YM(v).toFixed(1), r: i === lastI ? 5.5 : 4, ly: (YM(v) - 12).toFixed(1), t: (i === lastI || v === mx2 || v === mn2) ? fm(v) : '', tip: MSH[i] + ' ' + st.year + ': ' + fm(v) + ' Mt' + rr }; }).filter(Boolean);
+          out.stkMDots = cur.map((v, i) => { if (v === null) { return null; } const pv = prv[i]; const pm = i > 0 ? cur[i - 1] : (yi > 0 ? gm(msb.cs, yi - 1, 11) : null); const cx2 = XM(i); const cy2 = YM(v); const rr = pv ? 'r/r: ' + (v >= pv ? '+' : '−') + nf(Math.abs((v / pv - 1) * 100), 1) + '% (' + sm(v - pv) + ' Mt)' : 'r/r: brak danych'; const mm = pm ? 'm/m: ' + (v >= pm ? '+' : '−') + nf(Math.abs((v / pm - 1) * 100), 1) + '%' : ''; return Object.assign({ x: cx2.toFixed(1), y: cy2.toFixed(1), r: i === lastI ? 5.5 : 4, ly: (cy2 - 12).toFixed(1), t: (i === lastI || v === mx2 || v === mn2) ? fm(v) : '' }, tipAt(cx2, cy2, MSH[i] + ' ' + st.year + (mm ? '  ·  ' + mm : ''), 'Zapasy: ' + fm(v) + ' Mt', rr)); }).filter(Boolean);
           out.stkMX = MSH.map((m, i) => ({ x: XM(i).toFixed(1), l: m }));
           out.stkMTitle = 'Zapasy na koniec miesiąca — ' + st.year + ' (Mt)'; out.stkMYear = String(st.year);
           const chm = MSH.map((_, m) => gm(msb.sc, yi, m));
-          const cm = barChart(chm, '#2dd4bf', '#ffb454', sm, MSH, (i, v) => MSH[i] + ' ' + st.year + ': ' + (v === null ? 'brak danych' : sm(v) + ' Mt'), null);
+          const cm = barChart(chm, '#2dd4bf', '#ffb454', sm, MSH, (i, v) => { const pv = yi > 0 ? gm(msb.sc, yi - 1, i) : null; return [MSH[i] + ' ' + st.year, v === null ? 'brak danych' : 'Zmiana: ' + sm(v) + ' Mt', pv !== null ? 'rok wcześniej: ' + sm(pv) + ' Mt' : '']; }, null);
           out.stkMcBars = cm.bars; out.stkMcTicks = cm.ticks; out.stkMcZ = cm.z;
           out.stkMcTitle = 'Zmiana zapasów w miesiącach — ' + st.year + ' (Mt; „+” wzrost, „−” spadek)';
         }
