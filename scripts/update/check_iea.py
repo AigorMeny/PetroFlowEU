@@ -20,11 +20,11 @@ def latest_release(text, today):
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%d.%m.%Y %H:%M UTC')
     try:
-        req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 PetroFlowEU-bot'})
+        req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
         page = urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'ignore')
     except Exception as e:
         old = json.load(open('status.json')) if pathlib.Path('status.json').exists() else {}
-        old.update({'checked': now, 'note': 'Nie udało się połączyć ze stroną IEA (%s).' % type(e).__name__})
+        old.update({'checked': now, 'note': 'Nie udało się połączyć ze stroną IEA (%s %s) — poprzedni status zachowany.' % (type(e).__name__, getattr(e, 'code', ''))})
         json.dump(old, open('status.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return
     page = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', page, flags=re.S | re.I)
     text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', page))
