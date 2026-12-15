@@ -780,10 +780,7 @@ class Component extends DCLogic {
       MG: 'M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 21h10M7 8h6M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3',
       ON: 'M2 6h11v10H2zM13 9h5l3 3v4h-8M6 19a1.5 1.5 0 1 0 .01 0M17 19a1.5 1.5 0 1 0 .01 0',
       JET: 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z',
-      LPG: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 0z',
-      AVGAS: 'M12 2v6M12 8l-8 5v2l8-1.5M12 8l8 5v2l-8-1.5M12 13.5V19M9 21h6',
-      ETH: 'M7 7a2 2 0 1 0 .01 0M17 7a2 2 0 1 0 .01 0M7 17a2 2 0 1 0 .01 0M17 17a2 2 0 1 0 .01 0M9 7h6M9 17h6M7 9v6M17 9v6',
-      NGL: 'M12 3c2.5 3.5 5 6 5 9.5a5 5 0 0 1-10 0C7 9 9.5 6.5 12 3zM4 21h16'
+      LPG: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 0z'
     };
     const out = {
       navItems: NAV.map((n) => ({
@@ -975,9 +972,6 @@ class Component extends DCLogic {
       ON: ['Olej napędowy (ON)', 'Diesel do samochodów ciężarowych, autobusów, maszyn rolniczych, kolei i części aut osobowych, razem z lekkim olejem opałowym. W Europie najważniejszy produkt rafineryjny.', ''],
       JET: ['Paliwo lotnicze i nafta', 'Paliwo odrzutowe Jet A-1 dla samolotów pasażerskich i transportowych oraz pozostałe frakcje naftowe (nafta oświetleniowa i grzewcza). Nie obejmuje benzyny lotniczej do silników tłokowych.', ''],
       LPG: ['LPG (gaz płynny)', 'Propan, butan i ich mieszanki: autogaz, ogrzewanie i gaz w butlach, a także surowiec dla przemysłu chemicznego. Powstaje w rafineriach i przy wydobyciu gazu ziemnego.', ''],
-      AVGAS: ['Benzyna lotnicza (AVGAS)', 'Wysokooktanowe paliwo do lotniczych silników tłokowych: małych samolotów, szybowców z napędem, aeroklubów i szkolenia pilotów. To odrębny produkt od paliwa odrzutowego Jet A-1, o niewielkim wolumenie.', 'Dane IEA dla tego produktu obejmują mniej krajów, a handel wg partnerów jest dostępny tylko dla nielicznych. Puste pola oznaczają brak danych.'],
-      ETH: ['Etan', 'Lekki gaz węglowodorowy (C2) wydzielany z gazu ziemnego i ropy, używany niemal wyłącznie jako surowiec do produkcji etylenu w przemyśle petrochemicznym (tworzywa sztuczne).', 'IEA publikuje etan tylko dla kilku krajów i bez pełnego handlu oraz zapasów. Puste pola oznaczają brak danych.'],
-      NGL: ['NGL (ciecze gazu ziemnego)', 'Ciekłe frakcje wydzielane z gazu ziemnego przy jego wydobyciu: etan, propan, butany i benzyna gazowa. Trafiają do petrochemii, do produkcji LPG i jako dodatek do paliw.', 'W danych IEA to najrzadziej raportowany produkt: tylko kilka krajów, bez handlu i zapasów. Puste pola oznaczają brak danych.'],
       OIL: ['Ropa naftowa', 'Surowiec kopalny, który rafinerie przerabiają na benzynę, olej napędowy, paliwo lotnicze, LPG i inne produkty. Dane dotyczą importu, eksportu i zapasów (bez wydobycia).', '']
     };
     const dsc = DESC[inOil ? 'OIL' : prod.k] || ['', '', ''];
