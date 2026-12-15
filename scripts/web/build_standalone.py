@@ -1,6 +1,6 @@
 """Buduje samodzielny index.html z app/Main.dc.html (do GitHub Pages).
 Użycie (z katalogu głównego repozytorium):  python scripts/web/build_standalone.py"""
-import re, pathlib, os, base64, sys, datetime
+import re, pathlib, os, base64, sys, datetime, gzip
 BUILD = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).strftime('%d.%m %H:%M')
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -11,7 +11,7 @@ ITER = 1000000
 def enc(src, dst):
     salt, iv = os.urandom(16), os.urandom(12)
     key = PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(PASS.encode())
-    ct = AESGCM(key).encrypt(iv, (root / src).read_bytes(), None)
+    ct = AESGCM(key).encrypt(iv, gzip.compress((root / src).read_bytes(), 9, mtime=0), None)
     (root / dst).write_text(base64.b64encode(salt + iv + ct).decode())
 
 root = pathlib.Path(__file__).resolve().parents[2]
@@ -107,7 +107,8 @@ GATE = r'''
     var d=b64(await r.text()), salt=d.slice(0,16), iv=d.slice(16,28), ct=d.slice(28);
     var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
     var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-    return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct));
+    var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct);
+    return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   }
   var card=box.querySelector('#pfcard'), err=box.querySelector('#pwe'), msg=box.querySelector('#pfmsg'), go=box.querySelector('#pfgo');
   function stagger(){

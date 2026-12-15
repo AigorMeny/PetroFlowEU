@@ -56,7 +56,7 @@ input::placeholder{color:#8fa3c4}
 </head>
 <body>
 <div id="app"></div>
-<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 11:47</div>
+<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 12:00</div>
 <script id="tpl" type="text/html">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pfbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient></defs></svg>
 <div style="width:100%;max-width:2400px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%);color:#e6eeff;font-family:'Inter',system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased">
@@ -617,13 +617,13 @@ input::placeholder{color:#8fa3c4}
           <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
             <h3 style="margin:0;font-size:17px;font-weight:700;color:#5eead4">Import — kraje pochodzenia ({{ ul }})</h3>
             <div style="overflow-x:auto">
-              <div style="min-width:700px;display:flex;flex-direction:column;gap:4px">
-                <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;padding:6px 4px;font-size:12px;font-weight:700;color:#a9b9d6">
+              <div style="min-width:{{ yMinW1 }}px;display:flex;flex-direction:column;gap:4px">
+                <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat({{ nY }},minmax(58px,1fr));gap:6px;padding:6px 4px;font-size:12px;font-weight:700;color:#a9b9d6">
                   <span>Kraj</span>
                   <sc-for list="{{ yearHead }}" as="y" hint-placeholder-count="7"><span style="text-align:right;{{ y.style }}">{{ y.y }}</span></sc-for>
                 </div>
                 <sc-for list="{{ impMatrix }}" as="r" hint-placeholder-count="6">
-                  <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;align-items:center;font-size:13px;{{ r.rowStyle }}">
+                  <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat({{ nY }},minmax(58px,1fr));gap:6px;align-items:center;font-size:13px;{{ r.rowStyle }}">
                     <span style="font-weight:700;padding:6px 4px">{{ r.name }} <span style="font-weight:500;color:#8fa3c4">{{ r.code }}</span></span>
                     <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span style="padding:6px 8px;border-radius:6px;text-align:right;{{ c.style }}">{{ c.v }}</span></sc-for>
                   </div>
@@ -634,13 +634,13 @@ input::placeholder{color:#8fa3c4}
           <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
             <h3 style="margin:0;font-size:17px;font-weight:700;color:#ffc978">Eksport — kraje przeznaczenia ({{ ul }})</h3>
             <div style="overflow-x:auto">
-              <div style="min-width:700px;display:flex;flex-direction:column;gap:4px">
-                <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;padding:6px 4px;font-size:12px;font-weight:700;color:#a9b9d6">
+              <div style="min-width:{{ yMinW1 }}px;display:flex;flex-direction:column;gap:4px">
+                <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat({{ nY }},minmax(58px,1fr));gap:6px;padding:6px 4px;font-size:12px;font-weight:700;color:#a9b9d6">
                   <span>Kraj</span>
                   <sc-for list="{{ yearHead }}" as="y" hint-placeholder-count="7"><span style="text-align:right;{{ y.style }}">{{ y.y }}</span></sc-for>
                 </div>
                 <sc-for list="{{ expMatrix }}" as="r" hint-placeholder-count="6">
-                  <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(7,minmax(62px,1fr));gap:6px;align-items:center;font-size:13px;{{ r.rowStyle }}">
+                  <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) repeat({{ nY }},minmax(58px,1fr));gap:6px;align-items:center;font-size:13px;{{ r.rowStyle }}">
                     <span style="font-weight:700;padding:6px 4px">{{ r.name }} <span style="font-weight:500;color:#8fa3c4">{{ r.code }}</span></span>
                     <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span style="padding:6px 8px;border-radius:6px;text-align:right;{{ c.style }}">{{ c.v }}</span></sc-for>
                   </div>
@@ -648,7 +648,7 @@ input::placeholder{color:#8fa3c4}
               </div>
             </div>
           </section>
-          <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Pokazano do 8 największych partnerów w latach 2019–2025 (IEA publikuje po 5 największych w każdym roku). Pusta komórka „–” oznacza rok, w którym partner nie był w piątce największych. Wiersz „Razem” to całkowity import lub eksport.</div>
+          <div style="font-size:12px;color:#a9b9d6;line-height:1.6">Pokazano do 10 największych partnerów (najnowsze lata po lewej; IEA publikuje po 5 największych w każdym roku). Pusta komórka „–” oznacza rok, w którym partner nie był w piątce największych. Wiersz „Razem” to całkowity import lub eksport.</div>
         </div>
       </sc-if>
     </div>
@@ -750,10 +750,10 @@ input::placeholder{color:#8fa3c4}
                 <g class="pfrow">
                   
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" filter="url(#pfsgsa)" fill-opacity=".45" class="pfwb" style="animation-delay:{{ b.d }}"/>
-                  <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" stroke="rgba(200,225,255,.45)" stroke-width="1" class="pfwb" style="animation-delay:{{ b.d }}"/>
+                  <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" stroke="{{ b.sk }}" stroke-width="{{ b.skw }}" class="pfwb" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="url(#pfbar)" style="pointer-events:none" class="pfwb" />
-                  <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="13.5" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ b.lbl }}</text>
-                  <text x="{{ b.cx }}" y="278" fill="#c4d2ea" font-size="14" font-weight="600" text-anchor="middle">{{ b.yr }}</text>
+                  <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="{{ b.lf }}" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ b.lbl }}</text>
+                  <text x="{{ b.cx }}" y="278" fill="#c4d2ea" font-size="{{ b.yf }}" font-weight="600" text-anchor="middle">{{ b.yr }}</text>
                   <text x="{{ b.cx }}" y="296" fill="{{ b.dc }}" font-size="12" font-weight="700" text-anchor="middle">{{ b.rr }}</text>
                 </g>
               </sc-for>
@@ -775,10 +775,10 @@ input::placeholder{color:#8fa3c4}
                 <g class="pfrow">
                   
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" filter="url(#pfsgsb)" fill-opacity=".45" class="pfwb" style="animation-delay:{{ b.d }}"/>
-                  <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" stroke="rgba(200,225,255,.45)" stroke-width="1" class="pfwb" style="animation-delay:{{ b.d }}"/>
+                  <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}" stroke="{{ b.sk }}" stroke-width="{{ b.skw }}" class="pfwb" style="animation-delay:{{ b.d }}"/>
                   <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="url(#pfbar)" style="pointer-events:none" class="pfwb" />
-                  <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="13.5" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ b.lbl }}</text>
-                  <text x="{{ b.cx }}" y="278" fill="#c4d2ea" font-size="14" font-weight="600" text-anchor="middle">{{ b.yr }}</text>
+                  <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="{{ b.lf }}" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ b.lbl }}</text>
+                  <text x="{{ b.cx }}" y="278" fill="#c4d2ea" font-size="{{ b.yf }}" font-weight="600" text-anchor="middle">{{ b.yr }}</text>
                   <text x="{{ b.cx }}" y="296" fill="{{ b.dc }}" font-size="12" font-weight="700" text-anchor="middle">{{ b.rr }}</text>
                 </g>
               </sc-for>
@@ -976,13 +976,13 @@ input::placeholder{color:#8fa3c4}
       <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-size:17px;font-weight:700">Bilans roczny ({{ ul }})</h3>
         <div style="overflow-x:auto">
-          <div style="min-width:700px;display:flex;flex-direction:column">
-            <div style="display:grid;grid-template-columns:minmax(190px,1.8fr) repeat(7,minmax(64px,1fr));gap:6px;padding:8px 4px;font-size:12px;font-weight:700;color:#a9b9d6;border-bottom:1px solid #1c2b4d">
+          <div style="min-width:{{ yMinW2 }}px;display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:minmax(190px,1.8fr) repeat({{ nY }},minmax(58px,1fr));gap:6px;padding:8px 4px;font-size:12px;font-weight:700;color:#a9b9d6;border-bottom:1px solid #1c2b4d">
               <span>Pozycja</span>
               <sc-for list="{{ yearHead }}" as="y" hint-placeholder-count="7"><span style="text-align:right;{{ y.style }}">{{ y.y }}</span></sc-for>
             </div>
             <sc-for list="{{ repRows }}" as="r" hint-placeholder-count="7">
-              <div style="display:grid;grid-template-columns:minmax(190px,1.8fr) repeat(7,minmax(64px,1fr));gap:6px;align-items:center;padding:6px 4px;font-size:14px;border-bottom:1px solid #16264a;{{ r.rowStyle }}">
+              <div style="display:grid;grid-template-columns:minmax(190px,1.8fr) repeat({{ nY }},minmax(58px,1fr));gap:6px;align-items:center;padding:6px 4px;font-size:14px;border-bottom:1px solid #16264a;{{ r.rowStyle }}">
                 <span>{{ r.label }}</span>
                 <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span style="text-align:right;padding:4px 6px;border-radius:6px;{{ c.style }}">{{ c.v }}</span></sc-for>
               </div>
@@ -996,7 +996,7 @@ input::placeholder{color:#8fa3c4}
 
     <!-- footer -->
     <div style="border-top:1px solid #16264a;padding-top:16px;font-size:12px;color:#a9b9d6;line-height:1.6">
-      Źródło: IEA Monthly Oil Data Service (MODS) — Monthly Oil Balance: Product (bilans, kt), Imports i Exports by trading country (partnerzy handlowi) oraz Global Demand by Product (kb/d, dla krajów spoza OECD). Dane miesięczne zsumowane do roku; bilans i handel obejmują tylko kraje OECD. Wartości w kb/d i konsumpcja spoza OECD przeliczone wg przybliżonej gęstości produktu. „Ropa naftowa" i produkty pośrednie nie są uwzględnione. Rok 2025 to ostatni pełny rok.
+      Źródło: IEA Monthly Oil Data Service (MODS) — Monthly Oil Balance: Product (bilans, kt), Imports i Exports by trading country (partnerzy handlowi) oraz Global Demand by Product (kb/d, dla krajów spoza OECD). Dane miesięczne zsumowane do roku; bilans i handel obejmują tylko kraje OECD. Wartości w kb/d i konsumpcja spoza OECD przeliczone wg przybliżonej gęstości produktu. „Ropa naftowa" i produkty pośrednie nie są uwzględnione. Zakres: lata 2005–2025 (pełne) oraz 2026 częściowo (dane do sierpnia, tylko kraje OECD; „Cały rok” 2026 to okres sty–sie, porównywany r/r z tymi samymi miesiącami).
     </div>
   </main>
 </div>
@@ -1163,6 +1163,9 @@ class Component extends DCLogic {
     const MS = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
     const MONTHLY = st.monthly;
     const mon = (st.mon && MONTHLY && st.view !== 'oil') ? st.mon : 0;
+    const LM = MONTHLY && MONTHLY.meta ? MONTHLY.meta.lm : 12; const LY = MONTHLY && MONTHLY.meta ? MONTHLY.meta.ly : 0;
+    const ytd = !mon && !!MONTHLY && st.view !== 'oil' && LM < 12 && st.year === LY;
+    const per = !!(mon || ytd);
     const getD = () => (this.state && this.state.data) || null;
     const btnOn = 'background:#2f7bff;color:#06152e;font-weight:800;';
     const btnOff = 'background:#0b1530;color:#c4d2ea;font-weight:700;';
@@ -1194,7 +1197,7 @@ class Component extends DCLogic {
       expDisp: 'flex', dImp: 230, dExp: 230, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1400px', flMax: '820px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
       fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
       descTitle: '', descText: '', descNote: '', viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
-      hasStocks: false, noStocks: false, stkMOk: false, stkMTY: [], stkMX: [], stkMPrev: '', stkMArea: '', stkMPath: '', stkMDots: [], stkMTitle: '', stkMYear: '', stkMcTitle: '', stkMcTicks: [], stkMcZ: 250, stkMcBars: [], saZ: 250, sbZ: 250, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
+      nY: 7, yMinW1: 700, yMinW2: 700, hasStocks: false, noStocks: false, stkMOk: false, stkMTY: [], stkMX: [], stkMPrev: '', stkMArea: '', stkMPath: '', stkMDots: [], stkMTitle: '', stkMYear: '', stkMcTitle: '', stkMcTicks: [], stkMcZ: 250, stkMcBars: [], saZ: 250, sbZ: 250, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
       loading: !D && !st.err, error: !!st.err,
       title: '', subtitle: '', year: String(st.year), ctry: st.ctry,
       yearOpts: [], ctryOpts: [], tabs: [], kpis: [], tiles: [], legend: [],
@@ -1206,7 +1209,7 @@ class Component extends DCLogic {
       mtStyle: st.unit === 'mt' ? btnOn : btnOff, kbdStyle: st.unit === 'kbd' ? btnOn : btnOff,
       setMt: () => this.setState({ unit: 'mt' }),
       setKbd: () => this.setState({ unit: 'kbd' }),
-      onYear: (e) => this.setState({ year: parseInt(e.target.value, 10) }),
+      onYear: (e) => { const y = parseInt(e.target.value, 10); const dd = (this.state && this.state.data) || null; const mm = (this.state && this.state.monthly) || null; const cur = (this.state && this.state.ctry) || 'PL'; const partial = !!(mm && mm.meta && mm.meta.lm < 12 && y === mm.meta.ly); this.setState({ year: y, ctry: partial && dd && dd.ctry[cur] && dd.ctry[cur].t !== 1 ? 'PL' : cur }); },
       onMonth: (e) => { const m = parseInt(e.target.value, 10) || 0; const dd = (this.state && this.state.data) || null; const cur = (this.state && this.state.ctry) || 'PL'; this.setState({ mon: m, ctry: m && dd && dd.ctry[cur] && dd.ctry[cur].t !== 1 ? 'PL' : cur }); },
       month: String(st.mon || 0), monthOpts: [], stkTitle: 'Zapasy na koniec roku (Mt)', chgTitle: 'Zmiana zapasów w roku (Mt; „+” wzrost, „−” spadek)', noConsMsg: 'Brak danych o konsumpcji tego produktu dla wybranego kraju i roku.', seasTitle: '', seasChips: [], seasNo: false, seasOk: false, seasMsg: '', seasAria: '', seasBandX: '0', seasBandW: '0', seasBandO: '0', seasTicks: [], seasMonths: [], seasLines: [], seasArea: '', seasMain: '', seasDots: [], seasLbls: [], seasRR: [], seasTipOn: false, seasGx: '0', seasTx: '0', seasTy: '0', seasTh: '100', seasTip: [], seasCols: [], seasLeg: [], seasNote: '',
       onCtry: (e) => this.setState({ ctry: e.target.value }),
@@ -1276,26 +1279,40 @@ class Component extends DCLogic {
         label: c[1], style: (st.oilRange || 365) === c[0] ? btnOn : btnOff, pick: () => this.setState({ oilRange: c[0] }) }));
     }
     if (!D) { return out; }
-    if (mon) {
-      const D0 = D; const ix = D0.years.map((y, i) => i * 12 + mon - 1);
-      const at = (a) => ix.map((i) => (a && a[i] !== undefined ? a[i] : null));
-      D = Object.assign({}, D0, { dem: {}, bal: {}, imp: {}, exp: {}, ip: {}, ep: {} });
+    if (per) {
+      const D0 = D; const pa = mon || 1; const pb = mon || LM;
+      const yrsX = LY && D0.years.indexOf(LY) < 0 ? D0.years.concat([LY]) : D0.years;
+      const aggF = (a, i, f) => {
+        if (!a) { return null; }
+        if (f === 'cs') { const v = a[i * 12 + pb - 1]; return v === undefined ? null : v; }
+        let sum = 0; let n = 0;
+        for (let m = pa; m <= pb; m++) { const v = a[i * 12 + m - 1]; if (v !== null && v !== undefined) { sum += v; n++; } }
+        return n ? Math.round(sum * 10) / 10 : null;
+      };
+      const aggP = (pm, i) => {
+        if (pa === pb) { return pm[i * 12 + pa - 1] || []; }
+        const acc = {};
+        for (let m = pa; m <= pb; m++) { (pm[i * 12 + m - 1] || []).forEach((e) => { acc[e[0]] = (acc[e[0]] || 0) + e[1]; }); }
+        return Object.keys(acc).map((k) => [k, Math.round(acc[k] * 10) / 10]).sort((x, y) => y[1] - x[1]).slice(0, 5);
+      };
+      D = Object.assign({}, D0, { years: yrsX, dem: {}, bal: {}, imp: {}, exp: {}, ip: {}, ep: {} });
       D0.prods.forEach((pp) => {
         const k = pp.k; D.bal[k] = {}; D.imp[k] = {}; D.exp[k] = {}; D.dem[k] = {}; D.ip[k] = {}; D.ep[k] = {};
         const bm = (MONTHLY.b && MONTHLY.b[k]) || {};
         Object.keys(bm).forEach((iso) => {
-          const o = {}; Object.keys(bm[iso]).forEach((f) => { o[f] = at(bm[iso][f]); });
+          const o = {}; Object.keys(bm[iso]).forEach((f) => { o[f] = yrsX.map((y, i) => aggF(bm[iso][f], i, f)); });
           D.bal[k][iso] = o; D.imp[k][iso] = o.imp; D.exp[k][iso] = o.exp;
         });
         ['ip', 'ep'].forEach((nm) => {
           const pm = (MONTHLY[nm] && MONTHLY[nm][k]) || {};
-          Object.keys(pm).forEach((iso) => { D[nm][k][iso] = ix.map((i) => pm[iso][i] || []); });
+          Object.keys(pm).forEach((iso) => { D[nm][k][iso] = yrsX.map((y, i) => aggP(pm[iso], i)); });
         });
       });
     }
     const MDAYS = (y, m) => new Date(y, m, 0).getDate();
-    const dd365 = mon ? MDAYS(st.year, mon) : 365;
-    const yl = mon ? MS[mon - 1] + ' ' + st.year : String(st.year);
+    const dd365 = mon ? MDAYS(st.year, mon) : (ytd ? (() => { let t = 0; for (let m = 1; m <= LM; m++) { t += MDAYS(st.year, m); } return t; })() : 365);
+    const perTxt = mon ? MN[mon - 1] : (ytd ? 'sty–' + MS[LM - 1] : '');
+    const yl = mon ? MS[mon - 1] + ' ' + st.year : (ytd ? 'sty–' + MS[LM - 1] + ' ' + st.year : String(st.year));
 
     const unit = st.unit;
     const ul = unit === 'mt' ? 'Mt' : 'kb/d';
@@ -1303,33 +1320,38 @@ class Component extends DCLogic {
     const FL = (iso) => (/^[A-Z]{2}$/.test(iso || '') ? 'https://flagcdn.com/w40/' + iso.toLowerCase() + '.png' : '');
     const CRV = (st.view === 'oil' && st.crude && st.crude.c && st.crude.c[st.ctry]) ? st.crude : null;
     const bbl = CRV ? 7.33 : prod.bbl;
-    const yi = D.years.indexOf(st.year);
+    const yi = D.years.indexOf(st.year) >= 0 ? D.years.indexOf(st.year) : D.years.length - 1;
     const cname = D.ctry[st.ctry].n;
     {
       const CR = st.crude; const rec = CR && CR.c ? CR.c[st.ctry] : null; const yy = st.year; const BBL = 7.33;
       const f1 = (v, d) => v.toFixed(d).replace('.', ',');
       out.crTitle = 'Ropa naftowa wg IEA MODS — ' + cname + ' (' + yy + ')';
       const sumA = (a) => (a || []).reduce((x, y) => x + (y || 0), 0);
+      const lastIdx = (a) => { let k = -1; (a || []).forEach((v, i) => { if (v !== null && v !== undefined) { k = i; } }); return k; };
+      const nM = rec ? lastIdx(rec.imp[yy]) + 1 : 0; const partial = nM > 0 && nM < 12;
+      const sumY = (a) => (partial ? (a || []).slice(0, nM).reduce((x, y) => x + (y || 0), 0) : sumA(a));
+      const dayz = partial ? (() => { let t = 0; for (let m = 1; m <= nM; m++) { t += new Date(yy, m, 0).getDate(); } return t; })() : 365;
+      if (partial) { out.crTitle += ' · sty–' + ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'][nM - 1] + ' (rok niepełny)'; }
       const has = rec && sumA(rec.imp[yy]) > 0;
       out.crOk = !!has; out.crNo = !has;
       out.crMsg = !CR ? 'Ładowanie danych IEA o ropie…' : 'IEA MODS nie ma danych o handlu ropą dla tego kraju i roku (dostępne dla 27 krajów OECD, np. Polska, Niemcy, Włochy).';
       if (has) {
         const mt = st.unit === 'mt';
-        const fv = (kt) => mt ? f1(kt / 1000, 2) + ' Mt' : String(Math.round(kt * BBL / 365)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' kb/d';
+        const fv = (kt) => mt ? f1(kt / 1000, 2) + ' Mt' : String(Math.round(kt * BBL / dayz)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' kb/d';
         const pctC = (a, b) => (b > 0 ? ((a / b - 1) * 100) : null);
         const chg = (a, b, label) => { const p = pctC(a, b); return p === null ? label : (p >= 0 ? '▲ +' : '▼ ') + f1(p, 1) + '% r/r'; };
         const colr = (a, b) => (b > 0 && a < b ? '#ffb454' : '#5eead4');
-        const iY = sumA(rec.imp[yy]); const iP = sumA(rec.imp[yy - 1]); const eY = sumA(rec.exp[yy]); const eP = sumA(rec.exp[yy - 1]);
-        const lastSt = (y) => { const a = (rec.st[y] || []).filter((v) => v !== null); return a.length ? a[a.length - 1] : null; };
+        const iY = sumY(rec.imp[yy]); const iP = sumY(rec.imp[yy - 1]); const eY = sumY(rec.exp[yy]); const eP = sumY(rec.exp[yy - 1]);
+        const lastSt = (y) => { const src = partial ? (rec.st[y] || []).slice(0, nM) : (rec.st[y] || []); const a = src.filter((v) => v !== null && v !== undefined); return a.length ? a[a.length - 1] : null; };
         const sY = lastSt(yy); const sP = lastSt(yy - 1);
         const yrs = (CR.years || []).filter((y) => rec.imp[y]);
         const spk = (arr) => { const v = arr.filter((x) => x !== null && x !== undefined); if (v.length < 2) { return ''; } const lo = Math.min(...v); const hi = Math.max(...v); return arr.map((x, i) => (x === null ? null : (4 + i * (76 / Math.max(1, arr.length - 1))).toFixed(1) + ',' + (34 - (hi === lo ? 15 : (x - lo) / (hi - lo) * 28)).toFixed(1))).filter(Boolean).join(' '); };
-        const sImp = yrs.map((y) => sumA(rec.imp[y])); const sExp = yrs.map((y) => sumA(rec.exp[y])); const sSt = yrs.map((y) => lastSt(y)); const sNet = yrs.map((y, i) => sImp[i] - sExp[i]);
+        const sImp = yrs.map((y) => sumY(rec.imp[y])); const sExp = yrs.map((y) => sumY(rec.exp[y])); const sSt = yrs.map((y) => lastSt(y)); const sNet = yrs.map((y, i) => sImp[i] - sExp[i]);
         out.crKpis = [
           { label: 'Import ropy', val: fv(iY), chg: chg(iY, iP, ''), col: colr(iY, iP), icon: 'M12 3v12M7 10l5 5 5-5M4 20h16', bg: '#2d1c5e', fg: '#c9b0ff', spark: spk(sImp) },
           { label: 'Eksport ropy', val: eY > 0 ? fv(eY) : '0', chg: eY > 0 ? chg(eY, eP, '') : 'brak eksportu ropy', col: eY > 0 ? colr(eY, eP) : '#c4d2ea', icon: 'M12 15V3M7 8l5-5 5 5M4 20h16', bg: '#4a3210', fg: '#ffc978', spark: spk(sExp) },
           { label: 'Import netto', val: fv(iY - eY), chg: 'import − eksport', col: '#c4d2ea', icon: 'M12 4v16M6 20h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z', bg: '#0f3b3a', fg: '#5eead4', spark: spk(sNet) },
-          { label: 'Zapasy ropy na koniec roku', val: sY === null ? 'brak' : f1(sY / 1000, 1) + ' mb', chg: sY !== null && sP !== null ? chg(sY, sP, '') : 'mln baryłek', col: sY !== null && sP !== null ? colr(sY, sP) : '#c4d2ea', icon: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', bg: '#12306b', fg: '#7dbbff', spark: spk(sSt) }
+          { label: partial ? 'Zapasy ropy na koniec ' + ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'][nM - 1] : 'Zapasy ropy na koniec roku', val: sY === null ? 'brak' : f1(sY / 1000, 1) + ' mb', chg: sY !== null && sP !== null ? chg(sY, sP, '') : 'mln baryłek', col: sY !== null && sP !== null ? colr(sY, sP) : '#c4d2ea', icon: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', bg: '#12306b', fg: '#7dbbff', spark: spk(sSt) }
         ];
         const MN = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
         const DM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -1394,10 +1416,10 @@ class Component extends DCLogic {
     const expS = hasTrade ? ((D.exp[prod.k] && D.exp[prod.k][st.ctry]) || zeros) : null;
 
     out.title = cname + ' — Petro Flow Europa';
-    out.subtitle = 'Konsumpcja, handel i bilans na tle Europy · ' + prod.n + ' · ' + (mon ? MN[mon - 1] + ' ' + st.year : 'rok ' + st.year);
-    out.yearOpts = D.years.map((y) => ({ v: String(y), t: String(y) }));
+    out.subtitle = 'Konsumpcja, handel i bilans na tle Europy · ' + prod.n + ' · ' + (mon ? MN[mon - 1] + ' ' + st.year : (ytd ? 'sty–' + MS[LM - 1] + ' ' + st.year + ' (rok niepełny)' : 'rok ' + st.year));
+    out.yearOpts = (LY && D.years.indexOf(LY) < 0 ? D.years.concat([LY]) : D.years).slice().reverse().map((y) => ({ v: String(y), t: y === LY && LM < 12 ? y + ' (sty–' + MS[LM - 1] + ')' : String(y) }));
     out.monthOpts = [{ v: '0', t: 'Cały rok' }].concat(MN.map((m, i) => ({ v: String(i + 1), t: m })));
-    out.ctryOpts = Object.keys(D.ctry).filter((c) => !mon || D.ctry[c].t === 1).map((c) => ({ v: c, t: D.ctry[c].n })).sort((a, b) => a.t.localeCompare(b.t, 'pl'));
+    out.ctryOpts = Object.keys(D.ctry).filter((c) => !per || D.ctry[c].t === 1).map((c) => ({ v: c, t: D.ctry[c].n })).sort((a, b) => a.t.localeCompare(b.t, 'pl'));
     const inOil = st.view === 'oil';
 
     const DESC = {
@@ -1792,7 +1814,8 @@ class Component extends DCLogic {
     const sk = (kt, k) => (kt === null || kt === undefined ? dash : sg(cvK(kt, k)));
     const depTxt = (m) => (m.has && m.cons ? nf(((m.imp - m.exp) / m.cons) * 100, 0) + '%' : dash);
     const view = st.view;
-    out.yearHead = D.years.map((y) => ({ y: String(y), style: y === st.year ? 'color:#ffffff;' : '' }));
+    out.yearHead = D.years.map((y) => ({ y: String(y), style: y === st.year ? 'color:#ffffff;' : '' })).reverse();
+    out.nY = D.years.length; out.yMinW1 = 150 + D.years.length * 68; out.yMinW2 = 190 + D.years.length * 70;
 
     if (view === 'products') {
       out.viewHead = 'Porównanie produktów — ' + cname + ' (' + st.year + ')';
@@ -1822,7 +1845,7 @@ class Component extends DCLogic {
     if (view === 'countries') {
       out.viewHead = 'Kraje Europy — ' + prod.n.toLowerCase() + ' (' + st.year + ')';
       const sortKey = st.sortKey || 'cons';
-      const cRows = Object.keys(D.ctry).filter((c) => !mon || D.ctry[c].t === 1).map((c) => {
+      const cRows = Object.keys(D.ctry).filter((c) => !per || D.ctry[c].t === 1).map((c) => {
         const m = mk(prod.k, c, yi);
         return { c, name: D.ctry[c].n, m, cons: m.cons, imp: m.has ? m.imp : null, exp: m.has ? m.exp : null, net: m.has ? m.exp - m.imp : null };
       });
@@ -1843,25 +1866,26 @@ class Component extends DCLogic {
     }
 
     if (view === 'flows') {
-      out.viewHead = 'Partnerzy handlowi 2019–2025' + (mon ? ' (' + MN[mon - 1] + ')' : '') + ' — ' + cname + ', ' + prod.n.toLowerCase();
+      out.viewHead = 'Partnerzy handlowi ' + D.years[0] + '–' + D.years[D.years.length - 1] + (per ? ' (' + perTxt + ')' : '') + ' — ' + cname + ', ' + prod.n.toLowerCase();
       const matrix = (listObj, totalArr, rgb) => {
         const per = D.years.map((y, i) => (listObj[prod.k] && listObj[prod.k][st.ctry] && listObj[prod.k][st.ctry][i]) || []);
         const sum = {};
         per.forEach((l) => l.forEach((e) => { sum[e[0]] = (sum[e[0]] || 0) + e[1]; }));
-        const keys = Object.keys(sum).sort((a, b) => sum[b] - sum[a]).slice(0, 8);
+        const selTop = (per[yi] || []).slice(0, 5).map((e) => e[0]);
+        const keys = selTop.concat(Object.keys(sum).sort((a, b) => sum[b] - sum[a]).filter((k) => selTop.indexOf(k) < 0)).slice(0, 10);
         let mx = 1;
         keys.forEach((k) => per.forEach((l) => { const e = l.find((x) => x[0] === k); if (e && e[1] > mx) { mx = e[1]; } }));
         const rows = keys.map((k) => {
           const pn = D.pn[k] || ['--', k];
           return {
             name: pn[1], code: pn[0] === '--' ? '—' : pn[0], rowStyle: '',
-            cells: per.map((l) => {
+            cells: per.slice().reverse().map((l) => {
               const e = l.find((x) => x[0] === k);
               return e ? { v: fv(conv(e[1])), style: 'background:rgba(' + rgb + ',' + (0.1 + 0.35 * (e[1] / mx)).toFixed(2) + ');' } : { v: '–', style: 'color:#6b7fa6;' };
             })
           };
         });
-        rows.push({ name: 'Razem', code: 'Σ', rowStyle: 'border-top:1px solid #2a3d6b;font-weight:800;', cells: totalArr.map((v) => ({ v: fv(conv(v)), style: 'font-weight:800;' })) });
+        rows.push({ name: 'Razem', code: 'Σ', rowStyle: 'border-top:1px solid #2a3d6b;font-weight:800;', cells: totalArr.slice().reverse().map((v) => ({ v: fv(conv(v)), style: 'font-weight:800;' })) });
         return rows;
       };
       if (hasTrade) {
@@ -1884,7 +1908,8 @@ class Component extends DCLogic {
           return { tmin: Math.floor(lo / stp) * stp, tmax: Math.ceil(hi / stp) * stp, stp, dc: Math.min(3, Math.max(0, -Math.floor(Math.log10(stp)) + (n2 === 2.5 ? 1 : 0))) };
         };
         const tipAt = (cx, ytop, l1, l2, l3) => { const TW = 178; const TH = 66; const tx = Math.max(58, Math.min(690 - TW, cx - TW / 2)); let ty = ytop - TH - 12; if (ty < 4) { ty = ytop + 22; } return { tx: tx.toFixed(1), ty: ty.toFixed(1), t1x: (tx + 12).toFixed(1), y1: (ty + 21).toFixed(1), y2: (ty + 40).toFixed(1), y3: (ty + 58).toFixed(1), l1, l2, l3 }; };
-        const barChart = (vals, color, negColor, lblFn, labels, tipFn, rrFn) => {
+        const barChart = (vals, color, negColor, lblFn, labels, tipFn, rrFn, selI) => {
+          const many = vals.length > 12; const okv = vals.filter((v) => v !== null && v !== undefined); const vmx = Math.max.apply(null, okv.concat([-Infinity])); const vmn = Math.min.apply(null, okv.concat([Infinity]));
           const ok = vals.filter((v) => v !== null && v !== undefined);
           const lo = Math.min.apply(null, ok.concat([0]));
           const hi = (Math.max.apply(null, ok.concat([0])) * 1.12) || 1;
@@ -1900,7 +1925,7 @@ class Component extends DCLogic {
             const has = v !== null && v !== undefined;
             const yy = has ? Y(v) : y0; const top = Math.min(yy, y0); const h = has ? Math.max(Math.abs(yy - y0), 2) : 0;
             const rr = rrFn ? rrFn(i) : null;
-            return { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ly: has && v < 0 ? (top + h + 16).toFixed(1) : (top - 7).toFixed(1), color: has && v < 0 ? negColor : color, lbl: has ? lblFn(v) : '–', yr: labels[i], d: (i * 0.05).toFixed(2) + 's', hx: (cx - slot / 2).toFixed(1), hw: slot.toFixed(1), ...tipAt(cx, top, ...tipFn(i, v)), rr: rr ? rr.t : '', dc: rr ? rr.c : '#8fa3c4' };
+            return { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ly: has && v < 0 ? (top + h + 16).toFixed(1) : (top - 7).toFixed(1), color: has && v < 0 ? negColor : color, lbl: has ? (many && i !== selI && v !== vmx && v !== vmn && i !== vals.length - 1 ? '' : lblFn(v)) : (many ? '' : '–'), lf: many ? 11.5 : 13.5, yf: many ? 12 : 14, sk: i === selI ? '#ffffff' : 'rgba(200,225,255,.45)', skw: i === selI ? 2 : 1, yr: many ? '’' + String(labels[i]).slice(-2) : labels[i], d: (i * 0.05).toFixed(2) + 's', hx: (cx - slot / 2).toFixed(1), hw: slot.toFixed(1), ...tipAt(cx, top, ...tipFn(i, v)), rr: rr && !many ? rr.t : '', dc: rr ? rr.c : '#8fa3c4' };
           });
           return { bars, ticks, z: y0.toFixed(1) };
         };
@@ -1908,8 +1933,8 @@ class Component extends DCLogic {
         const yLbl = D.years.map(String);
         const lvl = bs.cs.map((v) => (v === null || v === undefined ? null : v / 1000));
         const chg = bs.sc.map((v) => v / 1000);
-        const c1 = barChart(lvl, '#4da3ff', '#4da3ff', fm, yLbl, (i, v) => { const pv = i > 0 ? lvl[i - 1] : null; const ok2 = v !== null && v !== undefined; return [yLbl[i] + ' — koniec okresu', ok2 ? 'Zapasy: ' + fm(v) + ' Mt' : 'brak danych', ok2 && pv ? 'r/r: ' + (v >= pv ? '+' : '−') + nf(Math.abs((v / pv - 1) * 100), 1) + '% (' + sm(v - pv) + ' Mt)' : '']; }, rrOf(lvl));
-        const c2 = barChart(chg, '#2dd4bf', '#ffb454', sm, yLbl, (i, v) => [yLbl[i], 'Zmiana: ' + sm(v) + ' Mt', v >= 0 ? 'zapasy wzrosły' : 'zapasy spadły'], null);
+        const c1 = barChart(lvl, '#4da3ff', '#4da3ff', fm, yLbl, (i, v) => { const pv = i > 0 ? lvl[i - 1] : null; const ok2 = v !== null && v !== undefined; return [yLbl[i] + ' — koniec okresu', ok2 ? 'Zapasy: ' + fm(v) + ' Mt' : 'brak danych', ok2 && pv ? 'r/r: ' + (v >= pv ? '+' : '−') + nf(Math.abs((v / pv - 1) * 100), 1) + '% (' + sm(v - pv) + ' Mt)' : '']; }, rrOf(lvl), yi);
+        const c2 = barChart(chg, '#2dd4bf', '#ffb454', sm, yLbl, (i, v) => [yLbl[i], 'Zmiana: ' + sm(v) + ' Mt', v >= 0 ? 'zapasy wzrosły' : 'zapasy spadły'], null, yi);
         out.saZ = c1.z; out.sbZ = c2.z;
         out.stockBars = c1.bars; out.stockTicks = c1.ticks; out.chgBars = c2.bars; out.chgTicks = c2.ticks;
         out.stockAria = 'Zapasy na koniec roku w Mt: ' + c1.bars.map((b) => b.yr + ' ' + b.lbl).join(', ');
@@ -1922,7 +1947,7 @@ class Component extends DCLogic {
         const dK1 = dl(csY, yi > 0 ? bs.cs[yi - 1] : null);
         const dK3 = dl(days, yi > 0 && dayS[yi - 1] ? dayS[yi - 1] : null);
         out.stockKpis = [
-          Object.assign({ label: 'Zapasy na koniec ' + (mon ? MN[mon - 1] + ' ' + st.year : st.year), val: csY === null || csY === undefined ? dash : fm(csY / 1000) + ' Mt', icon: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', bg: '#12306b', fg: '#7dbbff', spark: spk(bs.cs), hint: 'stan na koniec okresu' }, dK1),
+          Object.assign({ label: 'Zapasy na koniec ' + (per ? (mon ? MN[mon - 1] : MS[LM - 1]) + ' ' + st.year : st.year), val: csY === null || csY === undefined ? dash : fm(csY / 1000) + ' Mt', icon: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', bg: '#12306b', fg: '#7dbbff', spark: spk(bs.cs), hint: 'stan na koniec okresu' }, dK1),
           { label: 'Zmiana zapasów w ' + yl + ' („+” wzrost)', val: sm(bs.sc[yi] / 1000) + ' Mt', delta: bs.sc[yi] >= 0 ? 'zapasy rosną' : 'zapasy spadają', dcolor: bs.sc[yi] >= 0 ? '#5eead4' : '#ffb454', icon: 'M7 17l5-5 4 4 5-7M3 20h18', bg: '#0f3b3a', fg: '#5eead4', spark: spk(bs.sc), hint: 'koniec okresu − początek' },
           Object.assign({ label: 'Pokrycie konsumpcji', val: days === null ? dash : nf(days, 0) + ' dni', icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', bg: '#4a3210', fg: '#ffc978', spark: spk(dayS), hint: 'na ile dni wystarczą zapasy przy obecnym dziennym zużyciu (zapasy ÷ dzienna konsumpcja)' }, dK3)
         ];
@@ -1960,8 +1985,8 @@ class Component extends DCLogic {
       const bl2 = hasTrade && D.bal && D.bal[prod.k] ? D.bal[prod.k][st.ctry] : null;
       const rowOf = (label, fn, signed, strong) => ({
         label, rowStyle: strong ? 'font-weight:800;' : '',
-        cells: D.years.map((y, i) => {
-          const v = fn(i);
+        cells: D.years.map((y, i) => i).reverse().map((i) => {
+          const y = D.years[i]; const v = fn(i);
           return { v: v === null || v === undefined ? '–' : (signed ? sg(conv(v)) : fv(conv(v))), style: y === st.year ? 'background:rgba(47,123,255,0.16);' : '' };
         })
       });
@@ -1980,9 +2005,9 @@ class Component extends DCLogic {
       }
     }
 
-    out.stkTitle = mon ? 'Zapasy na koniec miesiąca — ' + MN[mon - 1] + ' (Mt)' : 'Zapasy na koniec roku (Mt)';
-    out.chgTitle = (mon ? 'Zmiana zapasów w miesiącu — ' + MN[mon - 1] : 'Zmiana zapasów w roku') + ' (Mt; „+” wzrost, „−” spadek)';
-    if (mon) { out.noConsMsg = 'Brak danych miesięcznych dla tego kraju (miesięczne dane IEA obejmują tylko kraje OECD). Wybierz „Cały rok”.'; }
+    out.stkTitle = per ? 'Zapasy na koniec okresu (' + perTxt + ') w kolejnych latach (Mt)' : 'Zapasy na koniec roku (Mt)';
+    out.chgTitle = (per ? 'Zmiana zapasów w okresie ' + perTxt : 'Zmiana zapasów w roku') + ' (Mt; „+” wzrost, „−” spadek)';
+    if (per) { out.noConsMsg = 'Brak danych miesięcznych dla tego kraju (miesięczne dane IEA obejmują tylko kraje OECD). Wybierz kraj OECD' + (mon ? ' lub „Cały rok”' : '') + '.'; }
 
     // Sezonowość miesięczna (osobno od widoku roku/miesiąca: zawsze z danych miesięcznych)
     {
@@ -1998,9 +2023,10 @@ class Component extends DCLogic {
         const arr = sb[SM]; const isStock = SM === 'cs';
         const val = (kt, y, m) => (isStock || unit === 'mt' ? kt / 1000 : (kt * bbl) / MDAYS(y, m));
         const uS = isStock || unit === 'mt' ? 'Mt' : 'kb/d';
-        const ys = D.years;
+        const ys = LY && D.years.indexOf(LY) < 0 ? D.years.concat([LY]) : D.years;
+        const yIdx0 = Math.max(0, ys.indexOf(st.year)); const w0 = Math.max(0, Math.min(yIdx0 - 3, ys.length - 7)); const w1 = Math.min(ys.length - 1, w0 + 6); const inW = (i) => i >= w0 && i <= w1;
         const series = ys.map((y, yy) => MS.map((_, m) => { const v = arr[yy * 12 + m]; return v === null || v === undefined ? null : val(v, y, m + 1); }));
-        const all = [].concat.apply([], series).filter((v) => v !== null);
+        const all = [].concat.apply([], series.filter((_, i) => inW(i))).filter((v) => v !== null);
         const dmax = Math.max.apply(null, all); const dmin = Math.min.apply(null, all); const span = (dmax - dmin) || Math.abs(dmax) || 1;
         const hi = dmax + span * 0.28; const lo = dmin >= 0 ? Math.max(0, dmin - span * 0.18) : dmin - span * 0.35;
         const raw = (hi - lo) / 4; const mg = Math.pow(10, Math.floor(Math.log10(raw))); const n2 = raw / mg;
@@ -2014,8 +2040,8 @@ class Component extends DCLogic {
         out.seasMonths = MS.map((t, m) => ({ x: X(m).toFixed(1), t, col: mon === m + 1 ? '#ffffff' : '#a9b9d6', fw: mon === m + 1 ? '800' : '600' }));
         const path = (a) => { let d = ''; let pen = false; a.forEach((v, m) => { if (v === null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(m).toFixed(1) + ' ' + Y(v).toFixed(1) + ' '; pen = true; }); return d; };
         const yIdx = Math.max(0, ys.indexOf(st.year));
-        const shade = (i) => { const t = ys.length > 1 ? i / (ys.length - 1) : 1; const c = [Math.round(70 + 80 * t), Math.round(92 + 100 * t), Math.round(140 + 95 * t)]; return 'rgb(' + c.join(',') + ')'; };
-        out.seasLines = series.map((a, i) => ({ i, a })).filter((o) => o.i !== yIdx).map((o) => ({ d: path(o.a), col: shade(o.i), w: '1.6', o: String(0.35 + 0.35 * (o.i / Math.max(1, ys.length - 1))) }));
+        const shade = (i) => { const t = Math.max(0, Math.min(1, (i - w0) / Math.max(1, w1 - w0))); const c = [Math.round(70 + 80 * t), Math.round(92 + 100 * t), Math.round(140 + 95 * t)]; return 'rgb(' + c.join(',') + ')'; };
+        out.seasLines = series.map((a, i) => ({ i, a })).filter((o) => o.i !== yIdx && inW(o.i)).map((o) => ({ d: path(o.a), col: shade(o.i), w: '1.6', o: String(0.4 + 0.4 * ((o.i - w0) / Math.max(1, w1 - w0))) }));
         const main = series[yIdx]; out.seasMain = path(main);
         const pts = main.map((v, m) => (v === null ? null : [X(m), Y(v)])).filter(Boolean);
         out.seasArea = pts.length > 1 ? 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L') + ' L' + pts[pts.length - 1][0].toFixed(1) + ' 250 L' + pts[0][0].toFixed(1) + ' 250 Z' : '';
@@ -2037,7 +2063,7 @@ class Component extends DCLogic {
         if (hv >= 0 && main[hv] !== null) {
           const v = main[hv]; const pv = yIdx > 0 ? series[yIdx - 1][hv] : null;
           const prevM = hv > 0 ? main[hv - 1] : (yIdx > 0 ? series[yIdx - 1][11] : null);
-          const others = series.filter((_, i) => i !== yIdx).map((a2) => a2[hv]).filter((x) => x !== null && x !== undefined);
+          const others = series.filter((_, i) => i !== yIdx && inW(i)).map((a2) => a2[hv]).filter((x) => x !== null && x !== undefined);
           const avg = others.length ? others.reduce((x, y2) => x + y2, 0) / others.length : null;
           const rows = [];
           rows.push({ t: MN[hv].charAt(0).toUpperCase() + MN[hv].slice(1) + ' ' + st.year, col: '#ffffff', fs: 15, fw: 800 });
@@ -2045,7 +2071,7 @@ class Component extends DCLogic {
           if (pv !== null && pv !== undefined) { rows.push({ t: 'r/r (' + MS[hv] + ' ' + (st.year - 1) + '): ' + pc((v / pv - 1) * 100) + ' (' + sgv(v - pv) + ')', col: v >= pv ? GREEN : ORG, fs: 13, fw: 700 }); }
           else { rows.push({ t: 'r/r: brak danych z poprzedniego roku', col: GREY, fs: 13, fw: 600 }); }
           if (prevM !== null && prevM !== undefined && prevM !== 0) { rows.push({ t: 'm/m (vs ' + MS[(hv + 11) % 12] + '): ' + pc((v / prevM - 1) * 100), col: v >= prevM ? GREEN : ORG, fs: 13, fw: 700 }); }
-          if (avg !== null) { rows.push({ t: 'vs średnia pozostałych lat: ' + pc((v / avg - 1) * 100), col: v >= avg ? GREEN : ORG, fs: 13, fw: 600 }); rows.push({ t: 'Średnia innych lat: ' + nf(avg, dd2) + ' ' + uS, col: GREY, fs: 12.5, fw: 600 }); }
+          if (avg !== null) { rows.push({ t: 'vs średnia pokazanych lat: ' + pc((v / avg - 1) * 100), col: v >= avg ? GREEN : ORG, fs: 13, fw: 600 }); rows.push({ t: 'Średnia innych lat: ' + nf(avg, dd2) + ' ' + uS, col: GREY, fs: 12.5, fw: 600 }); }
           let yy = 24; out.seasTip = rows.map((r2, i) => { const o = { y: yy.toFixed(0), t: r2.t, col: r2.col, fs: r2.fs, fw: r2.fw }; yy += i === 0 ? 26 : (i === 1 ? 24 : 20); return o; });
           out.seasTh = String(yy + 2);
           const gx = X(hv); out.seasGx = gx.toFixed(1);
@@ -2053,10 +2079,10 @@ class Component extends DCLogic {
           out.seasTx = tx.toFixed(1); out.seasTy = (246 - (yy + 2)).toFixed(1);
           out.seasTipOn = true;
         }
-        out.seasLeg = ys.map((y, i) => ({ t: String(y), col: i === yIdx ? '#2dd4bf' : shade(i), style: i === yIdx ? 'border:1px solid #2dd4bf;background:rgba(45,212,191,.14);color:#ffffff;font-weight:800;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;', pick: () => this.setState({ year: y }) }));
+        out.seasLeg = ys.map((y, i) => ({ i, y })).filter((q) => inW(q.i)).map((q) => ({ y: q.y, i: q.i })).map(({ y, i }) => ({ t: String(y), col: i === yIdx ? '#2dd4bf' : shade(i), style: i === yIdx ? 'border:1px solid #2dd4bf;background:rgba(45,212,191,.14);color:#ffffff;font-weight:800;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;', pick: () => this.setState({ year: y, ctry: (y === LY && LM < 12 && D.ctry[st.ctry] && D.ctry[st.ctry].t !== 1) ? 'PL' : st.ctry }) }));
         out.seasBandX = mon ? (X(mon - 1) - slot / 2 + 2).toFixed(1) : '0'; out.seasBandW = mon ? (slot - 4).toFixed(1) : '0'; out.seasBandO = mon ? '.12' : '0';
         out.seasAria = 'Przebieg miesięczny ' + uS + ' dla ' + st.year + ': ' + main.map((v, m) => (v === null ? null : MS[m] + ' ' + nf(v, dc + 1))).filter(Boolean).join(', ');
-        out.seasNote = 'Jasna linia — wybrany rok (' + st.year + '), pozostałe lata przyciemnione (starsze ciemniejsze). Oś pionowa nie zaczyna się od zera, żeby było widać sezonowość. Wiersz „r/r” pod miesiącami to zmiana względem tego samego miesiąca rok wcześniej; najedź na miesiąc, aby zobaczyć szczegóły. ' + (isStock ? 'Zapasy w Mt na koniec miesiąca. ' : (unit === 'kbd' ? 'kb/d przeliczone wg liczby dni w danym miesiącu. ' : '')) + 'Kliknij rok poniżej, aby go wyróżnić.';
+        out.seasNote = 'Jasna linia — wybrany rok (' + st.year + '), pokazano 7 lat wokół wybranego (starsze ciemniejsze) — pozostałe wybierzesz listą roku. Oś pionowa nie zaczyna się od zera, żeby było widać sezonowość. Wiersz „r/r” pod miesiącami to zmiana względem tego samego miesiąca rok wcześniej; najedź na miesiąc, aby zobaczyć szczegóły. ' + (isStock ? 'Zapasy w Mt na koniec miesiąca. ' : (unit === 'kbd' ? 'kb/d przeliczone wg liczby dni w danym miesiącu. ' : '')) + 'Kliknij rok poniżej, aby go wyróżnić.';
       }
     }
     return out;
@@ -2110,7 +2136,8 @@ class Component extends DCLogic {
     var d=b64(await r.text()), salt=d.slice(0,16), iv=d.slice(16,28), ct=d.slice(28);
     var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
     var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-    return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct));
+    var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct);
+    return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   }
   var card=box.querySelector('#pfcard'), err=box.querySelector('#pwe'), msg=box.querySelector('#pfmsg'), go=box.querySelector('#pfgo');
   function stagger(){
