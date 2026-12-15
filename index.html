@@ -55,7 +55,7 @@ input::placeholder{color:#8fa3c4}
 </head>
 <body>
 <div id="app"></div>
-<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 11:34</div>
+<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 11:39</div>
 <script id="tpl" type="text/html">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pfbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient></defs></svg>
 <div style="width:100%;max-width:2400px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%);color:#e6eeff;font-family:'Inter',system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased">
@@ -815,7 +815,7 @@ input::placeholder{color:#8fa3c4}
         </sc-if>
         <sc-if value="{{ hasTrade }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
-            <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
+            <div style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:12px;font-weight:700;color:#5eead4;letter-spacing:0.06em;white-space:nowrap">IMPORT Z</div>
               <sc-for list="{{ imports }}" as="p" hint-placeholder-count="6">
                 <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
@@ -828,7 +828,7 @@ input::placeholder{color:#8fa3c4}
                 </button>
               </sc-for>
             </div>
-            <div style="order:-1;flex:1 1 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+            <div style="order:-1;flex:2.2 1 520px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
               <div style="position:relative;width:100%;max-width:{{ flMax }}">
               <svg viewBox="{{ fmVB }}" width="100%" role="img" aria-label="{{ fmAria }}" style="display:block;height:auto;border-radius:12px;background:#0a1429">
                 <defs>
@@ -856,7 +856,7 @@ input::placeholder{color:#8fa3c4}
               <div style="font-size:11px;color:#8a99b8">Przy strzałkach są wolumeny. Kliknij strzałkę lub kraj z listy, aby zobaczyć szczegóły.</div>
               <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b9d6"><span style="padding:3px 9px;border-radius:7px;background:#10306e;color:#ffffff;font-weight:800">{{ nodeCode }}</span>{{ nodeLbl }} {{ nodeVal }}</div>
             </div>
-            <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
+            <div style="flex:1 1 230px;min-width:0;display:{{ expDisp }};flex-direction:column;gap:8px">
               <div style="font-size:12px;font-weight:700;color:#ffc978;letter-spacing:0.06em;white-space:nowrap">EKSPORT DO</div>
               <sc-for list="{{ exports }}" as="p" hint-placeholder-count="6">
                 <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;height:40px;width:100%;border:0;border-radius:10px;padding:0 4px;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:{{ p.bg }}">
@@ -1097,7 +1097,7 @@ class Component extends DCLogic {
       newsNote: '', newsChips: [], newsItems: [], bellDot: false, bellOpen: false, bellTitle: '', bellText: '', bellChecked: '', bellUrl: 'https://www.iea.org/data-and-statistics/data-product/monthly-oil-statistics', bellToggle: () => {},
       zoomIn: () => this.setState({ zoom: Math.min(3.3, ((this.state && this.state.zoom) || 1) * 1.8) }),
       zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
-      dImp: 230, dExp: 230, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1400px', flMax: '820px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
+      expDisp: 'flex', dImp: 230, dExp: 230, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1400px', flMax: '820px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
       fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
       descTitle: '', descText: '', descNote: '', viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
       hasStocks: false, noStocks: false, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
@@ -1568,7 +1568,8 @@ class Component extends DCLogic {
     const C = 326.73;
     const build = (list, total, kind) => {
       const rows = (list || []).map((e) => {
-        const pn = (CRV ? PNX[e[0]] : D.pn[e[0]]) || ['--', e[0]];
+        const OTHN = { OTH_NON_OECDAM: 'Inne – Ameryka', OTH_NON_OECDAFR: 'Inne – Afryka', OTH_NON_OECDAO: 'Inne – Azja i Oceania', OTH_NON_OECDEUR: 'Inne – Europa', OTH_NON_OECDME: 'Inne – Bliski Wschód' };
+        const pn = (CRV ? PNX[e[0]] : D.pn[e[0]]) || ['--', OTHN[e[0]] || e[0]];
         const fl = FL(pn[0]);
         return { code: pn[0] === '--' ? '—' : pn[0], name: pn[1], kt: e[1], key: pn[0] === '--' ? '' : kind + pn[0], flag: fl, fd: fl ? 'block' : 'none', cd: fl ? 'none' : 'inline' };
       });
@@ -1592,7 +1593,7 @@ class Component extends DCLogic {
       const ip = CRV ? topList(crRec.orig[st.year]) : ((D.ip[prod.k] && D.ip[prod.k][st.ctry] && D.ip[prod.k][st.ctry][yi]) || []);
       const ep = CRV ? topList(crRec.dest[st.year]) : ((D.ep[prod.k] && D.ep[prod.k][st.ctry] && D.ep[prod.k][st.ctry][yi]) || []);
       const bi = build(ip, impBaseK, 'i'); const be = build(ep, expBaseK, 'e');
-      out.imports = bi.flows; out.exports = be.flows; out.impSegs = bi.segs; out.expSegs = be.segs;
+      out.imports = bi.flows; out.exports = be.flows; out.expDisp = be.flows.length ? 'flex' : 'none'; out.impSegs = bi.segs; out.expSegs = be.segs;
       out.impTotal = fv(conv(bi.base)) + ' ' + ul; out.expTotal = fv(conv(be.base)) + ' ' + ul;
     }
 
