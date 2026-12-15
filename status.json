@@ -3,5 +3,8 @@
  "url": "https://www.iea.org/data-and-statistics/data-product/monthly-oil-statistics",
  "stamp": "edition:2026-12-11",
  "newData": true,
- "note": "Najnowsze wydanie IEA: December 2026 (z 11.12.2026). Wgrane dane pochodzą z wydania z 13.11.2026 (dane do sierpnia 2026)."
+ "note": "Najnowsze wydanie IEA: December 2026 (z 11.12.2026). Wgrane dane pochodzą z wydania z 13.11.2026 (dane do sierpnia 2026).",
+ "edition": "grudzień 2026",
+ "released": "2026-12-11",
+ "url2": "https://www.iea.org/data-and-statistics/data-product/monthly-oil-data-service-mods-full-service"
 }

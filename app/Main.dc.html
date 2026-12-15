@@ -123,17 +123,23 @@ input::placeholder{color:#8fa3c4}
       </div>
     </div>
 
-    <button type="button" aria-label="Powiadomienia o nowych danych IEA" onClick="{{ bellToggle }}" style="position:fixed;bottom:20px;right:20px;z-index:70;min-width:48px;height:48px;padding:0 16px;gap:8px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer">
+    <div onMouseEnter="{{ bellEnter }}" onMouseLeave="{{ bellLeave }}" style="position:fixed;bottom:20px;right:20px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:0">
+    <sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Stan danych IEA" style="margin-bottom:10px;width:min(380px,calc(100vw - 36px));background:#0e1830;border:1px solid #2a3d6b;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.55)">
+      <div style="font-size:16px;font-weight:800;color:#ffffff">{{ bellTitle }}</div>
+      <div style="font-size:13.5px;color:#c4d2ea;line-height:1.55">{{ bellText }}</div>
+      <div style="font-size:12px;color:#8a99b8">{{ bellChecked }} · sprawdzane codziennie</div>
+      <a href="{{ bellUrl }}" target="_blank" rel="noopener noreferrer" style="color:#6fb1ff;font-weight:700;font-size:13px;text-decoration:none">Strona IEA z najnowszym wydaniem MODS ↗</a>
+      <a href="{{ bellUrl2 }}" target="_blank" rel="noopener noreferrer" style="color:#6fb1ff;font-weight:700;font-size:13px;text-decoration:none">Pobranie danych (Monthly Oil Data Service) ↗</a>
+    </div>
+    </sc-if>
+    <button type="button" aria-label="Powiadomienia o nowych danych IEA" onClick="{{ bellToggle }}" style="position:relative;min-width:48px;height:48px;padding:0 16px;gap:8px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Dane IEA
       <sc-if value="{{ bellDot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;right:6px;width:12px;height:12px;border-radius:50%;background:#ff3b3b;border:2px solid #0b1530"></span></sc-if>
     </button>
-    <sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-label="Stan danych IEA" style="position:fixed;bottom:80px;right:20px;z-index:70;width:min(360px,calc(100vw - 36px));background:#0e1830;border:1px solid #2a3d6b;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.55)">
-      <div style="font-size:16px;font-weight:800;color:#ffffff">{{ bellTitle }}</div>
-      <div style="font-size:13.5px;color:#c4d2ea;line-height:1.55">{{ bellText }}</div>
-      <div style="font-size:12px;color:#8a99b8">{{ bellChecked }}</div>
-      <a href="{{ bellUrl }}" target="_blank" rel="noopener noreferrer" style="color:#6fb1ff;font-weight:700;font-size:13px;text-decoration:none">Otwórz stronę IEA MODS ↗</a>
     </div>
+    <sc-if value="{{ bellDot }}" hint-placeholder-val="{{ false }}">
+    <a href="{{ bellUrl }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;border:1px solid #6b3b3b;background:linear-gradient(90deg,rgba(255,59,59,.18),rgba(255,180,84,.10));color:#ffe3c2;font-size:13.5px;font-weight:700;text-decoration:none"><span style="width:10px;height:10px;border-radius:50%;background:#ff3b3b;flex:none"></span><span>Nowa publikacja IEA MODS — {{ bellShort }}. Kliknij, aby otworzyć stronę IEA ↗</span></a>
     </sc-if>
 
     <div id="view-anchor" style="scroll-margin-top:8px"></div>
@@ -1033,7 +1039,7 @@ class Component extends DCLogic {
       })),
       vOverview: st.view === 'overview', vProducts: st.view === 'products', vCountries: st.view === 'countries',
       vFlows: st.view === 'flows', vStocks: st.view === 'stocks', vReports: st.view === 'reports', vOil: st.view === 'oil', crOk: false, crNo: true, crMsg: '', crTitle: '', crKpis: [], crBars: [], crBT: [], crStArea: '', crStDots: [], crBarTitle: '', crStTitle: '', crTY: [], crTX: [], crStPath: '', crOrigTitle: '', crOrig: [], crRankTitle: '', crRank: [], oilOk: false, oilNo: true, oilKpis: [], oilChips: [], oilPathB: '', oilPathW: '', oilTY: [], oilTX: [], oilNote: '',
-      newsNote: '', newsChips: [], newsItems: [], bellDot: false, bellOpen: false, bellTitle: '', bellText: '', bellChecked: '', bellUrl: 'https://www.iea.org/data-and-statistics/data-product/monthly-oil-statistics', bellToggle: () => {},
+      newsNote: '', newsChips: [], newsItems: [], bellDot: false, bellOpen: false, bellTitle: '', bellText: '', bellChecked: '', bellShort: '', bellUrl2: 'https://www.iea.org/data-and-statistics/data-product/monthly-oil-data-service-mods-full-service', bellEnter: () => {}, bellLeave: () => {}, bellUrl: 'https://www.iea.org/data-and-statistics/data-product/monthly-oil-statistics', bellToggle: () => {},
       zoomIn: () => this.setState({ zoom: Math.min(3.3, ((this.state && this.state.zoom) || 1) * 1.8) }),
       zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
       expDisp: 'flex', dImp: 230, dExp: 230, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1400px', flMax: '820px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
@@ -1073,8 +1079,12 @@ class Component extends DCLogic {
       out.bellOpen = !!st.bellOpen;
       out.bellUrl = (S && S.url) || out.bellUrl;
       out.bellTitle = !S ? 'Dane IEA' : (isNew ? 'Dostępne nowe dane IEA' : 'Brak nowych danych IEA');
-      out.bellText = !S ? 'Brak informacji o ostatnim sprawdzeniu.' : (isNew ? 'Na stronie IEA MODS wykryto nowe wydanie danych. Raport nadal pokazuje wcześniej wgrane dane. Pobranie wymaga logowania na koncie IEA i przebudowy raportu.' : 'Raport pokazuje najnowsze znane dane IEA MODS.') + (S && S.note ? ' ' + S.note : '');
+      out.bellText = !S ? 'Brak informacji o ostatnim sprawdzeniu.' : (isNew ? 'Jest nowa publikacja IEA MODS. Raport nadal pokazuje wcześniej wgrane dane. Pobranie danych wymaga logowania na koncie IEA, potem przebudowa raportu.' : 'Raport pokazuje najnowsze znane dane IEA MODS.') + (S && S.note ? ' ' + S.note : '');
       out.bellChecked = S && S.checked ? 'Ostatnie sprawdzenie: ' + S.checked : '';
+      out.bellShort = S && S.edition ? 'wydanie ' + S.edition : 'wykryto nowe wydanie';
+      out.bellUrl2 = (S && S.url2) || out.bellUrl2;
+      out.bellEnter = () => { if (!st.bellOpen) { this.setState({ bellOpen: true }); } };
+      out.bellLeave = () => { if (st.bellOpen) { this.setState({ bellOpen: false }); } };
       out.bellToggle = () => {
         if (S && S.stamp) { try { localStorage.setItem('pfe_seen', S.stamp); } catch (e) { /* brak storage */ } }
         this.setState({ bellOpen: !st.bellOpen, seen: S && S.stamp ? S.stamp : '' });

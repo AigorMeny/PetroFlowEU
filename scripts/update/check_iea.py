@@ -39,7 +39,7 @@ def main():
     if rel and base.startswith('edition:'):
         loaded = datetime.date.fromisoformat(base.split(':', 1)[1])
         st = {'checked': now, 'url': URL, 'stamp': 'edition:' + rel[0].isoformat(), 'newData': rel[0] > loaded,
-              'note': 'Najnowsze wydanie IEA: %s (z %s). Wgrane dane pochodzą z wydania z %s.' % (rel[1], rel[0].strftime('%d.%m.%Y'), loaded.strftime('%d.%m.%Y'))}
+              'edition': rel[1], 'released': rel[0].isoformat(), 'url2': 'https://www.iea.org/data-and-statistics/data-product/monthly-oil-data-service-mods-full-service', 'note': 'Najnowsze wydanie IEA: %s (z %s). Wgrane dane pochodzą z wydania z %s.' % (rel[1], rel[0].strftime('%d.%m.%Y'), loaded.strftime('%d.%m.%Y'))}
         if '--accept' in sys.argv:
             BASE.write_text(st['stamp']); st['newData'] = False
         json.dump(st, open('status.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(st); return
