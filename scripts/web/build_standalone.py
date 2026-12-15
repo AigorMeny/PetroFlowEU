@@ -20,7 +20,7 @@ title = re.search(r'<title>(.*?)</title>', src, re.S).group(1)
 helmet = re.search(r'<helmet>(.*?)</helmet>', src, re.S).group(1)
 tpl = src[src.index('</helmet>') + len('</helmet>'):src.index('</x-dc>')]
 script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', src, re.S).group(1)
-enc('data/petroflow-data.json','data/petroflow-data.enc'); enc('assets/europe-geo.json','assets/europe-geo.enc'); enc('data/crude.json','data/crude.enc')
+enc('data/petroflow-data.json','data/petroflow-data.enc'); enc('assets/europe-geo.json','assets/europe-geo.enc'); enc('data/crude.json','data/crude.enc'); enc('data/monthly.json','data/monthly.enc')
 MAP = {
     '/_blob/ed5725cc25c96abaf174776a8869c27a': 'data/petroflow-data.enc',
     '/_blob/40a2a410ff60e2354be81a7b2eeb5ac9': 'assets/europe-geo.enc',
@@ -116,9 +116,9 @@ GATE = r'''
   }
   card.addEventListener('submit',async function(e){
     e.preventDefault(); err.textContent=''; card.classList.remove('bad');
-    var pw=box.querySelector('#pw').value, files=['data/petroflow-data.enc','assets/europe-geo.enc','data/crude.enc'], out={};
+    var pw=box.querySelector('#pw').value, files=['data/petroflow-data.enc','assets/europe-geo.enc','data/crude.enc','data/monthly.enc'], out={};
     go.disabled=true; go.textContent='Sprawdzam…'; card.classList.add('load');
-    try{ for(var f of files) out[f]=await dec(f,pw); }catch(x){
+    try{ var rs=await Promise.all(files.map(function(f){return dec(f,pw);})); files.forEach(function(f,i){out[f]=rs[i];}); }catch(x){
       card.classList.remove('load'); go.disabled=false; go.textContent='Wejdź';
       err.textContent='Nieprawidłowe hasło.'; void card.offsetWidth; card.classList.add('bad'); return; }
     card.classList.remove('load'); card.classList.add('ok'); msg.textContent='Dostęp przyznany. Ładuję dane IEA…'; go.textContent='Witaj ✓';
