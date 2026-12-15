@@ -22,8 +22,10 @@ input::placeholder{color:#8fa3c4}
 @keyframes pfgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes pffade{from{opacity:0}to{opacity:1}}
 .pfwb{transform-box:fill-box;transform-origin:50% 100%;animation:pfgrow .8s cubic-bezier(.2,.8,.2,1) both}
+.pfwh{transform-box:fill-box;transform-origin:0 50%;animation:pfgrowx .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pfgrowx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .pfwl{animation:pffade .6s ease .5s both}
-@media (prefers-reduced-motion:reduce){.pfwb,.pfwl{animation:none}}
+@media (prefers-reduced-motion:reduce){.pfwb,.pfwl,.pfwh{animation:none}}
 @keyframes pfflow{to{stroke-dashoffset:-12.2}}
 .pfdash{stroke-dasharray:1.2 11;animation:pfflow 0.9s linear infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.pfp{display:none}}
@@ -48,7 +50,7 @@ input::placeholder{color:#8fa3c4}
 </head>
 <body>
 <div id="app"></div>
-<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 11:25</div>
+<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 11:28</div>
 <script id="tpl" type="text/html">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pfbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient></defs></svg>
 <div style="width:100%;max-width:2400px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%);color:#e6eeff;font-family:'Inter',system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased">
@@ -228,28 +230,31 @@ input::placeholder{color:#8fa3c4}
         <sc-if value="{{ hasWf }}" hint-placeholder-val="{{ true }}">
           <svg viewBox="0 0 700 {{ wfH }}" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto;max-height:calc(100vh - 200px)">
             <defs>
-              <filter id="pfwglow" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-              <sc-for list="{{ skDefs }}" as="d" hint-placeholder-count="8">
-                <linearGradient id="{{ d.id }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{ d.c1 }}" stop-opacity=".78"/><stop offset="1" stop-color="{{ d.c2 }}" stop-opacity=".78"/></linearGradient>
+              <filter id="pfwglow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+              <sc-for list="{{ hDefs }}" as="d" hint-placeholder-count="7">
+                <linearGradient id="{{ d.id }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{ d.c1 }}"/><stop offset="1" stop-color="{{ d.c2 }}"/></linearGradient>
               </sc-for>
             </defs>
-            <text x="350" y="16" fill="#8fa3c4" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing=".08em">{{ skHead }}</text>
-            <sc-for list="{{ skRib }}" as="r" hint-placeholder-count="10">
+            <sc-for list="{{ hGrid }}" as="g" hint-placeholder-count="5">
+              <line x1="{{ g.x }}" x2="{{ g.x }}" y1="34" y2="{{ hBot }}" stroke="#223767" stroke-width="1" stroke-dasharray="2 6" stroke-linecap="round"/>
+              <text x="{{ g.x }}" y="24" fill="#8fa3c4" font-size="12.5" text-anchor="middle">{{ g.t }}</text>
+            </sc-for>
+            <sc-for list="{{ hConn }}" as="c" hint-placeholder-count="6">
+              <line x1="{{ c.x }}" x2="{{ c.x }}" y1="{{ c.y1 }}" y2="{{ c.y2 }}" stroke="#7f9bd0" stroke-width="1.3" stroke-dasharray="3 3" class="pfwl"/>
+            </sc-for>
+            <sc-for list="{{ hRows }}" as="r" hint-placeholder-count="7">
               <g>
                 <title>{{ r.tip }}</title>
-                <path d="{{ r.d }}" fill="url(#{{ r.gid }})" stroke="url(#{{ r.gid }})" stroke-width="1" class="pfwl" style="animation-delay:{{ r.delay }}"/>
-                <path d="{{ r.cl }}" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="{{ r.co }}" class="pfdash" style="pointer-events:none"/>
+                <rect x="0" y="{{ r.by }}" width="700" height="{{ r.bh }}" fill="{{ r.band }}" fill-opacity=".05"/>
+                <circle cx="22" cy="{{ r.cy }}" r="16" fill="{{ r.tint }}" stroke="{{ r.color }}" stroke-opacity=".55" stroke-width="1"/>
+                <path d="{{ r.icon }}" transform="translate(13 {{ r.iy }}) scale(.75)" fill="none" stroke="{{ r.light }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="48" y="{{ r.ny }}" fill="#e6eeff" font-size="14" font-weight="700">{{ r.n1 }}</text>
+                <text x="48" y="{{ r.sy }}" fill="#8fa3c4" font-size="11.5" font-weight="600">{{ r.sub }}</text>
+                <rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" fill="{{ r.color }}" filter="url(#pfwglow)" fill-opacity=".6" class="pfwh" style="animation-delay:{{ r.delay }}"/>
+                <rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" fill="url(#{{ r.gid }})" stroke="{{ r.edge }}" stroke-width="1" class="pfwh" style="animation-delay:{{ r.delay }}"/>
+                <rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="3" fill="#fff" fill-opacity=".28" class="pfwh" style="animation-delay:{{ r.delay }}"/>
+                <text x="694" y="{{ r.vy }}" fill="{{ r.vcol }}" font-size="{{ r.vfs }}" font-weight="800" text-anchor="end" class="pfwl">{{ r.val }}</text>
               </g>
-            </sc-for>
-            <sc-for list="{{ skNodes }}" as="n" hint-placeholder-count="7">
-              <g>
-                <title>{{ n.tip }}</title>
-                <rect x="{{ n.x }}" y="{{ n.y }}" width="{{ n.w }}" height="{{ n.h }}" fill="{{ n.color }}" filter="url(#pfwglow)" fill-opacity=".7"/>
-                <rect x="{{ n.x }}" y="{{ n.y }}" width="{{ n.w }}" height="{{ n.h }}" fill="{{ n.color }}" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
-              </g>
-            </sc-for>
-            <sc-for list="{{ skTxt }}" as="t" hint-placeholder-count="14">
-              <text x="{{ t.x }}" y="{{ t.y }}" fill="{{ t.col }}" font-size="{{ t.fs }}" font-weight="{{ t.fw }}" text-anchor="{{ t.anc }}">{{ t.t }}</text>
             </sc-for>
           </svg>
         </sc-if>
@@ -1050,7 +1055,7 @@ class Component extends DCLogic {
       title: '', subtitle: '', year: String(st.year), ctry: st.ctry,
       yearOpts: [], ctryOpts: [], tabs: [], kpis: [], tiles: [], legend: [],
       mapTitle: '', wfTitle: '', wfAria: '', wfNote: '', ticks: [], conns: [], bars: [],
-      wfDefs: [], wfBase: '250', wfH: '440', skDefs: [], skHead: '', skRib: [], skNodes: [], skTxt: [], hasWf: false, noCons: false, hasTrade: false, noTrade: false,
+      wfDefs: [], wfBase: '250', wfH: '440', hDefs: [], hGrid: [], hConn: [], hRows: [], hBot: '300', hasWf: false, noCons: false, hasTrade: false, noTrade: false,
       unitRows: [], ul: st.unit === 'mt' ? 'Mt' : 'kb/d',
       flowTitle: 'Przepływy handlowe', imports: [], exports: [], nodeCode: '', nodeVal: '', nodeLbl: 'konsumpcja',
       impSegs: [], expSegs: [], impTotal: '—', expTotal: '—',
@@ -1426,60 +1431,33 @@ class Component extends DCLogic {
         steps = [{ c1: 'Konsumpcja', c2: 'krajowa', a: 0, b: cons, color: '#3d86f0', lbl: fv(conv(cons)) }];
       }
 
-      // Diagram przepływów (Sankey): dostawy -> zużycie krajowe, eksport
+      // Poziomy wykres kaskadowy
       {
-        const H = 440; const NX1 = 200; const NX2 = 486; const NW = 14; const GAP = 14; const TOP = 34; const BOT = 12;
+        const RH = 54; const TOPY = 40; const n = steps.length; const H = TOPY + n * RH + 12;
+        const PX0 = 232; const PX1 = 610;
         const mixc = (hx, t, to) => { const c = (v) => parseInt(hx.slice(v, v + 2), 16); const m = (v) => Math.round(c(v) + (to - c(v)) * t).toString(16).padStart(2, '0'); return '#' + m(1) + m(3) + m(5); };
-        let sup = []; let dem = [];
-        const put = (name, v, col, negName) => { if (v === null || v === undefined || !isFinite(v)) { return; } if (v >= 0) { sup.push({ n: name, v, col }); } else { dem.push({ n: negName || name, v: -v, col }); } };
-        const blk = hasTrade && D.bal && D.bal[prod.k] ? D.bal[prod.k][st.ctry] : null;
-        if (blk) {
-          const ref0 = blk.ref[yi] || 0; const tr0 = blk.tr[yi] || 0; const stk0 = -(blk.sc[yi] || 0);
-          const r3 = ref0 + imp + tr0 + stk0; const oth0 = cons - r3 + exp;
-          put('Produkcja rafinerii', ref0, '#5aa2ff'); put('Import', imp, '#2dd4bf'); put('Transfery', tr0, '#b48cff', 'Transfery (wydane)');
-          put('Spadek zapasów', stk0, '#f472b6', 'Wzrost zapasów'); put('Bunkry i inne*', oth0, '#8a99b8');
-        } else if (hasTrade) { put('Produkcja + zapasy*', cons + exp - imp, '#5aa2ff'); put('Import', imp, '#2dd4bf'); }
-        else { put('Dostawy krajowe', cons, '#5aa2ff'); }
-        dem.push({ n: 'Konsumpcja krajowa', v: cons, col: '#3d86f0' });
-        if (hasTrade) { dem.push({ n: 'Eksport', v: exp, col: '#ffb454' }); }
-        sup = sup.filter((o) => o.v > 0); dem = dem.filter((o) => o.v > 0);
-        const T = sup.reduce((a2, o) => a2 + o.v, 0) || 1; const T2 = dem.reduce((a2, o) => a2 + o.v, 0) || 1; const TT = Math.max(T, T2);
-        const MINH = 7; let scl = (H - TOP - BOT - GAP * Math.max(sup.length, dem.length)) / TT;
-        if (sup.length + dem.length <= 2) { scl = Math.min(scl, 150 / TT); }
-        const colH = (items) => items.reduce((a2, o) => a2 + Math.max(MINH, o.v * scl), 0) + GAP * (items.length - 1);
-        let guard = 0; while ((colH(sup) > H - TOP - BOT || colH(dem) > H - TOP - BOT) && guard < 60) { scl *= 0.96; guard += 1; }
-        const lay = (items) => { const tot = colH(items); let y = TOP + (H - TOP - BOT - tot) / 2; items.forEach((o) => { o.h = Math.max(MINH, o.v * scl); o.y = y; y += o.h + GAP; o.off = 0; }); };
-        lay(sup); lay(dem);
-        out.skDefs = []; out.skRib = []; out.skNodes = []; out.skTxt = [];
-        const ulbl = ' ' + ul;
-        sup.forEach((si, i) => dem.forEach((dj, j) => {
-          const w = si.v * dj.v / (T2 || 1) / ((T / T2) || 1);
-          const f1 = dj.v / T2; const f2 = si.v / T;
-          const h1 = si.h * f1; const h2 = dj.h * f2;
-          const y0 = si.y + si.off; const y1 = dj.y + dj.off; si.off += h1; dj.off += h2;
-          const x0 = NX1 + NW; const x1 = NX2; const xm = (x0 + x1) / 2; const gid = 'pfsk' + i + '_' + j;
-          out.skDefs.push({ id: gid, c1: si.col, c2: dj.col });
-          const d = 'M' + x0 + ' ' + y0.toFixed(1) + ' C' + xm + ' ' + y0.toFixed(1) + ' ' + xm + ' ' + y1.toFixed(1) + ' ' + x1 + ' ' + y1.toFixed(1) + ' L' + x1 + ' ' + (y1 + h2).toFixed(1) + ' C' + xm + ' ' + (y1 + h2).toFixed(1) + ' ' + xm + ' ' + (y0 + h1).toFixed(1) + ' ' + x0 + ' ' + (y0 + h1).toFixed(1) + ' Z';
-          const yc0 = y0 + h1 / 2; const yc1 = y1 + h2 / 2;
-          const cl = 'M' + x0 + ' ' + yc0.toFixed(1) + ' C' + xm + ' ' + yc0.toFixed(1) + ' ' + xm + ' ' + yc1.toFixed(1) + ' ' + x1 + ' ' + yc1.toFixed(1);
-          const val = si.v * dj.v / TT;
-          out.skRib.push({ d, cl, gid, co: (h1 >= 5 && h2 >= 5) ? '.55' : '0', delay: (0.05 * (i + j)).toFixed(2) + 's', tip: si.n + ' → ' + dj.n + ': ' + fv(conv(val)) + ulbl });
-        }));
-        const addCol = (items, x, left, T0) => {
-          const ly = items.map((o) => o.y + o.h / 2);
-          for (let i = 1; i < ly.length; i += 1) { if (ly[i] < ly[i - 1] + 38) { ly[i] = ly[i - 1] + 38; } }
-          const over = ly.length ? ly[ly.length - 1] - (H - 20) : 0;
-          if (over > 0) { for (let i = 0; i < ly.length; i += 1) { ly[i] -= over; } for (let i = ly.length - 2; i >= 0; i -= 1) { if (ly[i] > ly[i + 1] - 38) { ly[i] = ly[i + 1] - 38; } } }
-          items.forEach((o, i) => {
-            out.skNodes.push({ x: x, y: o.y.toFixed(1), w: NW, h: o.h.toFixed(1), color: o.col, tip: o.n + ': ' + fv(conv(o.v)) + ulbl });
-            const cy = ly[i]; const tx = left ? x - 12 : x + NW + 12; const anc = left ? 'end' : 'start';
-            const pct = o.v / T0 * 100;
-            out.skTxt.push({ x: tx, y: (cy - 3).toFixed(1), t: o.n, col: '#c4d2ea', fs: 13.5, fw: 600, anc });
-            out.skTxt.push({ x: tx, y: (cy + 14).toFixed(1), t: fv(conv(o.v)) + ulbl + ' · ' + (pct >= 10 ? Math.round(pct) : nf(pct, 1)) + '%', col: mixc(o.col, 0.35, 255), fs: 13.5, fw: 800, anc });
-          });
-        };
-        addCol(sup, NX1, true, T); addCol(dem, NX2, false, T2);
-        out.skHead = 'DOSTAWY  →  ZUŻYCIE I EKSPORT';
+        const ICON = { 'Produkcja': 'M3 21h18M5 21V10l5 3V10l5 3V6h4v15', 'Import': 'M12 3v12M7 10l5 5 5-5M4 20h16', 'Transfery': 'M4 8h13l-3-3M20 16H7l3 3', 'Zmiana': 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', 'Bunkry': 'M12 4a2 2 0 1 0 .01 0M12 7v13M6 13a6 6 0 0 0 12 0M8 11h8', 'Eksport': 'M12 15V3M7 8l5-5 5 5M4 20h16', 'Konsumpcja': 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z' };
+        const SUB = { 'Produkcja': 'punkt wyjścia', 'Import': 'dostawy z zagranicy', 'Transfery': 'przepływy między produktami', 'Zmiana': '„+” = spadek zapasów', 'Bunkry': 'różnice i bunkry morskie', 'Eksport': 'sprzedaż za granicę', 'Konsumpcja': 'wynik bilansu' };
+        const levels = [];
+        steps.forEach((q) => { levels.push(conv(q.a), conv(q.b)); });
+        const xmax = (Math.max.apply(null, levels.concat([0])) * 1.04) || 1;
+        const X = (v) => PX0 + (v / xmax) * (PX1 - PX0);
+        const raw = xmax / 4; const mg = Math.pow(10, Math.floor(Math.log10(raw))); const n2 = raw / mg;
+        const stp = (n2 <= 1 ? 1 : (n2 <= 2 ? 2 : (n2 <= 2.5 ? 2.5 : (n2 <= 5 ? 5 : 10)))) * mg;
+        const dcg = Math.min(3, Math.max(0, -Math.floor(Math.log10(stp)) + (n2 === 2.5 ? 1 : 0)));
+        out.hGrid = []; for (let t = 0; t <= xmax + stp / 1000; t += stp) { out.hGrid.push({ x: X(t).toFixed(1), t: nf(Math.round(t / stp) * stp, dcg) + (t === 0 ? ' ' + ul : '') }); }
+        out.hDefs = []; out.hConn = []; out.hBot = String(H - 8);
+        out.hRows = steps.map((q, i) => {
+          const tot = q.a === 0; const va = conv(q.a); const vb = conv(q.b);
+          const lo = Math.min(va, vb); const hi = Math.max(va, vb);
+          const x1 = X(lo); const w = Math.max(4, X(hi) - x1);
+          const cy = TOPY + i * RH + RH / 2; const bh = tot ? 26 : 20; const gid = 'pfwh' + i;
+          out.hDefs.push({ id: gid, c1: mixc(q.color, 0.05, 0), c2: mixc(q.color, 0.38, 255) });
+          const key = q.c1; const neg = q.lbl.charAt(0) === '−' || q.lbl.charAt(0) === '-';
+          if (i < n - 1) { const nx = X(conv(q.b)); out.hConn.push({ x: nx.toFixed(1), y1: (cy + bh / 2).toFixed(1), y2: (TOPY + (i + 1) * RH + RH / 2 - ((steps[i + 1].a === 0) ? 13 : 10)).toFixed(1) }); }
+          const sub = tot ? (i === 0 ? SUB[key] || '' : SUB[key] || '') : 'stan po kroku: ' + fv(vb) + ' ' + ul;
+          return { y: (cy - bh / 2).toFixed(1), h: bh, x: x1.toFixed(1), w: w.toFixed(1), cy: cy.toFixed(1), by: (cy - RH / 2).toFixed(1), bh: RH, band: i % 2 ? '#7fb0ff' : '#000000', color: q.color, light: mixc(q.color, 0.45, 255), tint: mixc(q.color, 0.78, 0), gid, edge: mixc(q.color, 0.5, 255), icon: ICON[key] || ICON.Import, iy: (cy - 9).toFixed(1), n1: (q.c1 + ' ' + q.c2).trim(), ny: (cy - 3).toFixed(1), sub, sy: (cy + 14).toFixed(1), vy: (cy + 6).toFixed(1), vfs: tot ? 19 : 16, val: q.lbl + ' ' + ul, vcol: tot ? '#ffffff' : (neg ? '#ffd29a' : '#9af3e4'), delay: (i * 0.07).toFixed(2) + 's', tip: (q.c1 + ' ' + q.c2).trim() + ': ' + q.lbl + ' ' + ul };
+        });
         out.wfH = String(H);
       }
       const lv = [0];
