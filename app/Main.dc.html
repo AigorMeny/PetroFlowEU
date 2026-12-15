@@ -203,31 +203,28 @@ input::placeholder{color:#8fa3c4}
         <sc-if value="{{ hasWf }}" hint-placeholder-val="{{ true }}">
           <svg viewBox="0 0 700 {{ wfH }}" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto;max-height:calc(100vh - 200px)">
             <defs>
-              <filter id="pfwglow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
-              <linearGradient id="pfwarea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d86f0" stop-opacity=".16"/><stop offset="1" stop-color="#3d86f0" stop-opacity="0"/></linearGradient>
-              <sc-for list="{{ wfDefs }}" as="d" hint-placeholder-count="4">
-                <linearGradient id="{{ d.id }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ d.g1 }}"/><stop offset="1" stop-color="{{ d.g2 }}"/></linearGradient>
+              <filter id="pfwglow" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+              <sc-for list="{{ skDefs }}" as="d" hint-placeholder-count="8">
+                <linearGradient id="{{ d.id }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{ d.c1 }}" stop-opacity=".78"/><stop offset="1" stop-color="{{ d.c2 }}" stop-opacity=".78"/></linearGradient>
               </sc-for>
             </defs>
-            <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="5">
-              <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#223767" stroke-width="1" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8"/>
-              <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="15" text-anchor="end">{{ t.label }}</text>
-            </sc-for>
-            <line x1="56" x2="690" y1="{{ wfBase }}" y2="{{ wfBase }}" stroke="#34508f" stroke-width="1.5"/>
-            <sc-for list="{{ conns }}" as="c" hint-placeholder-count="3">
-              <line x1="{{ c.x1 }}" x2="{{ c.x2 }}" y1="{{ c.y }}" y2="{{ c.y }}" stroke="#7f9bd0" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round" class="pfwl"/>
-            </sc-for>
-            <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+            <text x="350" y="16" fill="#8fa3c4" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing=".08em">{{ skHead }}</text>
+            <sc-for list="{{ skRib }}" as="r" hint-placeholder-count="10">
               <g>
-                <title>{{ b.tip }}</title>
-                <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="0" fill="{{ b.color }}" filter="url(#pfwglow)" fill-opacity="{{ b.glow }}" class="pfwb" style="animation-delay:{{ b.delay }}"/>
-                <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="0" fill="url(#{{ b.gid }})" stroke="{{ b.edge }}" stroke-width="1" class="pfwb" style="animation-delay:{{ b.delay }}"/>
-                <rect x="{{ b.sx }}" y="{{ b.y }}" width="{{ b.sw }}" height="{{ b.h }}" rx="0" fill="#fff" fill-opacity=".14" class="pfwb" style="animation-delay:{{ b.delay }};pointer-events:none"/>
-                <rect x="{{ b.px }}" y="{{ b.py }}" width="{{ b.pw }}" height="22" rx="11" fill="{{ b.pbg }}" stroke="{{ b.pstroke }}" stroke-width="1" class="pfwl"/>
-                <text x="{{ b.cx }}" y="{{ b.ly }}" fill="{{ b.lcol }}" font-size="15" font-weight="800" text-anchor="middle" class="pfwl">{{ b.lbl }}</text>
-                <text x="{{ b.cx }}" y="{{ b.cy1 }}" fill="#c4d2ea" font-size="14" font-weight="600" text-anchor="middle">{{ b.c1 }}</text>
-                <text x="{{ b.cx }}" y="{{ b.cy2 }}" fill="#c4d2ea" font-size="14" font-weight="600" text-anchor="middle">{{ b.c2 }}</text>
+                <title>{{ r.tip }}</title>
+                <path d="{{ r.d }}" fill="url(#{{ r.gid }})" stroke="url(#{{ r.gid }})" stroke-width="1" class="pfwl" style="animation-delay:{{ r.delay }}"/>
+                <path d="{{ r.cl }}" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="{{ r.co }}" class="pfdash" style="pointer-events:none"/>
               </g>
+            </sc-for>
+            <sc-for list="{{ skNodes }}" as="n" hint-placeholder-count="7">
+              <g>
+                <title>{{ n.tip }}</title>
+                <rect x="{{ n.x }}" y="{{ n.y }}" width="{{ n.w }}" height="{{ n.h }}" fill="{{ n.color }}" filter="url(#pfwglow)" fill-opacity=".7"/>
+                <rect x="{{ n.x }}" y="{{ n.y }}" width="{{ n.w }}" height="{{ n.h }}" fill="{{ n.color }}" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+              </g>
+            </sc-for>
+            <sc-for list="{{ skTxt }}" as="t" hint-placeholder-count="14">
+              <text x="{{ t.x }}" y="{{ t.y }}" fill="{{ t.col }}" font-size="{{ t.fs }}" font-weight="{{ t.fw }}" text-anchor="{{ t.anc }}">{{ t.t }}</text>
             </sc-for>
           </svg>
         </sc-if>
@@ -247,7 +244,7 @@ input::placeholder{color:#8fa3c4}
       </div>
       <sc-if value="{{ seasNo }}" hint-placeholder-val="{{ false }}"><div style="padding:26px 10px;text-align:center;color:#a9b9d6;font-size:14px">{{ seasMsg }}</div></sc-if>
       <sc-if value="{{ seasOk }}" hint-placeholder-val="{{ true }}">
-        <svg viewBox="0 0 1400 300" width="100%" role="img" aria-label="{{ seasAria }}" style="display:block;height:auto;max-height:360px">
+        <svg viewBox="0 0 1400 316" width="100%" role="img" aria-label="{{ seasAria }}" style="display:block;height:auto;max-height:440px">
           <defs>
             <linearGradient id="pfsl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4da3ff"/><stop offset=".55" stop-color="#2dd4bf"/><stop offset="1" stop-color="#7ee7c7"/></linearGradient>
             <linearGradient id="pfsa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".34"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient>
@@ -270,8 +267,24 @@ input::placeholder{color:#8fa3c4}
           <sc-for list="{{ seasDots }}" as="d" hint-placeholder-count="12">
             <circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.fill }}" stroke="{{ d.stroke }}" stroke-width="{{ d.sw }}"><title>{{ d.tip }}</title></circle>
           </sc-for>
-          <sc-for list="{{ seasHits }}" as="d" hint-placeholder-count="40">
-            <circle cx="{{ d.x }}" cy="{{ d.y }}" r="7" fill="#fff" fill-opacity="0"><title>{{ d.tip }}</title></circle>
+          <sc-for list="{{ seasLbls }}" as="d" hint-placeholder-count="12">
+            <text x="{{ d.x }}" y="{{ d.y }}" fill="#e6eeff" font-size="13" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a1328;stroke-width:3px">{{ d.t }}</text>
+          </sc-for>
+          <sc-for list="{{ seasRR }}" as="d" hint-placeholder-count="12">
+            <text x="{{ d.x }}" y="296" fill="{{ d.col }}" font-size="12.5" font-weight="700" text-anchor="middle">{{ d.t }}</text>
+          </sc-for>
+          <text x="48" y="296" fill="#8fa3c4" font-size="12" text-anchor="end">r/r</text>
+          <sc-if value="{{ seasTipOn }}" hint-placeholder-val="{{ false }}">
+            <line x1="{{ seasGx }}" x2="{{ seasGx }}" y1="24" y2="250" stroke="#7fb0ff" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+            <g transform="translate({{ seasTx }} {{ seasTy }})" style="pointer-events:none">
+              <rect x="0" y="0" width="250" height="{{ seasTh }}" rx="10" fill="#0a1430" fill-opacity=".96" stroke="#3a5fa8" stroke-width="1"/>
+              <sc-for list="{{ seasTip }}" as="l" hint-placeholder-count="6">
+                <text x="14" y="{{ l.y }}" fill="{{ l.col }}" font-size="{{ l.fs }}" font-weight="{{ l.fw }}">{{ l.t }}</text>
+              </sc-for>
+            </g>
+          </sc-if>
+          <sc-for list="{{ seasCols }}" as="c" hint-placeholder-count="12">
+            <rect x="{{ c.x }}" y="24" width="{{ c.w }}" height="250" fill="#fff" fill-opacity="0" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="cursor:crosshair"/>
           </sc-for>
         </svg>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -879,7 +892,7 @@ class Component extends DCLogic {
       title: '', subtitle: '', year: String(st.year), ctry: st.ctry,
       yearOpts: [], ctryOpts: [], tabs: [], kpis: [], tiles: [], legend: [],
       mapTitle: '', wfTitle: '', wfAria: '', wfNote: '', ticks: [], conns: [], bars: [],
-      wfDefs: [], wfBase: '250', wfH: '306', hasWf: false, noCons: false, hasTrade: false, noTrade: false,
+      wfDefs: [], wfBase: '250', wfH: '440', skDefs: [], skHead: '', skRib: [], skNodes: [], skTxt: [], hasWf: false, noCons: false, hasTrade: false, noTrade: false,
       unitRows: [], ul: st.unit === 'mt' ? 'Mt' : 'kb/d',
       flowTitle: 'Przepływy handlowe', imports: [], exports: [], nodeCode: '', nodeVal: '', nodeLbl: 'konsumpcja',
       impSegs: [], expSegs: [], impTotal: '—', expTotal: '—',
@@ -888,7 +901,7 @@ class Component extends DCLogic {
       setKbd: () => this.setState({ unit: 'kbd' }),
       onYear: (e) => this.setState({ year: parseInt(e.target.value, 10) }),
       onMonth: (e) => { const m = parseInt(e.target.value, 10) || 0; const dd = (this.state && this.state.data) || null; const cur = (this.state && this.state.ctry) || 'PL'; this.setState({ mon: m, ctry: m && dd && dd.ctry[cur] && dd.ctry[cur].t !== 1 ? 'PL' : cur }); },
-      month: String(st.mon || 0), monthOpts: [], stkTitle: 'Zapasy na koniec roku (Mt)', chgTitle: 'Zmiana zapasów w roku (Mt; „+” wzrost, „−” spadek)', noConsMsg: 'Brak danych o konsumpcji tego produktu dla wybranego kraju i roku.', seasTitle: '', seasChips: [], seasNo: false, seasOk: false, seasMsg: '', seasAria: '', seasBandX: '0', seasBandW: '0', seasBandO: '0', seasTicks: [], seasMonths: [], seasLines: [], seasArea: '', seasMain: '', seasDots: [], seasHits: [], seasLeg: [], seasNote: '',
+      month: String(st.mon || 0), monthOpts: [], stkTitle: 'Zapasy na koniec roku (Mt)', chgTitle: 'Zmiana zapasów w roku (Mt; „+” wzrost, „−” spadek)', noConsMsg: 'Brak danych o konsumpcji tego produktu dla wybranego kraju i roku.', seasTitle: '', seasChips: [], seasNo: false, seasOk: false, seasMsg: '', seasAria: '', seasBandX: '0', seasBandW: '0', seasBandO: '0', seasTicks: [], seasMonths: [], seasLines: [], seasArea: '', seasMain: '', seasDots: [], seasLbls: [], seasRR: [], seasTipOn: false, seasGx: '0', seasTx: '0', seasTy: '0', seasTh: '100', seasTip: [], seasCols: [], seasLeg: [], seasNote: '',
       onCtry: (e) => this.setState({ ctry: e.target.value }),
       onSearch: (e) => {
         const dd = getD();
@@ -1254,6 +1267,63 @@ class Component extends DCLogic {
       } else {
         steps = [{ c1: 'Konsumpcja', c2: 'krajowa', a: 0, b: cons, color: '#3d86f0', lbl: fv(conv(cons)) }];
       }
+
+      // Diagram przepływów (Sankey): dostawy -> zużycie krajowe, eksport
+      {
+        const H = 440; const NX1 = 200; const NX2 = 486; const NW = 14; const GAP = 14; const TOP = 34; const BOT = 12;
+        const mixc = (hx, t, to) => { const c = (v) => parseInt(hx.slice(v, v + 2), 16); const m = (v) => Math.round(c(v) + (to - c(v)) * t).toString(16).padStart(2, '0'); return '#' + m(1) + m(3) + m(5); };
+        let sup = []; let dem = [];
+        const put = (name, v, col, negName) => { if (v === null || v === undefined || !isFinite(v)) { return; } if (v >= 0) { sup.push({ n: name, v, col }); } else { dem.push({ n: negName || name, v: -v, col }); } };
+        const blk = hasTrade && D.bal && D.bal[prod.k] ? D.bal[prod.k][st.ctry] : null;
+        if (blk) {
+          const ref0 = blk.ref[yi] || 0; const tr0 = blk.tr[yi] || 0; const stk0 = -(blk.sc[yi] || 0);
+          const r3 = ref0 + imp + tr0 + stk0; const oth0 = cons - r3 + exp;
+          put('Produkcja rafinerii', ref0, '#5aa2ff'); put('Import', imp, '#2dd4bf'); put('Transfery', tr0, '#b48cff', 'Transfery (wydane)');
+          put('Spadek zapasów', stk0, '#f472b6', 'Wzrost zapasów'); put('Bunkry i inne*', oth0, '#8a99b8');
+        } else if (hasTrade) { put('Produkcja + zapasy*', cons + exp - imp, '#5aa2ff'); put('Import', imp, '#2dd4bf'); }
+        else { put('Dostawy krajowe', cons, '#5aa2ff'); }
+        dem.push({ n: 'Konsumpcja krajowa', v: cons, col: '#3d86f0' });
+        if (hasTrade) { dem.push({ n: 'Eksport', v: exp, col: '#ffb454' }); }
+        sup = sup.filter((o) => o.v > 0); dem = dem.filter((o) => o.v > 0);
+        const T = sup.reduce((a2, o) => a2 + o.v, 0) || 1; const T2 = dem.reduce((a2, o) => a2 + o.v, 0) || 1; const TT = Math.max(T, T2);
+        const MINH = 7; let scl = (H - TOP - BOT - GAP * Math.max(sup.length, dem.length)) / TT;
+        if (sup.length + dem.length <= 2) { scl = Math.min(scl, 150 / TT); }
+        const colH = (items) => items.reduce((a2, o) => a2 + Math.max(MINH, o.v * scl), 0) + GAP * (items.length - 1);
+        let guard = 0; while ((colH(sup) > H - TOP - BOT || colH(dem) > H - TOP - BOT) && guard < 60) { scl *= 0.96; guard += 1; }
+        const lay = (items) => { const tot = colH(items); let y = TOP + (H - TOP - BOT - tot) / 2; items.forEach((o) => { o.h = Math.max(MINH, o.v * scl); o.y = y; y += o.h + GAP; o.off = 0; }); };
+        lay(sup); lay(dem);
+        out.skDefs = []; out.skRib = []; out.skNodes = []; out.skTxt = [];
+        const ulbl = ' ' + ul;
+        sup.forEach((si, i) => dem.forEach((dj, j) => {
+          const w = si.v * dj.v / (T2 || 1) / ((T / T2) || 1);
+          const f1 = dj.v / T2; const f2 = si.v / T;
+          const h1 = si.h * f1; const h2 = dj.h * f2;
+          const y0 = si.y + si.off; const y1 = dj.y + dj.off; si.off += h1; dj.off += h2;
+          const x0 = NX1 + NW; const x1 = NX2; const xm = (x0 + x1) / 2; const gid = 'pfsk' + i + '_' + j;
+          out.skDefs.push({ id: gid, c1: si.col, c2: dj.col });
+          const d = 'M' + x0 + ' ' + y0.toFixed(1) + ' C' + xm + ' ' + y0.toFixed(1) + ' ' + xm + ' ' + y1.toFixed(1) + ' ' + x1 + ' ' + y1.toFixed(1) + ' L' + x1 + ' ' + (y1 + h2).toFixed(1) + ' C' + xm + ' ' + (y1 + h2).toFixed(1) + ' ' + xm + ' ' + (y0 + h1).toFixed(1) + ' ' + x0 + ' ' + (y0 + h1).toFixed(1) + ' Z';
+          const yc0 = y0 + h1 / 2; const yc1 = y1 + h2 / 2;
+          const cl = 'M' + x0 + ' ' + yc0.toFixed(1) + ' C' + xm + ' ' + yc0.toFixed(1) + ' ' + xm + ' ' + yc1.toFixed(1) + ' ' + x1 + ' ' + yc1.toFixed(1);
+          const val = si.v * dj.v / TT;
+          out.skRib.push({ d, cl, gid, co: (h1 >= 5 && h2 >= 5) ? '.55' : '0', delay: (0.05 * (i + j)).toFixed(2) + 's', tip: si.n + ' → ' + dj.n + ': ' + fv(conv(val)) + ulbl });
+        }));
+        const addCol = (items, x, left, T0) => {
+          const ly = items.map((o) => o.y + o.h / 2);
+          for (let i = 1; i < ly.length; i += 1) { if (ly[i] < ly[i - 1] + 38) { ly[i] = ly[i - 1] + 38; } }
+          const over = ly.length ? ly[ly.length - 1] - (H - 20) : 0;
+          if (over > 0) { for (let i = 0; i < ly.length; i += 1) { ly[i] -= over; } for (let i = ly.length - 2; i >= 0; i -= 1) { if (ly[i] > ly[i + 1] - 38) { ly[i] = ly[i + 1] - 38; } } }
+          items.forEach((o, i) => {
+            out.skNodes.push({ x: x, y: o.y.toFixed(1), w: NW, h: o.h.toFixed(1), color: o.col, tip: o.n + ': ' + fv(conv(o.v)) + ulbl });
+            const cy = ly[i]; const tx = left ? x - 12 : x + NW + 12; const anc = left ? 'end' : 'start';
+            const pct = o.v / T0 * 100;
+            out.skTxt.push({ x: tx, y: (cy - 3).toFixed(1), t: o.n, col: '#c4d2ea', fs: 13.5, fw: 600, anc });
+            out.skTxt.push({ x: tx, y: (cy + 14).toFixed(1), t: fv(conv(o.v)) + ulbl + ' · ' + (pct >= 10 ? Math.round(pct) : nf(pct, 1)) + '%', col: mixc(o.col, 0.35, 255), fs: 13.5, fw: 800, anc });
+          });
+        };
+        addCol(sup, NX1, true, T); addCol(dem, NX2, false, T2);
+        out.skHead = 'DOSTAWY  →  ZUŻYCIE I EKSPORT';
+        out.wfH = String(H);
+      }
       const lv = [0];
       steps.forEach((s) => { lv.push(conv(s.a), conv(s.b)); });
       const lo = Math.min.apply(null, lv); const hi = Math.max.apply(null, lv) * 1.12 || 1;
@@ -1262,7 +1332,7 @@ class Component extends DCLogic {
       const nn = raw / mag;
       const step = (nn <= 1 ? 1 : (nn <= 2 ? 2 : (nn <= 2.5 ? 2.5 : (nn <= 5 ? 5 : 10)))) * mag;
       const tmin = Math.floor(Math.min(lo, 0) / step) * step; const tmax = Math.ceil(hi / step) * step;
-      const WEX = 150; out.wfH = String(306 + WEX);
+      const WEX = 150;
       const Y = (v) => 250 + WEX - ((v - tmin) / (tmax - tmin)) * (220 + WEX);
       const dec = Math.max(0, -Math.floor(Math.log10(step)) + (nn === 2.5 ? 1 : 0));
       for (let t = tmin; t <= tmax + step / 1000; t += step) {
@@ -1601,10 +1671,11 @@ class Component extends DCLogic {
         const ys = D.years;
         const series = ys.map((y, yy) => MS.map((_, m) => { const v = arr[yy * 12 + m]; return v === null || v === undefined ? null : val(v, y, m + 1); }));
         const all = [].concat.apply([], series).filter((v) => v !== null);
-        const hi = Math.max.apply(null, all.concat([0])) * 1.1 || 1; const lo = Math.min.apply(null, all.concat([0]));
+        const dmax = Math.max.apply(null, all); const dmin = Math.min.apply(null, all); const span = (dmax - dmin) || Math.abs(dmax) || 1;
+        const hi = dmax + span * 0.28; const lo = dmin >= 0 ? Math.max(0, dmin - span * 0.18) : dmin - span * 0.35;
         const raw = (hi - lo) / 4; const mg = Math.pow(10, Math.floor(Math.log10(raw))); const n2 = raw / mg;
         const stp = (n2 <= 1 ? 1 : (n2 <= 2 ? 2 : (n2 <= 2.5 ? 2.5 : (n2 <= 5 ? 5 : 10)))) * mg;
-        const tmin = Math.floor(lo / stp) * stp; const tmax = Math.ceil(hi / stp) * stp;
+        const tmin = Math.floor(lo / stp + 1e-9) * stp; const tmax = Math.ceil(hi / stp - 1e-9) * stp;
         const dc = Math.min(3, Math.max(0, -Math.floor(Math.log10(stp)) + (n2 === 2.5 ? 1 : 0)));
         const Y = (v) => 250 - ((v - tmin) / (tmax - tmin)) * 220;
         const slot = 1334 / 12; const X = (m) => 56 + slot * (m + 0.5);
@@ -1619,11 +1690,43 @@ class Component extends DCLogic {
         const pts = main.map((v, m) => (v === null ? null : [X(m), Y(v)])).filter(Boolean);
         out.seasArea = pts.length > 1 ? 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L') + ' L' + pts[pts.length - 1][0].toFixed(1) + ' 250 L' + pts[0][0].toFixed(1) + ' 250 Z' : '';
         out.seasDots = []; main.forEach((v, m) => { if (v === null) { return; } const sel = mon === m + 1; out.seasDots.push({ x: X(m).toFixed(1), y: Y(v).toFixed(1), r: sel ? 6 : 4, fill: sel ? '#ffffff' : '#0b1530', stroke: '#2dd4bf', sw: sel ? 3 : 2, tip: MN[m] + ' ' + st.year + ': ' + nf(v, Math.min(3, dc + 1)) + ' ' + uS }); });
-        out.seasHits = []; series.forEach((a, i) => { if (i === yIdx) { return; } a.forEach((v, m) => { if (v !== null) { out.seasHits.push({ x: X(m).toFixed(1), y: Y(v).toFixed(1), tip: MN[m] + ' ' + ys[i] + ': ' + nf(v, Math.min(3, dc + 1)) + ' ' + uS }); } }); });
+        const pc = (x) => (x > 0 ? '+' : (x < 0 ? '−' : '')) + nf(Math.abs(x), 1) + '%';
+        const dd2 = Math.min(3, dc + 1);
+        const sgv = (x) => (x > 0 ? '+' : (x < 0 ? '−' : '')) + nf(Math.abs(x), dd2);
+        const GREEN = '#5eead4'; const ORG = '#ffb454'; const GREY = '#8fa3c4';
+        out.seasLbls = []; out.seasRR = []; const rrs = [];
+        main.forEach((v, m) => {
+          const pv = yIdx > 0 ? series[yIdx - 1][m] : null;
+          const rr = v !== null && pv !== null && pv !== 0 ? (v / pv - 1) * 100 : null; rrs.push(rr);
+          if (v !== null) { out.seasLbls.push({ x: X(m).toFixed(1), y: (Y(v) - 13).toFixed(1), t: nf(v, dd2) }); }
+          out.seasRR.push({ x: X(m).toFixed(1), t: rr === null ? '–' : pc(rr), col: rr === null ? GREY : (rr >= 0 ? GREEN : ORG) });
+        });
+        const hv = st.seasHov === undefined || st.seasHov === null ? -1 : st.seasHov;
+        out.seasCols = MS.map((_, m) => ({ x: (X(m) - slot / 2).toFixed(1), w: slot.toFixed(1), enter: () => this.setState({ seasHov: m }), leave: () => this.setState({ seasHov: -1 }) }));
+        out.seasTipOn = false; out.seasTip = [];
+        if (hv >= 0 && main[hv] !== null) {
+          const v = main[hv]; const pv = yIdx > 0 ? series[yIdx - 1][hv] : null;
+          const prevM = hv > 0 ? main[hv - 1] : (yIdx > 0 ? series[yIdx - 1][11] : null);
+          const others = series.filter((_, i) => i !== yIdx).map((a2) => a2[hv]).filter((x) => x !== null && x !== undefined);
+          const avg = others.length ? others.reduce((x, y2) => x + y2, 0) / others.length : null;
+          const rows = [];
+          rows.push({ t: MN[hv].charAt(0).toUpperCase() + MN[hv].slice(1) + ' ' + st.year, col: '#ffffff', fs: 15, fw: 800 });
+          rows.push({ t: nf(v, dd2) + ' ' + uS, col: '#7dd8ff', fs: 20, fw: 800 });
+          if (pv !== null && pv !== undefined) { rows.push({ t: 'r/r (' + MS[hv] + ' ' + (st.year - 1) + '): ' + pc((v / pv - 1) * 100) + ' (' + sgv(v - pv) + ')', col: v >= pv ? GREEN : ORG, fs: 13, fw: 700 }); }
+          else { rows.push({ t: 'r/r: brak danych z poprzedniego roku', col: GREY, fs: 13, fw: 600 }); }
+          if (prevM !== null && prevM !== undefined && prevM !== 0) { rows.push({ t: 'm/m (vs ' + MS[(hv + 11) % 12] + '): ' + pc((v / prevM - 1) * 100), col: v >= prevM ? GREEN : ORG, fs: 13, fw: 700 }); }
+          if (avg !== null) { rows.push({ t: 'vs średnia pozostałych lat: ' + pc((v / avg - 1) * 100), col: v >= avg ? GREEN : ORG, fs: 13, fw: 600 }); rows.push({ t: 'Średnia innych lat: ' + nf(avg, dd2) + ' ' + uS, col: GREY, fs: 12.5, fw: 600 }); }
+          let yy = 24; out.seasTip = rows.map((r2, i) => { const o = { y: yy.toFixed(0), t: r2.t, col: r2.col, fs: r2.fs, fw: r2.fw }; yy += i === 0 ? 26 : (i === 1 ? 24 : 20); return o; });
+          out.seasTh = String(yy + 2);
+          const gx = X(hv); out.seasGx = gx.toFixed(1);
+          const tx = gx + 20 + 250 > 1395 ? gx - 20 - 250 : gx + 20;
+          out.seasTx = tx.toFixed(1); out.seasTy = (246 - (yy + 2)).toFixed(1);
+          out.seasTipOn = true;
+        }
         out.seasLeg = ys.map((y, i) => ({ t: String(y), col: i === yIdx ? '#2dd4bf' : shade(i), style: i === yIdx ? 'border:1px solid #2dd4bf;background:rgba(45,212,191,.14);color:#ffffff;font-weight:800;' : 'border:1px solid #1c3166;background:#0b1530;color:#c4d2ea;font-weight:600;', pick: () => this.setState({ year: y }) }));
         out.seasBandX = mon ? (X(mon - 1) - slot / 2 + 2).toFixed(1) : '0'; out.seasBandW = mon ? (slot - 4).toFixed(1) : '0'; out.seasBandO = mon ? '.12' : '0';
         out.seasAria = 'Przebieg miesięczny ' + uS + ' dla ' + st.year + ': ' + main.map((v, m) => (v === null ? null : MS[m] + ' ' + nf(v, dc + 1))).filter(Boolean).join(', ');
-        out.seasNote = 'Jasna linia — wybrany rok (' + st.year + '), pozostałe lata przyciemnione (starsze ciemniejsze). ' + (isStock ? 'Zapasy w Mt na koniec miesiąca. ' : (unit === 'kbd' ? 'kb/d przeliczone wg liczby dni w danym miesiącu. ' : '')) + 'Kliknij rok poniżej, aby go wyróżnić; wybierz miesiąc u góry, aby przeliczyć cały raport dla tego miesiąca.';
+        out.seasNote = 'Jasna linia — wybrany rok (' + st.year + '), pozostałe lata przyciemnione (starsze ciemniejsze). Oś pionowa nie zaczyna się od zera, żeby było widać sezonowość. Wiersz „r/r” pod miesiącami to zmiana względem tego samego miesiąca rok wcześniej; najedź na miesiąc, aby zobaczyć szczegóły. ' + (isStock ? 'Zapasy w Mt na koniec miesiąca. ' : (unit === 'kbd' ? 'kb/d przeliczone wg liczby dni w danym miesiącu. ' : '')) + 'Kliknij rok poniżej, aby go wyróżnić.';
       }
     }
     return out;
