@@ -73,9 +73,9 @@ GATE = r'''
   @keyframes pfrise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
   @keyframes pfbar{from{width:0}to{width:100%%}}
   @keyframes pfdrift{from{background-position:0 0,0 0}to{background-position:120px 60px,0 0}}
-  #pfgate{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;color:#e6eeff;
+  #pfgate{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding-top:min(14vh,150px);box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#e6eeff;
     background:radial-gradient(900px 520px at 78%% 8%%,rgba(47,123,255,.28),transparent 60%%),radial-gradient(700px 500px at 12%% 92%%,rgba(124,92,255,.18),transparent 60%%),#060c1c}
-  #pfgate:before{content:"";position:absolute;inset:0;background:url(assets/refinery-banner.webp) right top/min(1400px,100%%) auto no-repeat;opacity:.9;pointer-events:none}
+  #pfgate:before{content:"";position:absolute;inset:0;background:url(assets/refinery-banner.webp) center top/max(100%%,1100px) auto no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%%,transparent 92%%);mask-image:linear-gradient(180deg,#000 0,#000 52%%,transparent 92%%);opacity:.95;pointer-events:none}
   #pfgate:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(79,140,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,140,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50%% 50%%,#000,transparent 75%%);pointer-events:none}
   #pfcard{position:relative;z-index:2;width:min(380px,88vw);padding:30px 28px 26px;border-radius:22px;background:rgba(11,21,48,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(79,140,255,.28);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset,0 0 60px rgba(47,123,255,.12);display:flex;flex-direction:column;gap:16px;transition:border-color .4s,box-shadow .4s}
   #pfcard.bad{animation:pfshake .5s}
