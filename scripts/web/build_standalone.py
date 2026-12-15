@@ -27,6 +27,18 @@ MAP = {
     '/_blob/relief000000000000000000000000000a': 'assets/relief.webp',
     '/_blob/0c5d868e1dfc4cc9c4ee5ab0b7a04fd7': 'assets/refinery-banner.webp',
 }
+import hashlib, shutil, glob
+def ver(path):
+    # nazwa z hashem treści: przeglądarka i CDN nie pokażą starej wersji obrazka
+    h = hashlib.md5((root / path).read_bytes()).hexdigest()[:8]
+    new = re.sub(r'\.webp$', '.' + h + '.webp', path)
+    for old in glob.glob(str(root / re.sub(r'\.webp$', '.*.webp', path))):
+        if old != str(root / new): os.remove(old)
+    shutil.copyfile(root / path, root / new)
+    return new
+BANNER = ver('assets/refinery-banner.webp')
+MAP['/_blob/0c5d868e1dfc4cc9c4ee5ab0b7a04fd7'] = BANNER
+MAP['/_blob/relief000000000000000000000000000a'] = ver('assets/relief.webp')
 for k, v in MAP.items():
     tpl = tpl.replace(k, v); script = script.replace(k, v)
 assert '/_blob/' not in tpl + script, 'zostały adresy /_blob/'
@@ -149,5 +161,6 @@ html = f'''<!doctype html>
 </body>
 </html>
 '''
+html = html.replace('assets/refinery-banner.webp', BANNER)
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('OK index.html', len(html), 'bajtów')
