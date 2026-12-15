@@ -24,32 +24,43 @@ land*=(0.9+0.2*nz[...,None])
 x0=W-pw
 ramp=np.clip(np.arange(pw)/(pw*0.34),0,1)**1.5
 land[:,x0:]=land[:,x0:]*(1-ramp)[None,:,None]+f*ramp[None,:,None]
-# dół zdjęcia wtapia się w ciemny brzeg
-bank=np.clip((np.arange(SHORE)-(SHORE-70))/70,0,1)[:,None,None]
-land=land*(1-bank*0.85)+np.array([[[.03,.02,.01]]],'f4')*bank*0.85
-# ---- rzeka: odbicie lustrzane + zmarszczki
+# dół zdjęcia lekko ciemnieje (brzeg), bez twardego pasa
+bank=np.clip((np.arange(SHORE)-(SHORE-44))/44,0,1)[:,None,None]**1.4
+land=land*(1-bank*0.55)+np.array([[[.04,.025,.012]]],'f4')*bank*0.55
+# ---- rzeka: fale z perspektywą + odbicie
 R=H-SHORE
-refl=land[SHORE-R:SHORE][::-1].copy()                       # odbicie
+Y2,X2=np.mgrid[0:R,0:W].astype('f4')
+pp=(Y2+14)/R                                   # 0 przy horyzoncie, 1 na dole
+u=X2/(70+520*pp)
+v=np.log(Y2+10)*15.0
+wave=(0.55*np.sin(v+0.9*np.sin(u*1.1+v*0.35))+0.30*np.sin(v*1.9+u*0.7+2.0)+0.15*np.sin(v*3.4-u*1.6))   # ok. -1..1
+wave+=0.25*np.sin(X2/310.0+Y2/70.0)
+nzw=cv2.GaussianBlur(cv2.resize(rng.rand(R//5+2,W//90+2).astype('f4'),(W,R),interpolation=cv2.INTER_CUBIC),(0,0),sigmaX=26,sigmaY=5)
+nzw=(nzw-nzw.mean())/nzw.std()
+wave=wave*(0.55+0.45*np.clip(nzw+0.6,0,1.6))+0.35*nzw*np.clip(pp*2,0,1)       # przerywane, nieregularne grzbiety
+refl=land[SHORE-R:SHORE][::-1].copy()
+shift=(wave*(3+9*pp)).astype(int)
+refl=refl[np.arange(R)[:,None],(np.arange(W)[None,:]+shift)%W]
+refl=cv2.GaussianBlur(refl,(0,0),sigmaX=2.2,sigmaY=4.0)
+streak=cv2.blur(np.where(refl>0.5,refl,0).astype('f4'),(3,71))
 yy=np.arange(R)[:,None]
-shift=(np.sin(yy/5.5)*3+np.sin(yy/23.0)*5*(1+yy/R)).astype(int)
-cols=(np.arange(W)[None,:]+shift)%W
-refl=refl[np.arange(R)[:,None],cols]
-refl=cv2.GaussianBlur(refl,(0,0),sigmaX=2.0,sigmaY=5.0)
-streak=cv2.blur(np.where(refl>0.5,refl,0).astype('f4'),(3,71))   # długie pionowe smugi świateł
-fade=np.exp(-yy/R*1.5)[...,None]
+fade=np.exp(-yy/R*1.35)[...,None]
 wt=np.linspace(0,1,R)[:,None,None]
-wbase=np.array([[[.16,.07,.02]]],'f4')*(1-wt)+np.array([[[.07,.025,.01]]],'f4')*wt   # BGR: ciemny granat
-rip=(0.85+0.15*np.sin(yy/38.0+np.arange(W)[None,:]/190.0))[...,None]
-water=wbase+refl*0.9*fade*rip+streak*0.7*fade
-# poziome błyski
-gl=np.zeros((R,W),'f4'); rr=np.random.RandomState(9)
-for _ in range(450):
-    gl[rr.randint(0,int(R*.8)),rr.randint(0,W-100):][:rr.randint(25,110)]=0
-    yy0=rr.randint(0,int(R*.8)); xx0=rr.randint(0,W-120); gl[yy0,xx0:xx0+rr.randint(25,110)]=rr.rand()*0.5
-gl=cv2.GaussianBlur(gl,(0,0),1.5)*np.exp(-np.arange(R)/R*2.0)[:,None]
-water+=gl[...,None]*np.array([[[1.0,.75,.45]]],'f4')
-edge=np.clip(1-yy/8,0,1)[...,None]*np.array([[[.9,.5,.2]]],'f4')*0.35
-water+=edge
+wbase0=np.array([[[.15,.065,.024]]],'f4')*(1-wt)+np.array([[[.07,.026,.01]]],'f4')*wt
+top=land[SHORE-1:SHORE]                       # kolor nieba na horyzoncie, per kolumna
+t1=np.clip(np.arange(R)/90.0,0,1)[:,None,None]
+wbase=top*(1-t1)*0.95+wbase0*t1
+water=wbase+refl*0.85*fade+streak*0.65*fade
+light=np.clip((wave+1)/2,0,1)[...,None]
+water*= (0.78+0.55*light)                      # jasne i ciemne grzbiety fal
+crest=np.clip(wave-0.35,0,1)[...,None]**1.6
+glow_x=np.exp(-((X2/W-0.74)/0.30)**2)[...,None]*0.8+0.25   # więcej odblasku pod rafinerią
+water+=crest*np.array([[[1.0,.62,.30]]],'f4')*0.55*glow_x*(0.5+0.5*np.exp(-Y2/R*2.0))[...,None]
+# mgła na styku brzeg/woda - miękkie przejście
+mist=np.exp(-Y2/30.0)[...,None]*np.array([[[.30,.15,.06]]],'f4')*0.6*glow_x
+water+=mist
+mistland=np.exp(-((np.arange(SHORE)[::-1])/46.0))[:,None,None]*np.array([[[.30,.15,.06]]],'f4')*0.5*(np.exp(-((np.arange(W)/W-0.74)/0.30)**2)[None,:,None]*0.8+0.2)
+land=land+mistland
 canvas=np.vstack([land,water])
 # winieta + ziarno
 Y,X=np.mgrid[0:H,0:W].astype('f4')
