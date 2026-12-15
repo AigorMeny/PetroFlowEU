@@ -21,7 +21,7 @@ input::placeholder{color:#8fa3c4}
 </style>
 </helmet>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pfbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient></defs></svg>
-<div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%);color:#e6eeff;font-family:'Inter',system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased">
+<div style="width:100%;max-width:2400px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%);color:#e6eeff;font-family:'Inter',system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased">
 
   <!-- SIDEBAR -->
   <aside style="flex:0 0 232px;box-sizing:border-box;padding:28px 18px;display:flex;flex-direction:column;gap:28px;background:rgba(10,18,38,0.85);border-right:1px solid #16264a">
@@ -793,7 +793,7 @@ class Component extends DCLogic {
       newsNote: '', newsChips: [], newsItems: [], bellDot: false, bellOpen: false, bellTitle: '', bellText: '', bellChecked: '', bellUrl: 'https://www.iea.org/data-and-statistics/data-product/monthly-oil-statistics', bellToggle: () => {},
       zoomIn: () => this.setState({ zoom: Math.min(3.3, ((this.state && this.state.zoom) || 1) * 1.8) }),
       zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
-      dImp: 140, dExp: 140, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1000px', flMax: '1060px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
+      dImp: 140, dExp: 140, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1400px', flMax: '1500px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
       fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
       descTitle: '', descText: '', descNote: '', viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
       hasStocks: false, noStocks: false, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
@@ -1097,8 +1097,8 @@ class Component extends DCLogic {
     out.togMap = () => this.setState({ exp: ex === 'map' ? null : 'map' });
     out.togWf = () => this.setState({ exp: ex === 'wf' ? null : 'wf' });
     out.togFl = () => this.setState({ exp: ex === 'fl' ? null : 'fl' });
-    out.mapMax = ex === 'map' ? 'min(1500px, calc((100vh - 200px) * 1.44))' : '1000px';
-    out.flMax = ex === 'fl' ? 'min(1500px, calc((100vh - 250px) * 1.36))' : '1060px';
+    out.mapMax = ex === 'map' ? 'min(1500px, calc((100vh - 200px) * 1.44))' : '1400px';
+    out.flMax = ex === 'fl' ? 'min(1500px, calc((100vh - 250px) * 1.36))' : '1500px';
     out.zoomIn = () => this.setState({ zoom: Math.min(3.3, (this.state && this.state.zoom || 1) * 1.8) });
     out.zoomOut = () => this.setState({ zoom: Math.max(1, (this.state && this.state.zoom || 1) / 1.8) });
     out.mapTitle = 'Konsumpcja — ' + prod.n.toLowerCase() + ' w Europie (' + st.year + ', ' + ul + ')';
