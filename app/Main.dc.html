@@ -15,6 +15,11 @@ body{margin:0;background:#070d1c}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 input::placeholder{color:#8fa3c4}
+@keyframes pfgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pffade{from{opacity:0}to{opacity:1}}
+.pfwb{transform-box:fill-box;transform-origin:50% 100%;animation:pfgrow .8s cubic-bezier(.2,.8,.2,1) both}
+.pfwl{animation:pffade .6s ease .5s both}
+@media (prefers-reduced-motion:reduce){.pfwb,.pfwl{animation:none}}
 @keyframes pfflow{to{stroke-dashoffset:-12.2}}
 .pfdash{stroke-dasharray:1.2 11;animation:pfflow 0.9s linear infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.pfp{display:none}}
@@ -96,7 +101,7 @@ input::placeholder{color:#8fa3c4}
       </sc-for>
     </div>
 
-    <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-radius:14px;border:1px solid #1c3166;background:linear-gradient(135deg,rgba(14,26,58,.96),rgba(10,20,44,.96));backdrop-filter:blur(6px)">
+    <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-radius:14px;border:1px solid #1c3166;background:linear-gradient(135deg,rgba(14,26,58,.6),rgba(10,20,44,.55));backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5aa8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
       <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
         <div style="font-size:14px;font-weight:800;color:#ffffff">{{ descTitle }}</div>
@@ -124,7 +129,7 @@ input::placeholder{color:#8fa3c4}
     <!-- KPI row -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
       <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
-        <div style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:14px">
+        <div style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:14px">
           <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 48px;background:{{ k.bg }}">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ k.fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.icon }}"/></svg>
           </div>
@@ -144,7 +149,7 @@ input::placeholder{color:#8fa3c4}
     <!-- map + waterfall -->
     <div style="display:flex;flex-wrap:wrap;gap:16px">
 
-      <section style="flex:1.15 1 420px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xMap }}">
+      <section style="flex:1.15 1 420px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xMap }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">{{ mapTitle }}</h2><button type="button" aria-label="{{ xMapTxt }}" title="{{ xMapTxt }}" onClick="{{ togMap }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xMapTxt }}</button></div>
         <div style="display:flex;flex-direction:column;gap:12px;align-items:stretch">
           <div style="position:relative;width:100%;min-width:0;max-width:{{ mapMax }};margin:0 auto">
@@ -178,7 +183,7 @@ input::placeholder{color:#8fa3c4}
         </div>
       </section>
 
-      <section style="flex:1 1 420px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xWf }}">
+      <section style="flex:1 1 420px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;{{ xWf }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <h2 style="margin:0;font-size:17px;font-weight:700">{{ wfTitle }}</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" aria-label="{{ xWfTxt }}" title="{{ xWfTxt }}" onClick="{{ togWf }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xWfTxt }}</button>
@@ -192,18 +197,32 @@ input::placeholder{color:#8fa3c4}
         </sc-if>
         <sc-if value="{{ hasWf }}" hint-placeholder-val="{{ true }}">
           <svg viewBox="0 0 700 306" width="100%" role="img" aria-label="{{ wfAria }}" style="display:block;height:auto;max-height:calc(100vh - 230px)">
+            <defs>
+              <filter id="pfwglow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+              <linearGradient id="pfwarea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d86f0" stop-opacity=".16"/><stop offset="1" stop-color="#3d86f0" stop-opacity="0"/></linearGradient>
+              <sc-for list="{{ wfDefs }}" as="d" hint-placeholder-count="4">
+                <linearGradient id="{{ d.id }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ d.g1 }}"/><stop offset="1" stop-color="{{ d.g2 }}"/></linearGradient>
+              </sc-for>
+            </defs>
             <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="5">
-              <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#1c2b4d" stroke-width="1"/>
-              <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="16" text-anchor="end">{{ t.label }}</text>
+              <line x1="56" x2="690" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#223767" stroke-width="1" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8"/>
+              <text x="48" y="{{ t.ty }}" fill="#8fa3c4" font-size="15" text-anchor="end">{{ t.label }}</text>
             </sc-for>
+            <line x1="56" x2="690" y1="{{ wfBase }}" y2="{{ wfBase }}" stroke="#34508f" stroke-width="1.5"/>
             <sc-for list="{{ conns }}" as="c" hint-placeholder-count="3">
-              <line x1="{{ c.x1 }}" x2="{{ c.x2 }}" y1="{{ c.y }}" y2="{{ c.y }}" stroke="#6b7fa6" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="{{ c.x1 }}" x2="{{ c.x2 }}" y1="{{ c.y }}" y2="{{ c.y }}" stroke="#7f9bd0" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round" class="pfwl"/>
             </sc-for>
             <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
-              <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="5" fill="{{ b.color }}"/><rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="5" fill="url(#pfbar)" style="pointer-events:none"/>
-              <text x="{{ b.cx }}" y="{{ b.ly }}" fill="#e6eeff" font-size="19" font-weight="700" text-anchor="middle">{{ b.lbl }}</text>
-              <text x="{{ b.cx }}" y="274" fill="#a9b9d6" font-size="16" font-weight="600" text-anchor="middle">{{ b.c1 }}</text>
-              <text x="{{ b.cx }}" y="293" fill="#a9b9d6" font-size="16" font-weight="600" text-anchor="middle">{{ b.c2 }}</text>
+              <g>
+                <title>{{ b.tip }}</title>
+                <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="7" fill="{{ b.color }}" filter="url(#pfwglow)" fill-opacity="{{ b.glow }}" class="pfwb" style="animation-delay:{{ b.delay }}"/>
+                <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="7" fill="url(#{{ b.gid }})" stroke="{{ b.edge }}" stroke-width="1" class="pfwb" style="animation-delay:{{ b.delay }}"/>
+                <rect x="{{ b.sx }}" y="{{ b.y }}" width="{{ b.sw }}" height="{{ b.h }}" rx="3" fill="#fff" fill-opacity=".14" class="pfwb" style="animation-delay:{{ b.delay }};pointer-events:none"/>
+                <rect x="{{ b.px }}" y="{{ b.py }}" width="{{ b.pw }}" height="22" rx="11" fill="{{ b.pbg }}" stroke="{{ b.pstroke }}" stroke-width="1" class="pfwl"/>
+                <text x="{{ b.cx }}" y="{{ b.ly }}" fill="{{ b.lcol }}" font-size="15" font-weight="800" text-anchor="middle" class="pfwl">{{ b.lbl }}</text>
+                <text x="{{ b.cx }}" y="276" fill="#c4d2ea" font-size="14" font-weight="600" text-anchor="middle">{{ b.c1 }}</text>
+                <text x="{{ b.cx }}" y="294" fill="#c4d2ea" font-size="14" font-weight="600" text-anchor="middle">{{ b.c2 }}</text>
+              </g>
             </sc-for>
           </svg>
         </sc-if>
@@ -214,7 +233,7 @@ input::placeholder{color:#8fa3c4}
     <!-- flows + donuts -->
     <div style="display:flex;flex-wrap:wrap;gap:16px">
 
-      <section style="flex:1 1 560px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xFl }}">
+      <section style="flex:1 1 560px;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xFl }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">{{ flowTitle }}</h2><button type="button" aria-label="{{ xFlTxt }}" title="{{ xFlTxt }}" onClick="{{ togFl }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xFlTxt }}</button></div>
         <sc-if value="{{ noTrade }}" hint-placeholder-val="{{ false }}">
           <div style="padding:24px 10px;color:#a9b9d6;font-size:14px;line-height:1.6">IEA MODS publikuje dane handlowe tylko dla krajów OECD (w Europie: 27 krajów). Dla tego kraju pokazujemy wyłącznie konsumpcję.</div>
@@ -280,7 +299,7 @@ input::placeholder{color:#8fa3c4}
       </section>
 
       <div style="flex:0 1 320px;min-width:260px;display:flex;flex-direction:column;gap:16px">
-      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xImp }}">
+      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xImp }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy importowi</h2><button type="button" aria-label="{{ xImpTxt }}" title="{{ xImpTxt }}" onClick="{{ togImp }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xImpTxt }}</button></div>
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
           <div style="position:relative;width:{{ dImp }}px;height:{{ dImp }}px;flex:0 0 {{ dImp }}px">
@@ -323,7 +342,7 @@ input::placeholder{color:#8fa3c4}
         </div>
       </section>
 
-      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xExp }}">
+      <section style="flex:0 0 auto;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xExp }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="margin:0;font-size:17px;font-weight:700">Główni partnerzy eksportowi</h2><button type="button" aria-label="{{ xExpTxt }}" title="{{ xExpTxt }}" onClick="{{ togExp }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xExpTxt }}</button></div>
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
           <div style="position:relative;width:{{ dExp }}px;height:{{ dExp }}px;flex:0 0 {{ dExp }}px">
@@ -371,7 +390,7 @@ input::placeholder{color:#8fa3c4}
 
     </div>
 
-    <section aria-label="Opis jednostek" style="box-sizing:border-box;background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+    <section aria-label="Opis jednostek" style="box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 style="margin:0;font-size:17px;font-weight:700">Opis jednostek</h2>
         <span style="padding:3px 10px;border-radius:999px;background:#10306e;color:#ffffff;font-size:12px;font-weight:700">Wybrana: {{ ul }}</span>
@@ -421,7 +440,7 @@ input::placeholder{color:#8fa3c4}
           </button>
         </sc-for>
       </div>
-      <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-size:17px;font-weight:700">Bilans produktów ({{ ul }}) — kliknij kartę, aby otworzyć przegląd produktu</h3>
         <div style="overflow-x:auto">
           <div style="min-width:760px;display:flex;flex-direction:column">
@@ -449,7 +468,7 @@ input::placeholder{color:#8fa3c4}
           <button type="button" onClick="{{ s.pick }}" style="height:38px;padding:0 16px;border-radius:999px;border:1px solid #1c3166;font-size:13px;{{ s.style }}">{{ s.label }}</button>
         </sc-for>
       </div>
-      <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;gap:4px">
+      <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;gap:4px">
         <div style="overflow-x:auto">
           <div style="min-width:760px;display:flex;flex-direction:column">
             <div style="display:grid;grid-template-columns:36px minmax(170px,2fr) repeat(5,minmax(80px,1fr));gap:8px;padding:10px 12px;font-size:12px;font-weight:700;color:#a9b9d6;border-bottom:1px solid #1c2b4d">
@@ -481,7 +500,7 @@ input::placeholder{color:#8fa3c4}
       </sc-if>
       <sc-if value="{{ hasTrade }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:16px">
-          <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
             <h3 style="margin:0;font-size:17px;font-weight:700;color:#5eead4">Import — kraje pochodzenia ({{ ul }})</h3>
             <div style="overflow-x:auto">
               <div style="min-width:700px;display:flex;flex-direction:column;gap:4px">
@@ -498,7 +517,7 @@ input::placeholder{color:#8fa3c4}
               </div>
             </div>
           </section>
-          <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
             <h3 style="margin:0;font-size:17px;font-weight:700;color:#ffc978">Eksport — kraje przeznaczenia ({{ ul }})</h3>
             <div style="overflow-x:auto">
               <div style="min-width:700px;display:flex;flex-direction:column;gap:4px">
@@ -532,13 +551,13 @@ input::placeholder{color:#8fa3c4}
         <div style="display:flex;flex-direction:column;gap:20px">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
             <sc-for list="{{ stockKpis }}" as="k" hint-placeholder-count="3">
-              <div style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px">
+              <div style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px">
                 <span style="font-size:13px;color:#a9b9d6;font-weight:600">{{ k.label }}</span>
                 <span style="font-size:26px;font-weight:800">{{ k.val }}</span>
               </div>
             </sc-for>
           </div>
-          <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;{{ xStk }}">
+          <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;{{ xStk }}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0;font-size:17px;font-weight:700">Zapasy na koniec roku (Mt)</h3><button type="button" aria-label="{{ xStkTxt }}" title="{{ xStkTxt }}" onClick="{{ togStk }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xStkTxt }}</button></div>
             <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ stockAria }}" style="display:block;height:auto;max-height:calc(100vh - 200px)">
               <sc-for list="{{ stockTicks }}" as="t" hint-placeholder-count="5">
@@ -552,7 +571,7 @@ input::placeholder{color:#8fa3c4}
               </sc-for>
             </svg>
           </section>
-          <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;{{ xChg }}">
+          <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;{{ xChg }}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0;font-size:17px;font-weight:700">Zmiana zapasów w roku (Mt; „+” wzrost, „−” spadek)</h3><button type="button" aria-label="{{ xChgTxt }}" title="{{ xChgTxt }}" onClick="{{ togChg }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xChgTxt }}</button></div>
             <svg viewBox="0 0 700 190" width="100%" role="img" aria-label="{{ chgAria }}" style="display:block;height:auto;max-height:calc(100vh - 200px)">
               <sc-for list="{{ chgTicks }}" as="t" hint-placeholder-count="5">
@@ -576,7 +595,7 @@ input::placeholder{color:#8fa3c4}
     <sc-if value="{{ vOil }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-direction:column;gap:18px">
       <h2 style="margin:0;font-size:22px;font-weight:800">Ropa naftowa — dane IEA MODS</h2>
-      <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px">
+      <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px">
         <h3 style="margin:0;font-size:18px;font-weight:800">{{ crTitle }}</h3>
         <sc-if value="{{ crNo }}" hint-placeholder-val="{{ false }}">
           <div style="color:#c4d2ea;font-size:14px;line-height:1.6">{{ crMsg }}</div>
@@ -642,7 +661,7 @@ input::placeholder{color:#8fa3c4}
         <div style="font-size:12px;color:#8a99b8">Źródło: IEA MODS (import/eksport ropy wg kierunków, zapasy ropy łącznie: przemysłowe i rządowe). Przeliczenie: 1 t ropy ≈ 7,33 bbl. Dostępne dla 27 krajów OECD.</div>
         </sc-if>
       </section>
-      <section style="flex:1 1 100%;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xFl }}">
+      <section style="flex:1 1 100%;min-width:0;box-sizing:border-box;background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;{{ xFl }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">{{ flowTitle }}</h2><button type="button" aria-label="{{ xFlTxt }}" title="{{ xFlTxt }}" onClick="{{ togFl }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a3d6b;background:#0b1530;color:#e6eeff;font-size:13px;font-weight:700;white-space:nowrap">{{ xFlTxt }}</button></div>
         <sc-if value="{{ noTrade }}" hint-placeholder-val="{{ false }}">
           <div style="padding:24px 10px;color:#a9b9d6;font-size:14px;line-height:1.6">IEA MODS publikuje dane handlowe tylko dla krajów OECD (w Europie: 27 krajów). Dla tego kraju pokazujemy wyłącznie konsumpcję.</div>
@@ -713,7 +732,7 @@ input::placeholder{color:#8fa3c4}
     <sc-if value="{{ vReports }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-direction:column;gap:20px">
       <h2 style="margin:0;font-size:22px;font-weight:800">{{ viewHead }}</h2>
-      <section style="background:linear-gradient(160deg,#122046 0%,#0d1730 55%,#0a1328 100%);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <section style="background:linear-gradient(160deg,rgba(18,32,70,.66) 0%,rgba(13,23,48,.6) 55%,rgba(10,19,40,.66) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #1f3260;box-shadow:inset 0 1px 0 rgba(120,170,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-size:17px;font-weight:700">Bilans roczny ({{ ul }})</h3>
         <div style="overflow-x:auto">
           <div style="min-width:700px;display:flex;flex-direction:column">
@@ -793,7 +812,7 @@ class Component extends DCLogic {
       newsNote: '', newsChips: [], newsItems: [], bellDot: false, bellOpen: false, bellTitle: '', bellText: '', bellChecked: '', bellUrl: 'https://www.iea.org/data-and-statistics/data-product/monthly-oil-statistics', bellToggle: () => {},
       zoomIn: () => this.setState({ zoom: Math.min(3.3, ((this.state && this.state.zoom) || 1) * 1.8) }),
       zoomOut: () => this.setState({ zoom: Math.max(1, ((this.state && this.state.zoom) || 1) / 1.8) }),
-      dImp: 140, dExp: 140, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1400px', flMax: '1500px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
+      dImp: 140, dExp: 140, xImp: '', xExp: '', xStk: '', xChg: '', xImpTxt: '', xExpTxt: '', xStkTxt: '', xChgTxt: '', togImp: () => {}, togExp: () => {}, togStk: () => {}, togChg: () => {}, xMap: '', xWf: '', xFl: '', xMapTxt: '', xWfTxt: '', xFlTxt: '', togMap: () => {}, togWf: () => {}, togFl: () => {}, mapMax: '1400px', flMax: '820px', hasTip: false, mapVB: '0 0 1000 692', mapShapes: [], tipStyle: 'display:none;', tipName: '', tipVal: '', tipDelta: '', tipDc: '#5eead4', tipNote: '',
       fmVB: '0 0 480 350', fmShapes: [], fmArrows: [], fmLabels: [], fmAria: '',
       descTitle: '', descText: '', descNote: '', viewHead: '', ul: '', prodCards: [], prodRows: [], cRows: [], sortBtns: [], yearHead: [], impMatrix: [], expMatrix: [],
       hasStocks: false, noStocks: false, stockKpis: [], stockBars: [], stockTicks: [], chgBars: [], chgTicks: [], stockAria: '', chgAria: '', repRows: [],
@@ -801,7 +820,7 @@ class Component extends DCLogic {
       title: '', subtitle: '', year: String(st.year), ctry: st.ctry,
       yearOpts: [], ctryOpts: [], tabs: [], kpis: [], tiles: [], legend: [],
       mapTitle: '', wfTitle: '', wfAria: '', wfNote: '', ticks: [], conns: [], bars: [],
-      hasWf: false, noCons: false, hasTrade: false, noTrade: false,
+      wfDefs: [], wfBase: '250', hasWf: false, noCons: false, hasTrade: false, noTrade: false,
       unitRows: [], ul: st.unit === 'mt' ? 'Mt' : 'kb/d',
       flowTitle: 'Przepływy handlowe', imports: [], exports: [], nodeCode: '', nodeVal: '', nodeLbl: 'konsumpcja',
       impSegs: [], expSegs: [], impTotal: '—', expTotal: '—',
@@ -1098,7 +1117,7 @@ class Component extends DCLogic {
     out.togWf = () => this.setState({ exp: ex === 'wf' ? null : 'wf' });
     out.togFl = () => this.setState({ exp: ex === 'fl' ? null : 'fl' });
     out.mapMax = ex === 'map' ? 'min(1500px, calc((100vh - 200px) * 1.44))' : '1400px';
-    out.flMax = ex === 'fl' ? 'min(1500px, calc((100vh - 250px) * 1.36))' : '1500px';
+    out.flMax = ex === 'fl' ? 'min(1500px, calc((100vh - 250px) * 1.36))' : 'min(820px, calc((100vh - 300px) * 1.36))';
     out.zoomIn = () => this.setState({ zoom: Math.min(3.3, (this.state && this.state.zoom || 1) * 1.8) });
     out.zoomOut = () => this.setState({ zoom: Math.max(1, (this.state && this.state.zoom || 1) / 1.8) });
     out.mapTitle = 'Konsumpcja — ' + prod.n.toLowerCase() + ' w Europie (' + st.year + ', ' + ul + ')';
@@ -1166,17 +1185,23 @@ class Component extends DCLogic {
       for (let t = tmin; t <= tmax + step / 1000; t += step) {
         out.ticks.push({ y: Y(t).toFixed(1), ty: (Y(t) + 4).toFixed(1), label: nf(Math.round(t / step) * step, Math.min(dec, 3)) });
       }
-      const n = steps.length; const slot = 634 / n; const bw = Math.min(84, slot * 0.6);
+      const n = steps.length; const slot = 634 / n; const bw = Math.min(88, slot * 0.64);
+      const mix = (hx, t, to) => { const c = (v) => parseInt(hx.slice(v, v + 2), 16); const m = (v) => Math.round(c(v) + (to - c(v)) * t).toString(16).padStart(2, '0'); return '#' + m(1) + m(3) + m(5); };
+      out.wfDefs = []; out.wfBase = Y(0).toFixed(1);
       out.bars = steps.map((s, i) => {
         const ya = Y(conv(s.a)); const yb = Y(conv(s.b));
-        const top = Math.min(ya, yb); const h = Math.max(Math.abs(ya - yb), 3);
+        const top = Math.min(ya, yb); const h = Math.max(Math.abs(ya - yb), 7);
         const cx = 56 + slot * (i + 0.5);
-        return { x: (cx - bw / 2).toFixed(1), y: top.toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ly: (top - 7).toFixed(1), color: s.color, lbl: s.lbl, c1: s.c1, c2: s.c2 };
+        const tot = s.a === 0; const gid = 'pfwg' + i; const neg = s.lbl.charAt(0) === '−' || s.lbl.charAt(0) === '-';
+        out.wfDefs.push({ id: gid, g1: mix(s.color, 0.28, 255), g2: mix(s.color, 0.32, 0) });
+        const lw = s.lbl.length * 8.6 + 16; const ly = top - 10;
+        const ww = tot ? bw : bw * 0.86;
+        return { x: (cx - ww / 2).toFixed(1), y: top.toFixed(1), w: ww.toFixed(1), h: h.toFixed(1), sx: (cx - ww / 2 + 5).toFixed(1), sw: Math.max(3, ww * 0.12).toFixed(1), cx: cx.toFixed(1), ly: (ly - 2.5).toFixed(1), py: (ly - 16).toFixed(1), px: (cx - lw / 2).toFixed(1), pw: lw.toFixed(1), color: s.color, gid: gid, edge: mix(s.color, 0.45, 255), glow: tot ? '.55' : '.4', delay: (i * 0.07).toFixed(2) + 's', lbl: s.lbl, lcol: tot ? '#ffffff' : (neg ? '#ffd29a' : '#9af3e4'), pbg: tot ? 'rgba(61,134,240,.28)' : (neg ? 'rgba(255,180,84,.16)' : 'rgba(45,212,191,.14)'), pstroke: tot ? 'rgba(120,170,255,.55)' : (neg ? 'rgba(255,180,84,.45)' : 'rgba(45,212,191,.4)'), c1: s.c1, c2: s.c2, tip: s.c1 + ' ' + s.c2 + ': ' + s.lbl + ' ' + ul };
       });
       out.conns = [];
       for (let i = 0; i < n - 1; i += 1) {
         const lvl = Y(conv(steps[i].b));
-        out.conns.push({ x1: (56 + slot * (i + 0.5) + bw / 2).toFixed(1), x2: (56 + slot * (i + 1.5) - bw / 2).toFixed(1), y: lvl.toFixed(1) });
+        out.conns.push({ x1: (56 + slot * (i + 0.5) + bw / 2 * (i === 0 ? 1 : 0.86)).toFixed(1), x2: (56 + slot * (i + 1.5) - bw / 2 * (i === n - 2 ? 1 : 0.86)).toFixed(1), y: lvl.toFixed(1) });
       }
       out.hasWf = true;
       out.wfAria = 'Wykres wodospadowy (' + ul + '): ' + steps.map((s) => s.c1 + ' ' + s.lbl).join(', ');
