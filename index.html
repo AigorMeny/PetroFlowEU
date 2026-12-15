@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rynek produktów naftowych</title>
+<title>Petro Flow Europa</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0b1530">
-<meta property="og:title" content="PetroFlow - rynek produktów naftowych">
+<meta property="og:title" content="Petro Flow Europa">
 <meta property="og:image" content="assets/icon-512.png">
-<meta name="description" content="PetroFlowEU: rynek produktów naftowych w Europie (IEA MODS) - konsumpcja, bilans, przepływy handlowe.">
+<meta name="description" content="Petro Flow Europa: rynek produktów naftowych w Europie (IEA MODS) - konsumpcja, bilans, przepływy handlowe.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@ input::placeholder{color:#8fa3c4}
 </head>
 <body>
 <div id="app"></div>
-<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 11.12 12:27</div>
+<div style="position:fixed;left:8px;bottom:4px;z-index:5;font:11px system-ui,sans-serif;color:#5d6f93;pointer-events:none">wersja 15.12 10:26</div>
 <script id="tpl" type="text/html">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pfbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient></defs></svg>
 <div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;min-height:1200px;display:flex;flex-wrap:wrap;background:radial-gradient(900px 420px at 78% -80px, rgba(47,123,255,0.28), rgba(7,13,28,0) 70%), #070d1c;color:#e6eeff;font-family:'Inter',system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased">
@@ -55,8 +55,8 @@ input::placeholder{color:#8fa3c4}
         <div style="width:26px;height:26px;border-radius:50%;background:#0a1226"></div>
       </div>
       <div style="display:flex;flex-direction:column;line-height:1.15">
-        <span style="font-size:19px;font-weight:800;letter-spacing:0.02em">PetroFlow</span>
-        <span style="font-size:12px;color:#8fa3c4;font-weight:600">Europa · dane IEA MODS</span>
+        <span style="font-size:17px;font-weight:800;letter-spacing:0.01em;white-space:nowrap">Petro Flow Europa</span>
+        <span style="font-size:12px;color:#8fa3c4;font-weight:600;white-space:nowrap">Dane IEA MODS</span>
       </div>
     </div>
     <nav aria-label="Główna nawigacja" style="display:flex;flex-direction:column;gap:6px">
@@ -1079,7 +1079,7 @@ class Component extends DCLogic {
     const impS = hasTrade ? ((D.imp[prod.k] && D.imp[prod.k][st.ctry]) || zeros) : null;
     const expS = hasTrade ? ((D.exp[prod.k] && D.exp[prod.k][st.ctry]) || zeros) : null;
 
-    out.title = cname + ' — rynek produktów naftowych';
+    out.title = cname + ' — Petro Flow Europa';
     out.subtitle = 'Konsumpcja, handel i bilans na tle Europy · ' + prod.n + ' · rok ' + st.year;
     out.yearOpts = D.years.map((y) => ({ v: String(y), t: String(y) }));
     out.ctryOpts = Object.keys(D.ctry).map((c) => ({ v: c, t: D.ctry[c].n })).sort((a, b) => a.t.localeCompare(b.t, 'pl'));
@@ -1621,7 +1621,7 @@ class Component extends DCLogic {
   @media (prefers-reduced-motion:reduce){#pfgate *,.pf-in *{animation:none !important}}`;
   document.head.appendChild(css);
   var box=document.createElement('div'); box.id='pfgate';
-  box.innerHTML='<form id="pfcard"><div style="display:flex;align-items:center;gap:16px"><div class="pflogo"><i></i><b></b></div><div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:26px;font-weight:800;letter-spacing:.02em">PetroFlow</span><span style="font-size:12.5px;color:#a9b9d6;margin-top:3px">Europa · dane IEA MODS</span></div></div><div id="pfmsg" style="font-size:13.5px;color:#a9b9d6;line-height:1.5">Raport chroniony hasłem. Podaj hasło, aby wejść.</div><input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" aria-label="Hasło"><button id="pfgo">Wejdź</button><div id="pfbar"><i></i></div><div id="pwe" style="font-size:13px;color:#ff8a8a;min-height:16px"></div></form>';
+  box.innerHTML='<form id="pfcard"><div style="display:flex;align-items:center;gap:16px"><div class="pflogo"><i></i><b></b></div><div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:23px;font-weight:800;letter-spacing:.01em;white-space:nowrap">Petro Flow Europa</span><span style="font-size:12.5px;color:#a9b9d6;margin-top:3px">Rynek produktów naftowych · IEA MODS</span></div></div><div id="pfmsg" style="font-size:13.5px;color:#a9b9d6;line-height:1.5">Raport chroniony hasłem. Podaj hasło, aby wejść.</div><input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" aria-label="Hasło"><button id="pfgo">Wejdź</button><div id="pfbar"><i></i></div><div id="pwe" style="font-size:13px;color:#ff8a8a;min-height:16px"></div></form>';
   document.body.appendChild(box);
   function b64(t){var s=atob(t.trim()),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
   async function dec(url,pw){

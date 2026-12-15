@@ -26,9 +26,11 @@ sky+=wave[...,None]*np.array([90,170,255.])*1.1
 # horizon glow
 g=np.exp(-((yy-H*.60)/(H*.20))**2)[...,None]*np.array([40,110,230.])*.55
 sky+=g
+sky+=np.exp(-((yy-H*.58)/(H*.12))**2)[...,None]*np.exp(-((xx-W*.52)/(W*.30))**2)[...,None]*np.array([70,40,10.])*.55
 base=Image.fromarray(np.clip(sky,0,255).astype('u1')).convert('RGB')
 # silhouette layers
 gy=int(H*.62)
+BEAC=[]
 def layer(seed,hs,ws,gyo,dens,lightp,spacing):
     random.seed(seed)
     sil=Image.new('L',(W,H),0); d=ImageDraw.Draw(sil)
@@ -36,7 +38,9 @@ def layer(seed,hs,ws,gyo,dens,lightp,spacing):
     rim=Image.new('L',(W,H),0); rd=ImageDraw.Draw(rim)
     g=gy+gyo
     def lamp(px,py,r=2,col=(190,225,255)):
-        if random.random()<lightp: ld.ellipse([px-r,py-r,px+r,py+r],fill=col)
+        if random.random()<lightp:
+            ld.ellipse([px-r,py-r,px+r,py+r],fill=col)
+            if r>=5 and random.random()<.35: BEAC.append((px,py))
     x0=20
     while x0<W:
         kind=random.choices(['column','stack','lattice','vessel','flare'],[5,3,3,3,1])[0]
@@ -56,11 +60,11 @@ def layer(seed,hs,ws,gyo,dens,lightp,spacing):
             for i in range(0,hh,int(30*ws)+10): d.line([x0-w-8,g-i,x0-w,g-i],fill=255,width=3)
             lamp(x0,g-hh-3,3)
         elif kind=='flare':
-            d.rectangle([x0-3,top-60,x0+3,g],fill=255); ld.ellipse([x0-9,top-80,x0+9,top-52],fill=(150,215,255)); lamp(x0,top-66,6,(255,255,255))
+            d.rectangle([x0-3,top-60,x0+3,g],fill=255); ld.ellipse([x0-5,top-78,x0+5,top-58],fill=(255,150,50)); ld.ellipse([x0-2,top-72,x0+2,top-62],fill=(255,235,170)); lamp(x0,top-66,6,(255,255,255))
         else:
             for xx_ in (x0-w//2,x0+w//2): d.line([xx_,top,xx_,g],fill=255,width=4)
             for yy_ in range(top,g,26): d.line([x0-w//2,yy_,x0+w//2,yy_+26],fill=255,width=2); d.line([x0+w//2,yy_,x0-w//2,yy_+26],fill=255,width=2)
-        for _ in range(int(h*dens/60)): lamp(x0+random.randint(-w//2,w//2),random.randint(top,g-10),random.choice([1,2,2,3]),random.choice([(170,215,255),(255,255,255),(110,190,255)]))
+        for _ in range(int(h*dens/115)): lamp(x0+random.randint(-w//2,w//2),random.randint(top,g-10),random.choice([1,2,2,3]),random.choice([(170,215,255),(255,255,255),(110,190,255),(255,196,120),(255,170,90)]))
         x0+=int(random.randint(spacing//2,spacing)*ws**.5)
     for _ in range(int(40*hs)):  # pipe racks with supports
         py=g-random.randint(40,200); px=random.randint(0,W-500); L=random.randint(250,800)
@@ -73,7 +77,7 @@ def layer(seed,hs,ws,gyo,dens,lightp,spacing):
     return sil.filter(ImageFilter.GaussianBlur(1.0)),lt,rim.filter(ImageFilter.GaussianBlur(2))
 b=np.asarray(base,dtype='f4')
 out=b.copy(); Ltot=np.zeros((H,W,3),'f4')
-for seed,hs,ws,gyo,dens,lp,sp,col,blur in [(11,.8,.8,-70,.7,.5,60,(14,38,96),2.5),(23,1.0,1.0,0,1.0,.55,95,(4,9,24),0)]:
+for seed,hs,ws,gyo,dens,lp,sp,col,blur in [(5,.55,.6,-110,.4,.35,40,(26,62,138),4.5),(11,.8,.8,-70,.7,.5,60,(14,38,96),2.5),(23,1.0,1.0,0,1.0,.55,95,(4,9,24),0)]:
     sil,lt,rim=layer(seed,hs,ws,gyo,dens,lp,sp)
     if blur: sil=sil.filter(ImageFilter.GaussianBlur(blur))
     S=np.asarray(sil,dtype='f4')[...,None]/255
@@ -114,6 +118,29 @@ gl2=np.asarray(Image.fromarray(np.clip(gl2,0,255).astype('u1')).filter(ImageFilt
 water+=gl2[...,None]*np.array([.5,.8,1.])
 edge=np.clip(1-np.arange(R)[:,None]/10,0,1)[...,None]*np.array([40,110,220.])*.5
 out[gy+12:]=water+edge
+
+import cv2
+lt8=np.clip(Ltot,0,255).astype('u1')
+core=np.zeros((H,W,3),'u1')
+for (bx,by) in BEAC: cv2.circle(core,(int(bx),int(by)),4,(255,255,255),-1)
+star=np.zeros((H,W,3),'f4')
+for L,gain,vert in [(121,.5,False),(121,.3,True)]:
+    k=(np.hanning(L)**3).astype('f4'); k=k/k.sum()*6
+    kern=k.reshape(-1,1) if vert else k.reshape(1,-1)
+    star+=cv2.filter2D(core,-1,kern).astype('f4')*gain
+out+=star
+# long vertical reflections of lights on water
+R2=H-(gy+12)
+src2=lt8[gy+11-R2:gy+11][::-1]
+streak=cv2.blur(src2,(5,121)).astype('f4')
+sh=(np.sin(np.arange(R2)[:,None]/3.3)*2).astype(int)
+streak=streak[np.arange(R2)[:,None],(np.arange(W)[None,:]+sh)%W]
+out[gy+12:]+=streak*np.exp(-np.arange(R2)[:,None,None]/R2*1.4)*1.3
+# chromatic aberration + vignette
+o8=np.clip(out,0,255).astype('u1')
+o8[...,0]=np.roll(o8[...,0],2,axis=1); o8[...,2]=np.roll(o8[...,2],-2,axis=1)
+vig=1-0.35*(((xx/W-.5)*1.5)**2+((yy/H-.45)*1.1)**2)
+out=o8.astype('f4')*vig[...,None]
 out+=np.random.randn(H,W,1)*2.2
 rgb=np.clip(out,0,255).astype('u1')
 # alpha fades

@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Rynek produktów naftowych</title>
+<title>Petro Flow Europa</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -30,8 +30,8 @@ input::placeholder{color:#8fa3c4}
         <div style="width:26px;height:26px;border-radius:50%;background:#0a1226"></div>
       </div>
       <div style="display:flex;flex-direction:column;line-height:1.15">
-        <span style="font-size:19px;font-weight:800;letter-spacing:0.02em">PetroFlow</span>
-        <span style="font-size:12px;color:#8fa3c4;font-weight:600">Europa · dane IEA MODS</span>
+        <span style="font-size:17px;font-weight:800;letter-spacing:0.01em;white-space:nowrap">Petro Flow Europa</span>
+        <span style="font-size:12px;color:#8fa3c4;font-weight:600;white-space:nowrap">Dane IEA MODS</span>
       </div>
     </div>
     <nav aria-label="Główna nawigacja" style="display:flex;flex-direction:column;gap:6px">
@@ -921,7 +921,7 @@ class Component extends DCLogic {
     const impS = hasTrade ? ((D.imp[prod.k] && D.imp[prod.k][st.ctry]) || zeros) : null;
     const expS = hasTrade ? ((D.exp[prod.k] && D.exp[prod.k][st.ctry]) || zeros) : null;
 
-    out.title = cname + ' — rynek produktów naftowych';
+    out.title = cname + ' — Petro Flow Europa';
     out.subtitle = 'Konsumpcja, handel i bilans na tle Europy · ' + prod.n + ' · rok ' + st.year;
     out.yearOpts = D.years.map((y) => ({ v: String(y), t: String(y) }));
     out.ctryOpts = Object.keys(D.ctry).map((c) => ({ v: c, t: D.ctry[c].n })).sort((a, b) => a.t.localeCompare(b.t, 'pl'));

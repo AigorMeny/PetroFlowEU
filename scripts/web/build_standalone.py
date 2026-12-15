@@ -85,7 +85,7 @@ GATE = r'''
   @media (prefers-reduced-motion:reduce){#pfgate *,.pf-in *{animation:none !important}}`;
   document.head.appendChild(css);
   var box=document.createElement('div'); box.id='pfgate';
-  box.innerHTML='<form id="pfcard"><div style="display:flex;align-items:center;gap:16px"><div class="pflogo"><i></i><b></b></div><div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:26px;font-weight:800;letter-spacing:.02em">PetroFlow</span><span style="font-size:12.5px;color:#a9b9d6;margin-top:3px">Europa · dane IEA MODS</span></div></div><div id="pfmsg" style="font-size:13.5px;color:#a9b9d6;line-height:1.5">Raport chroniony hasłem. Podaj hasło, aby wejść.</div><input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" aria-label="Hasło"><button id="pfgo">Wejdź</button><div id="pfbar"><i></i></div><div id="pwe" style="font-size:13px;color:#ff8a8a;min-height:16px"></div></form>';
+  box.innerHTML='<form id="pfcard"><div style="display:flex;align-items:center;gap:16px"><div class="pflogo"><i></i><b></b></div><div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:23px;font-weight:800;letter-spacing:.01em;white-space:nowrap">Petro Flow Europa</span><span style="font-size:12.5px;color:#a9b9d6;margin-top:3px">Rynek produktów naftowych · IEA MODS</span></div></div><div id="pfmsg" style="font-size:13.5px;color:#a9b9d6;line-height:1.5">Raport chroniony hasłem. Podaj hasło, aby wejść.</div><input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" aria-label="Hasło"><button id="pfgo">Wejdź</button><div id="pfbar"><i></i></div><div id="pwe" style="font-size:13px;color:#ff8a8a;min-height:16px"></div></form>';
   document.body.appendChild(box);
   function b64(t){var s=atob(t.trim()),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
   async function dec(url,pw){
@@ -133,9 +133,9 @@ html = f'''<!doctype html>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0b1530">
-<meta property="og:title" content="PetroFlow - rynek produktów naftowych">
+<meta property="og:title" content="Petro Flow Europa">
 <meta property="og:image" content="assets/icon-512.png">
-<meta name="description" content="PetroFlowEU: rynek produktów naftowych w Europie (IEA MODS) - konsumpcja, bilans, przepływy handlowe.">
+<meta name="description" content="Petro Flow Europa: rynek produktów naftowych w Europie (IEA MODS) - konsumpcja, bilans, przepływy handlowe.">
 {helmet}
 {MOBILE}
 </head>
